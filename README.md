@@ -1,6 +1,10 @@
-# Shaderbit | WordPress Starter Theme
+# Shaderbit | AI WordPress Template
 
-A light block theme for developers and their AI assistants. Copy it once and build your own website from it. Made by [UnleashWP](https://www.unleash-wp.com).
+**Shaderbit is a complete WordPress template made for building with AI.** It brings finished blocks, a full example website, a light and a dark mode and a professional development setup. The built-in instructions guide your AI assistant the way a senior WordPress developer would.
+
+Tell your assistant about your company, and it turns the template into your own website. Afterwards you edit every text and picture yourself in WordPress, without code.
+
+Made by [UnleashWP](https://www.unleash-wp.com).
 
 ![The start page of Shaderbit: a curved wooden stair, a large headline and two buttons](screenshot.png)
 
@@ -20,10 +24,10 @@ For an Enterprise License write to **business@unleash-wp.com**.
 
 | | Included |
 | --- | :---: |
+| Instructions that guide your AI assistant (`AGENTS.md`) | ✅ |
 | Block theme with templates, header and footer | ✅ |
 | Ready-made blocks and patterns, editable without code | ✅ |
 | Light and dark mode | ✅ |
-| Instructions for AI assistants (`AGENTS.md`) | ✅ |
 | Example website to start from | ✅ |
 | Structured data for search engines | ✅ |
 | Development setup with SCSS, checks and ZIP build | ✅ |
