@@ -57,9 +57,11 @@ return array(
 			'label' => __( 'Link', 'shaderbit-dev-blocks' ),
 		),
 		'link'        => array(
-			'type'  => 'link',
-			'label' => __( 'Link', 'shaderbit-dev-blocks' ),
-			'help'  => __( 'Optional. The photo and the text then lead to this page.', 'shaderbit-dev-blocks' ),
+			'type'       => 'link',
+			'label'      => __( 'Link', 'shaderbit-dev-blocks' ),
+			'help'       => __( 'Optional. The photo and the text then lead to this page.', 'shaderbit-dev-blocks' ),
+			'with_title' => true,
+			'appearance' => 'button',
 		),
 		'email'       => array(
 			'type'  => 'email',

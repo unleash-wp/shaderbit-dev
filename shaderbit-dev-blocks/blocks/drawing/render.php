@@ -15,7 +15,7 @@ if ( ! function_exists( 'uwp_shaderbit_button' ) ) {
 
 $css     = 'wp-block-uwp-shaderbit-drawing';
 $lines   = array_filter( array_map( 'trim', explode( "\n", $attributes['title'] ?? '' ) ), 'strlen' );
-$target  = array_filter( array( 'url' => $attributes['link'] ?? '' ) ) + uwp_shaderbit_inquiry( trim( $attributes['label'] ?? '' ) );
+$target  = uwp_shaderbit_inquiry( trim( $attributes['label'] ?? '' ), $attributes['link'] ?? '' );
 $phone   = trim( $attributes['phone_label'] ?? '' );
 $buttons = uwp_shaderbit_button( $target, 'accent', 'forward' );
 if ( '' !== $phone ) {

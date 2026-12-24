@@ -15,7 +15,7 @@ if ( ! function_exists( 'uwp_shaderbit_button' ) ) {
 
 $look   = $attributes['look'] ?? 'filled';
 $label  = trim( $attributes['label'] ?? '' );
-$target = array_filter( array( 'url' => $attributes['link'] ?? '' ) ) + uwp_shaderbit_inquiry( $label );
+$target = uwp_shaderbit_inquiry( $label, $attributes['link'] ?? '' );
 $link   = 'text' === $look ? uwp_shaderbit_link( $target, 'wp-block-uwp-shaderbit-inquiry__link uwp-link uwp-link--quiet' ) : uwp_shaderbit_button( $target, 'outline' === $look ? 'outline' : 'accent', 'small' );
 if ( '' === $link ) {
 	return;

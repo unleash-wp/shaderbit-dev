@@ -29,10 +29,10 @@ $sizes = array(
 		<?php
 		foreach ( $boxes as $index => $number ) :
 			$size  = $sizes[ $index ];
-			$title = esc_html( trim( $attributes[ "title_$number" ] ) );
+			$title = trim( $attributes[ "title_$number" ] );
+			$title = function_exists( 'uwp_shaderbit_linked' ) ? uwp_shaderbit_linked( $attributes[ "link_$number" ] ?? '', $title, 'uwp-tile__link' ) : esc_html( $title );
 			$text  = trim( $attributes[ "text_$number" ] ?? '' );
 			$icon  = (string) ( $attributes[ "icon_$number" ] ?? '' );
-			$url   = esc_url( $attributes[ "link_$number" ] ?? '' );
 			$color = function_exists( 'uwp_shaderbit_ground' ) ? uwp_shaderbit_ground( (string) ( $attributes[ "background_$number" ] ?? '' ) ) : '';
 			$image = wp_get_attachment_image(
 				(int) ( $attributes[ "image_$number" ] ?? 0 ),
@@ -54,13 +54,13 @@ $sizes = array(
 				<?php echo '' === $image ? '' : '<div class="wp-block-uwp-shaderbit-boxes__media uwp-media uwp-media--fill">' . $image . '</div>' . ( function_exists( 'uwp_shaderbit_credit' ) ? uwp_shaderbit_credit( (int) $attributes[ "image_$number" ], true ) : '' ); ?>
 				<div class="wp-block-uwp-shaderbit-boxes__head<?php echo '' === $image ? '' : ' uwp-veil__head'; ?>">
 					<?php echo '' === $icon ? '' : '<div class="wp-block-uwp-shaderbit-boxes__icon">' . ( function_exists( 'uwp_shaderbit_icon' ) ? uwp_shaderbit_icon( $icon ) : wp_get_icon( $icon ) ) . '</div>'; ?>
-					<h3 class="uwp-title uwp-title--card"><?php echo '' === $url ? $title : sprintf( '<a class="uwp-tile__link" href="%s">%s</a>', $url, $title ); ?></h3>
+					<h3 class="uwp-title uwp-title--card"><?php echo $title; ?></h3>
 				</div>
 				<div class="wp-block-uwp-shaderbit-boxes__foot<?php echo '' === $image ? '' : ' uwp-veil__foot'; ?> uwp-reveal">
 					<?php if ( '' !== $text ) : ?>
 						<p class="wp-block-uwp-shaderbit-boxes__text uwp-text uwp-text--balance"><?php echo nl2br( esc_html( $text ), false ); ?></p>
 					<?php endif; ?>
-					<?php if ( '' !== $url ) : ?>
+					<?php if ( str_starts_with( $title, '<a ' ) ) : ?>
 						<svg class="uwp-tile__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg>
 					<?php endif; ?>
 				</div>

@@ -34,9 +34,11 @@ return array(
 			'help'  => __( 'Leave empty to use the text from "Company details".', 'shaderbit-dev-blocks' ),
 		),
 		'link'        => array(
-			'type'  => 'link',
-			'label' => __( 'The first button leads to', 'shaderbit-dev-blocks' ),
-			'help'  => __( 'Leave empty to use the inquiry from "Company details".', 'shaderbit-dev-blocks' ),
+			'type'       => 'link',
+			'label'      => __( 'The first button leads to', 'shaderbit-dev-blocks' ),
+			'help'       => __( 'Leave empty to use the inquiry from "Company details".', 'shaderbit-dev-blocks' ),
+			'with_title' => true,
+			'appearance' => 'button',
 		),
 		'phone_label' => array(
 			'type'  => 'string',

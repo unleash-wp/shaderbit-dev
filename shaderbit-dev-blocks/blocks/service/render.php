@@ -15,7 +15,7 @@ $includes = array_filter( array_map( 'trim', explode( "\n", $attributes['include
 if ( '' === $title . $text && ! $includes ) {
 	return;
 }
-$url     = esc_url( $attributes['link'] ?? '' );
+$link    = $attributes['link'] ?? '';
 $image   = wp_get_attachment_image(
 	(int) ( $attributes['image'] ?? 0 ),
 	'2048x2048',
@@ -26,7 +26,7 @@ $image   = wp_get_attachment_image(
 		'sizes' => '(min-width: 80rem) 25vw, (min-width: 48rem) 46vw, calc(100vw - 3rem)',
 	)
 );
-$heading = '' === $url ? esc_html( $title ) : sprintf( '<a class="uwp-tile__link" href="%s">%s</a>', $url, esc_html( $title ) );
+$heading = function_exists( 'uwp_shaderbit_linked' ) ? uwp_shaderbit_linked( $link, $title, 'uwp-tile__link' ) : esc_html( $title );
 ?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'uwp-line uwp-tile fills' ) ); ?>>
 	<div class="wp-block-uwp-shaderbit-service__inner uwp-reveal">
@@ -44,7 +44,7 @@ $heading = '' === $url ? esc_html( $title ) : sprintf( '<a class="uwp-tile__link
 			</ul>
 		<?php endif; ?>
 		<?php if ( '' !== $image ) : ?>
-			<div class="wp-block-uwp-shaderbit-service__picture uwp-media uwp-media--wide"><?php echo $image . ( function_exists( 'uwp_shaderbit_credit' ) ? uwp_shaderbit_credit( (int) $attributes['image'], '' !== $url ) : '' ); ?></div>
+			<div class="wp-block-uwp-shaderbit-service__picture uwp-media uwp-media--wide"><?php echo $image . ( function_exists( 'uwp_shaderbit_credit' ) ? uwp_shaderbit_credit( (int) $attributes['image'], str_starts_with( $heading, '<a ' ) ) : '' ); ?></div>
 		<?php endif; ?>
 	</div>
 </div>

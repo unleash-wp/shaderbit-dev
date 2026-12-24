@@ -57,9 +57,11 @@ return array(
 			'label' => __( 'Link', 'shaderbit-dev-blocks' ),
 		),
 		'link'        => array(
-			'type'  => 'link',
-			'label' => __( 'Link', 'shaderbit-dev-blocks' ),
-			'help'  => __( 'For example to the projects of this service. The whole row leads there.', 'shaderbit-dev-blocks' ),
+			'type'       => 'link',
+			'label'      => __( 'Link', 'shaderbit-dev-blocks' ),
+			'help'       => __( 'For example to the projects of this service. The whole row leads there.', 'shaderbit-dev-blocks' ),
+			'with_title' => true,
+			'appearance' => 'button',
 		),
 	),
 	'example'     => array(

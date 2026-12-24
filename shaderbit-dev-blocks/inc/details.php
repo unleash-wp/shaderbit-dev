@@ -205,8 +205,14 @@ function uwp_shaderbit_inquiry_url(): string {
 
 /**
  * The inquiry like the value of a link field.
+ *
+ * @param mixed $own The link of a block, which goes first when it has an address.
  */
-function uwp_shaderbit_inquiry( string $text = '' ): array {
+function uwp_shaderbit_inquiry( string $text = '', mixed $own = '' ): array {
+	$own = is_array( $own ) ? $own : array( 'url' => $own );
+	if ( is_string( $own['url'] ?? null ) && '' !== $own['url'] ) {
+		return ( '' === $text ? array() : array( 'title' => $text ) ) + array_filter( $own ) + array( 'title' => uwp_shaderbit_inquiry()['title'] );
+	}
 	$label = uwp_shaderbit_detail( 'inquiry_label' );
 	$label = '' === $label ? __( 'Start a project', 'shaderbit-dev-blocks' ) : $label;
 	return array(

@@ -29,9 +29,11 @@ foreach ( range( 1, 6 ) as $number ) {
 			'rows'  => 3,
 		),
 		"link_$number"       => array(
-			'type'  => 'link',
-			'label' => __( 'Link', 'shaderbit-dev-blocks' ),
-			'help'  => __( 'Makes the whole box a link and shows a chevron.', 'shaderbit-dev-blocks' ),
+			'type'       => 'link',
+			'label'      => __( 'Link', 'shaderbit-dev-blocks' ),
+			'help'       => __( 'Makes the whole box a link and shows a chevron.', 'shaderbit-dev-blocks' ),
+			'with_title' => true,
+			'appearance' => 'button',
 		),
 		"icon_$number"       => function_exists( 'uwp_shaderbit_icon_field' ) ? uwp_shaderbit_icon_field() : array( 'type' => 'string' ),
 		"background_$number" => array(

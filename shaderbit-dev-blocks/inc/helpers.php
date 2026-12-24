@@ -50,6 +50,14 @@ function uwp_shaderbit_link( mixed $link, string $css_class ): string {
 }
 
 /**
+ * A text inside the link of a field, as in a tile that is clickable as a whole. Without a usable address the text alone.
+ */
+function uwp_shaderbit_linked( mixed $link, string $text, string $css_class ): string {
+	$html = uwp_shaderbit_link( array( 'title' => $text ) + ( is_array( $link ) ? $link : array( 'url' => $link ) ), $css_class );
+	return '' === $html ? esc_html( $text ) : $html;
+}
+
+/**
  * Every character as an entity. antispambot() picks some at random, so a number can stay readable and no page is ever twice the same.
  */
 function uwp_shaderbit_hide( string $text ): string {
