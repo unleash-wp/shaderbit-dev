@@ -3,7 +3,7 @@
  * Plugin Name:       Shaderbit Blocks
  * Plugin URI:        https://www.unleash-wp.com/
  * Description:       The blocks, projects and company details of the theme Shaderbit, built with Easy Fields. Works with every block theme.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 7.2
  * Requires PHP:      8.1
  * Author:            UnleashWP
