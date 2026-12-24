@@ -396,7 +396,12 @@ if ( $plugin ) {
 			"the text of $name goes before the one of its link"
 		);
 		$check( str_contains( $render( $name, array( 'link' => $page ) ), '>Page name<span' ), "$name takes the text of its link" );
-		$check( ! str_contains( $render( $name, array( 'link' => array( 'title' => 'example.com/a' ) + $page ) ), '>example.com' ), "$name shows no typed address as its text" );
+		foreach ( array( 'example.com/a', '/contact/', '#top', 'example.org', 'https://example.org/b', 'mailto:a@example.org' ) as $typed ) {
+			$check( ! str_contains( $render( $name, array( 'link' => array( 'title' => $typed ) + $page ) ), '>' . $typed ), "$name shows no typed address as its text, $typed" );
+		}
+		foreach ( array( 'Contact', 'Ask us: now', 'Prices/Dates', 'Call Dr. No' ) as $text ) {
+			$check( str_contains( $render( $name, array( 'link' => array( 'title' => $text ) + $page ) ), '>' . $text . '<span' ), "$name keeps the text $text" );
+		}
 		$check( str_contains( $render( $name, array( 'link' => $page ) ), 'target="_blank" rel="noopener"' ), "$name opens a new tab" );
 	}
 	foreach ( array(

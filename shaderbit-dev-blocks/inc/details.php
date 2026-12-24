@@ -212,8 +212,8 @@ function uwp_shaderbit_inquiry( string $text = '', mixed $own = '' ): array {
 	$own = is_array( $own ) ? $own : array( 'url' => $own );
 	if ( is_string( $own['url'] ?? null ) && '' !== $own['url'] ) {
 		$title = is_string( $own['title'] ?? null ) ? trim( $own['title'] ) : '';
-		// WordPress takes an address that was typed in as the text of the link too. That is no text for a button.
-		$title = preg_replace( '#^https?://#', '', $title ) === preg_replace( '#^https?://#', '', $own['url'] ) ? '' : $title;
+		// WordPress takes a typed address as the text of the link too, and keeps it when the address changes. That is no text for a button.
+		$title = preg_match( '~^(?:[a-z]+:|[/#?]|\S+\.[a-z]{2,})\S+$|^[/#?]$|^\S+\.[a-z]{2,}$~i', $title ) || preg_replace( '#^https?://#', '', $title ) === preg_replace( '#^https?://#', '', $own['url'] ) ? '' : $title;
 		return array( 'title' => uwp_shaderbit_inquiry( '' === $text ? $title : $text )['title'] ) + $own;
 	}
 	$label = uwp_shaderbit_detail( 'inquiry_label' );
