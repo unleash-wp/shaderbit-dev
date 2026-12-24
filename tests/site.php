@@ -375,8 +375,74 @@ if ( $plugin ) {
 		$check( ! str_contains( $html, '<script' ) && ! str_contains( $html, '<img src=x' ) && ! str_contains( $html, 'href="javascript' ), "$name escapes" );
 		$check( str_contains( $html, 'Marker123' ) && ! str_contains( $html, 'Marker123 "' ), "$name prints its text escaped" );
 	}
+	$page = array(
+		'url'           => 'https://example.com/a',
+		'title'         => 'Page name',
+		'opensInNewTab' => true,
+	);
 	foreach ( array( 'inquiry', 'drawing' ) as $name ) {
 		$check( str_contains( $render( $name, array( 'link' => '/contact/' ) ), 'href="/contact/"' ), "the address in $name counts" );
+		$check(
+			str_contains(
+				$render(
+					$name,
+					array(
+						'link'  => $page,
+						'label' => 'Own',
+					)
+				),
+				'>Own<span'
+			),
+			"the text of $name goes before the one of its link"
+		);
+		$check( str_contains( $render( $name, array( 'link' => $page ) ), '>Page name<span' ), "$name takes the text of its link" );
+		$check( ! str_contains( $render( $name, array( 'link' => array( 'title' => 'example.com/a' ) + $page ) ), '>example.com' ), "$name shows no typed address as its text" );
+		$check( str_contains( $render( $name, array( 'link' => $page ) ), 'target="_blank" rel="noopener"' ), "$name opens a new tab" );
+	}
+	foreach ( array(
+		'boxes'   => array( 'title_1', 'link_1' ),
+		'person'  => array( 'name', 'link' ),
+		'service' => array( 'title', 'link' ),
+	) as $name => list( $title, $link ) ) {
+		$check(
+			str_contains(
+				$render(
+					$name,
+					array(
+						$title => 'A & B',
+						$link  => 'https://example.com/a',
+					)
+				),
+				'<a class="uwp-tile__link" href="https://example.com/a">A &amp; B</a>'
+			),
+			"$name reads an address alone"
+		);
+		$check(
+			str_contains(
+				$render(
+					$name,
+					array(
+						$title => 'A & B',
+						$link  => $page,
+					)
+				),
+				'target="_blank" rel="noopener">A &amp; B<span'
+			),
+			"$name keeps its title as the text and opens a new tab"
+		);
+		$check(
+			! str_contains(
+				$render(
+					$name,
+					array(
+						$title => 'A & B',
+						$link  => array( 'url' => 'javascript:alert(1)' ),
+					)
+				),
+				'uwp-tile__link'
+			),
+			"$name links no script"
+		);
 	}
 	foreach ( array( 'hero', 'statement', 'section-title', 'service', 'person', 'figure', 'quote', 'cta', 'questions' ) as $name ) {
 		$check( '' === trim( $render( $name ) ), "$name prints nothing without values" );

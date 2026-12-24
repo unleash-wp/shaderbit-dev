@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T01:07:17+00:00\n"
+"POT-Creation-Date: 2026-12-24T19:31:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: shaderbit-dev-blocks\n"
@@ -98,58 +98,58 @@ msgid "Link"
 msgstr ""
 
 #: blocks/boxes/block.php:34
-msgid "Makes the whole box a link and shows a chevron."
+msgid "Makes the whole box a link and shows a chevron. The title of the box stays the text of the link."
 msgstr ""
 
-#: blocks/boxes/block.php:39
+#: blocks/boxes/block.php:41
 msgid "Background"
 msgstr ""
 
-#: blocks/boxes/block.php:40
+#: blocks/boxes/block.php:42
 msgid "The text gets the color that is easy to read on it."
 msgstr ""
 
-#: blocks/boxes/block.php:44
+#: blocks/boxes/block.php:46
 #: blocks/hero/block.php:51
 #: blocks/service/block.php:51
 msgid "Picture"
 msgstr ""
 
-#: blocks/boxes/block.php:45
+#: blocks/boxes/block.php:47
 msgid "Lies on the background color, which darkens or lightens it behind the text. At least 1600 pixels wide."
 msgstr ""
 
-#: blocks/boxes/block.php:55
+#: blocks/boxes/block.php:57
 msgid "Boxes"
 msgstr ""
 
-#: blocks/boxes/block.php:56
+#: blocks/boxes/block.php:58
 msgid "Up to six boxes of different sizes that fill the rows together. A whole box can be clicked."
 msgstr ""
 
-#: blocks/boxes/block.php:67
-#: blocks/service/block.php:67
+#: blocks/boxes/block.php:69
+#: blocks/service/block.php:69
 msgid "New buildings"
 msgstr ""
 
-#: blocks/boxes/block.php:68
-#: blocks/service/block.php:68
+#: blocks/boxes/block.php:70
+#: blocks/service/block.php:70
 msgid "From the plot to the finished house."
 msgstr ""
 
-#: blocks/boxes/block.php:70
+#: blocks/boxes/block.php:72
 msgid "Conversions"
 msgstr ""
 
-#: blocks/boxes/block.php:71
+#: blocks/boxes/block.php:73
 msgid "We keep what still works."
 msgstr ""
 
-#: blocks/boxes/block.php:72
+#: blocks/boxes/block.php:74
 msgid "Interiors"
 msgstr ""
 
-#: blocks/boxes/block.php:73
+#: blocks/boxes/block.php:75
 msgid "Stairs, shelves and light."
 msgstr ""
 
@@ -205,7 +205,7 @@ msgstr ""
 
 #: blocks/contact/block.php:31
 #: blocks/contact/render.php:26
-#: blocks/person/block.php:66
+#: blocks/person/block.php:68
 #: inc/details.php:40
 #: inc/details.php:59
 msgid "Email"
@@ -279,7 +279,7 @@ msgid "Show the logo"
 msgstr ""
 
 #: blocks/credit/render.php:16
-#: inc/helpers.php:78
+#: inc/helpers.php:86
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -349,9 +349,7 @@ msgid "Text on the button"
 msgstr ""
 
 #: blocks/cta/block.php:59
-#: blocks/drawing/block.php:34
 #: blocks/hero/block.php:159
-#: blocks/inquiry/block.php:25
 msgid "Leave empty to use the text from \"Company details\"."
 msgstr ""
 
@@ -388,6 +386,11 @@ msgstr ""
 msgid "Text on the first button"
 msgstr ""
 
+#: blocks/drawing/block.php:34
+#: blocks/inquiry/block.php:25
+msgid "Leave empty to use the text of the link, or the one from \"Company details\"."
+msgstr ""
+
 #: blocks/drawing/block.php:38
 msgid "The first button leads to"
 msgstr ""
@@ -397,15 +400,15 @@ msgstr ""
 msgid "Leave empty to use the inquiry from \"Company details\"."
 msgstr ""
 
-#: blocks/drawing/block.php:43
+#: blocks/drawing/block.php:45
 msgid "Text on the phone button"
 msgstr ""
 
-#: blocks/drawing/block.php:44
+#: blocks/drawing/block.php:46
 msgid "It calls the number from \"Company details\". Leave empty for no second button."
 msgstr ""
 
-#: blocks/drawing/block.php:49
+#: blocks/drawing/block.php:51
 msgid ""
 "Every house\n"
 "starts with a line"
@@ -691,24 +694,24 @@ msgid "Optional, portrait. Use photos for all people or for none."
 msgstr ""
 
 #: blocks/person/block.php:62
-msgid "Optional. The photo and the text then lead to this page."
+msgid "Optional. The photo and the text then lead to this page. The name stays the text of the link."
 msgstr ""
 
-#: blocks/person/block.php:67
+#: blocks/person/block.php:69
 msgid "Shown to everyone. Leave empty if you do not want that."
 msgstr ""
 
-#: blocks/person/block.php:72
+#: blocks/person/block.php:74
 #: blocks/team/block.php:40
 msgid "Mara Lindt"
 msgstr ""
 
-#: blocks/person/block.php:73
+#: blocks/person/block.php:75
 #: blocks/team/block.php:41
 msgid "Founder, architect"
 msgstr ""
 
-#: blocks/person/block.php:74
+#: blocks/person/block.php:76
 msgid "Draws the first sketch on the plot, not at the desk."
 msgstr ""
 
@@ -1095,10 +1098,10 @@ msgid "One entry per line."
 msgstr ""
 
 #: blocks/service/block.php:62
-msgid "For example to the projects of this service. The whole row leads there."
+msgid "For example to the projects of this service. The whole row leads there. The title stays the text of the link."
 msgstr ""
 
-#: blocks/service/block.php:69
+#: blocks/service/block.php:71
 msgid ""
 "Sketch and model\n"
 "Permits\n"
@@ -1427,11 +1430,11 @@ msgstr ""
 msgid "The notice disappears by itself after this day."
 msgstr ""
 
-#: inc/details.php:211
+#: inc/details.php:220
 msgid "Start a project"
 msgstr ""
 
-#: inc/helpers.php:77
+#: inc/helpers.php:85
 msgid "Read more"
 msgstr ""
 

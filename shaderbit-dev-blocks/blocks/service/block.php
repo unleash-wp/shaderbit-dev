@@ -59,7 +59,7 @@ return array(
 		'link'        => array(
 			'type'       => 'link',
 			'label'      => __( 'Link', 'shaderbit-dev-blocks' ),
-			'help'       => __( 'For example to the projects of this service. The whole row leads there.', 'shaderbit-dev-blocks' ),
+			'help'       => __( 'For example to the projects of this service. The whole row leads there. The title stays the text of the link.', 'shaderbit-dev-blocks' ),
 			'with_title' => true,
 			'appearance' => 'button',
 		),

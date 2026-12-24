@@ -31,7 +31,7 @@ foreach ( range( 1, 6 ) as $number ) {
 		"link_$number"       => array(
 			'type'       => 'link',
 			'label'      => __( 'Link', 'shaderbit-dev-blocks' ),
-			'help'       => __( 'Makes the whole box a link and shows a chevron.', 'shaderbit-dev-blocks' ),
+			'help'       => __( 'Makes the whole box a link and shows a chevron. The title of the box stays the text of the link.', 'shaderbit-dev-blocks' ),
 			'with_title' => true,
 			'appearance' => 'button',
 		),

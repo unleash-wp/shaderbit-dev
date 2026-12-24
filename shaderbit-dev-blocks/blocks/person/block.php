@@ -59,7 +59,7 @@ return array(
 		'link'        => array(
 			'type'       => 'link',
 			'label'      => __( 'Link', 'shaderbit-dev-blocks' ),
-			'help'       => __( 'Optional. The photo and the text then lead to this page.', 'shaderbit-dev-blocks' ),
+			'help'       => __( 'Optional. The photo and the text then lead to this page. The name stays the text of the link.', 'shaderbit-dev-blocks' ),
 			'with_title' => true,
 			'appearance' => 'button',
 		),

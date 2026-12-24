@@ -22,7 +22,7 @@ return array(
 		'label' => array(
 			'type'  => 'string',
 			'label' => __( 'Text on the button', 'shaderbit-dev-blocks' ),
-			'help'  => __( 'Leave empty to use the text from "Company details".', 'shaderbit-dev-blocks' ),
+			'help'  => __( 'Leave empty to use the text of the link, or the one from "Company details".', 'shaderbit-dev-blocks' ),
 		),
 		'look'  => array(
 			'type'    => 'button_group',

@@ -211,7 +211,10 @@ function uwp_shaderbit_inquiry_url(): string {
 function uwp_shaderbit_inquiry( string $text = '', mixed $own = '' ): array {
 	$own = is_array( $own ) ? $own : array( 'url' => $own );
 	if ( is_string( $own['url'] ?? null ) && '' !== $own['url'] ) {
-		return ( '' === $text ? array() : array( 'title' => $text ) ) + array_filter( $own ) + array( 'title' => uwp_shaderbit_inquiry()['title'] );
+		$title = is_string( $own['title'] ?? null ) ? trim( $own['title'] ) : '';
+		// WordPress takes an address that was typed in as the text of the link too. That is no text for a button.
+		$title = preg_replace( '#^https?://#', '', $title ) === preg_replace( '#^https?://#', '', $own['url'] ) ? '' : $title;
+		return array( 'title' => uwp_shaderbit_inquiry( '' === $text ? $title : $text )['title'] ) + $own;
 	}
 	$label = uwp_shaderbit_detail( 'inquiry_label' );
 	$label = '' === $label ? __( 'Start a project', 'shaderbit-dev-blocks' ) : $label;
