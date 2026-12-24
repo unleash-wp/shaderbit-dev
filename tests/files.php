@@ -291,7 +291,7 @@ foreach ( array( '', 'shaderbit-dev-blocks/' ) as $part ) {
 }
 // The simple rule of the license stands wherever somebody reads about it, with the same words.
 foreach ( array( 'README.md', 'AGENTS.md', 'readme.txt', 'shaderbit-dev-blocks/readme.txt' ) as $name ) {
-	foreach ( array( 'Your own website, private or for your own company: free.', 'Websites for clients, a product or SaaS: Enterprise License, business@unleash-wp.com.' ) as $rule ) {
+	foreach ( array( 'Your own website, private or for your own company: free.', 'Free projects for the community: free.', 'Websites for clients, a paid product or SaaS: Enterprise License, business@unleash-wp.com.' ) as $rule ) {
 		$check( str_contains( file_get_contents( "$dir/$name" ), $rule ), "$name misses the rule: $rule" );
 	}
 }

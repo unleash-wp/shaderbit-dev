@@ -27,7 +27,8 @@ Shaderbit by UnleashWP is a developer starter theme for every trade: you or your
 == Copyright ==
 Shaderbit, (C) 2026 UnleashWP. UnleashWP Starter Theme License, PHP code GPL-2.0-or-later, see LICENSE.md and licenses/GPL-2.0.txt.
 Your own website, private or for your own company: free.
-Websites for clients, a product or SaaS: Enterprise License, business@unleash-wp.com.
+Free projects for the community: free.
+Websites for clients, a paid product or SaaS: Enterprise License, business@unleash-wp.com.
 UnleashWP® is a registered trademark in Germany.
 Instrument Sans, Copyright The Instrument Sans Project Authors, SIL Open Font License 1.1.
 Details are in THIRD-PARTY.md. The only picture is screenshot.png, its photo is named there.

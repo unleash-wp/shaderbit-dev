@@ -31,6 +31,7 @@ Editing needs the free plugin Easy Fields. Without it visitors still see every s
 == Copyright ==
 Shaderbit Blocks, (C) 2026 UnleashWP. UnleashWP Starter Theme License, PHP code GPL-2.0-or-later, see LICENSE.md and licenses/GPL-2.0.txt.
 Your own website, private or for your own company: free.
-Websites for clients, a product or SaaS: Enterprise License, business@unleash-wp.com.
+Free projects for the community: free.
+Websites for clients, a paid product or SaaS: Enterprise License, business@unleash-wp.com.
 UnleashWP® is a registered trademark in Germany.
 The signs in assets/icons/ai-labels are the AI signs of the European Commission, free to use.
