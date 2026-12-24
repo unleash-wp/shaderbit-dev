@@ -1,0 +1,89 @@
+@use "tools" as *;
+
+.wp-block-uwp-shaderbit-hero {
+	--uwp-credit-edge: #{$edge};
+
+	container-type: inline-size;
+
+	&__inner {
+		display: grid;
+		gap: space(40);
+
+		@include column;
+	}
+
+	&__foot {
+		--uwp-arrive-delay: #{$stagger};
+
+		display: flex;
+		flex-wrap: wrap;
+		gap: space(40) space(50);
+		align-items: center;
+	}
+
+	&__text {
+		max-width: 36rem;
+	}
+
+	&__links {
+		@include button-row;
+	}
+
+	&--above &__inner,
+	&--below &__inner {
+		gap: 1.5rem;
+		padding-block: space(40);
+	}
+
+	&--below &__inner {
+		padding-block-start: calc(5rem + #{space(50)});
+	}
+
+	// The header stands above the picture. Picture, words and button fit on the first screen together.
+	&--above {
+		padding-block-start: 5rem;
+	}
+
+	&--above &__media,
+	&--below &__media {
+		height: clamp(20rem, 56svh, 44rem);
+	}
+
+	// The picture runs to the edges of the screen, below the header.
+	&--behind {
+		--wp--custom--text--quiet: currentcolor;
+		--uwp-button-behind: color-mix(in srgb, var(--uwp-ground, #{color("accent-3")}) 50%, transparent);
+		--uwp-button-frame: currentcolor;
+
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		align-items: center;
+		overflow: clip;
+
+		.wp-block-uwp-shaderbit-hero__inner {
+			gap: $to-text;
+			padding-block: 8rem 4rem;
+		}
+
+		.wp-block-uwp-shaderbit-hero__title {
+			--uwp-arrive-delay: #{$base};
+		}
+
+		.wp-block-uwp-shaderbit-hero__foot {
+			--uwp-arrive-delay: calc(2 * #{$base});
+
+			display: grid;
+			gap: $to-button;
+		}
+	}
+
+	// The next section always shows below. A small window makes the picture grow with the words, it never cuts them.
+	&--screen {
+		min-height: 68svh;
+	}
+
+	&--compact {
+		min-height: 45svh;
+	}
+}

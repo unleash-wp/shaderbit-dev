@@ -1,0 +1,16 @@
+.wp-block-search .wp-block-search__input {
+  min-height: 3.5rem;
+  padding-inline: 1rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentcolor;
+  border-radius: 0;
+}
+.wp-block-search .wp-block-search__input::placeholder {
+  color: inherit;
+  opacity: 0.75;
+}
+.wp-block-search .wp-block-search__button {
+  margin-inline-start: 0;
+}

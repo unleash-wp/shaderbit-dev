@@ -1,0 +1,48 @@
+.editor-styles-wrapper .block-editor-block-list__block[data-type^="uwp-shaderbit/"]:not([data-type="uwp-shaderbit/team"]), .editor-styles-wrapper .block-editor-block-list__block[data-type^="uwp-shaderbit/"]:not([data-type="uwp-shaderbit/team"]):hover, .editor-styles-wrapper .block-editor-block-list__block[data-type^="uwp-shaderbit/"]:not([data-type="uwp-shaderbit/team"]):focus-within {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+}
+.editor-styles-wrapper .block-editor-block-list__block[data-type^="uwp-shaderbit/"]:not([data-type="uwp-shaderbit/team"]).uwp-shaderbit-note {
+  padding: var(--wp--preset--spacing--30, 1rem) var(--wp--style--root--padding-left, 1.5rem);
+}
+.editor-styles-wrapper .block-editor-block-list__block.unleashwp-fields-inline.wp-block[data-type^="uwp-shaderbit/"], .editor-styles-wrapper .block-editor-block-list__block.unleashwp-fields-inline.wp-block[data-type^="uwp-shaderbit/"]:hover, .editor-styles-wrapper .block-editor-block-list__block.unleashwp-fields-inline.wp-block[data-type^="uwp-shaderbit/"]:focus-within {
+  padding: 2rem 1.5rem;
+  color-scheme: light;
+  background: canvas;
+}
+.editor-styles-wrapper .block-editor-block-list__block.unleashwp-fields-inline.wp-block[data-type^="uwp-shaderbit/"] > .unleashwp-fields-inline__body {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+.editor-styles-wrapper .block-editor-block-list__block[data-type="uwp-shaderbit/person"] > div,
+.editor-styles-wrapper .block-editor-block-list__block[data-type="uwp-shaderbit/person"] .unleashwp-fields-preview,
+.editor-styles-wrapper .block-editor-block-list__block[data-type="uwp-shaderbit/person"] .unleashwp-fields-preview > * {
+  height: 100%;
+}
+.editor-styles-wrapper .unleashwp-fields-preview > [class*=wp-block-uwp-shaderbit-]:not(.uwp-button, .wp-block-uwp-shaderbit-notice) {
+  padding-inline: 0;
+}
+.editor-styles-wrapper :is(.uwp-section, :has(> div > .unleashwp-fields-preview > .uwp-section)) {
+  margin-block: 0;
+}
+.editor-styles-wrapper :has(> div > .unleashwp-fields-preview > .uwp-section--head) + :is(.uwp-section, :has(> div > .unleashwp-fields-preview > .uwp-section)) {
+  --uwp-section-start: var(--wp--preset--spacing--40, 2.5rem);
+}
+.editor-styles-wrapper :is(.uwp-section, :has(> div > .unleashwp-fields-preview > .uwp-section:not([class*=is-style-section], .has-background, .uwp-ground:not(.uwp-ground--page), .uwp-section--head))):not([class*=is-style-section], .has-background, .uwp-ground:not(.uwp-ground--page)) + :is(.uwp-section, :has(> div > .unleashwp-fields-preview > .uwp-section:not([class*=is-style-section], .has-background, .uwp-ground:not(.uwp-ground--page), .uwp-section--head))):not([class*=is-style-section], .has-background, .uwp-ground:not(.uwp-ground--page)) {
+  --uwp-section-start: 0rem;
+}
+.editor-styles-wrapper .is-root-container > :not(.alignfull, .uwp-section, :has(> div > .unleashwp-fields-preview > .uwp-section)) + :is(.uwp-section, :has(> div > .unleashwp-fields-preview > .uwp-section)) {
+  margin-block-start: var(--wp--preset--spacing--60, 7rem);
+}
+.editor-styles-wrapper [data-type="uwp-shaderbit/service"] + [data-type="uwp-shaderbit/service"] .wp-block-uwp-shaderbit-service {
+  --uwp-line-width: initial;
+}
+
+.edit-post-visual-editor__post-title-wrapper:has(+ .is-root-container > [data-type="uwp-shaderbit/hero"]:first-child) {
+  display: none;
+}

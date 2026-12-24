@@ -1,0 +1,64 @@
+@use "../tools" as *;
+
+.wp-lightbox-container button.lightbox-trigger {
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: var(--wp--custom--radius--round);
+}
+
+// The large view of WordPress on the dark ground of the theme, in both versions of the page.
+.wp-lightbox-overlay {
+	color-scheme: dark;
+
+	.scrim {
+		background-image: flat(var(--wp--preset--color--accent-3));
+		opacity: 1;
+	}
+
+	.wp-lightbox-close-button,
+	.wp-lightbox-navigation-button {
+
+		// As many conditions as in the rule of WordPress.
+		&,
+		&:hover,
+		&:focus,
+		&:not(:hover):not(:active):not(.has-background) {
+			width: 3rem;
+			height: 3rem;
+			padding: 0;
+			background: color-mix(in srgb, var(--wp--preset--color--accent-3) 70%, transparent);
+			border: 1px solid color-mix(in srgb, var(--wp--preset--color--on-accent-3) 60%, transparent);
+			border-radius: var(--wp--custom--radius--round);
+
+			@include glow;
+		}
+
+		&:hover:not(:disabled):not(.has-background) {
+			background: var(--wp--preset--color--accent-1);
+			border-color: var(--wp--preset--color--accent-1);
+		}
+
+		&:focus-visible {
+			outline: 0.25rem solid var(--wp--preset--color--on-accent-3);
+			outline-offset: 0.25rem;
+		}
+	}
+
+	// The picture grows out of its tile and goes back into it.
+	&.zoom.active {
+
+		.lightbox-image-container,
+		.scrim {
+			@include enlarge;
+		}
+	}
+
+	// Back into its tile, fast at first.
+	&.zoom.show-closing-animation:not(.active) {
+
+		.lightbox-image-container,
+		.scrim {
+			@include enlarge($give-back, $ease-out);
+		}
+	}
+}

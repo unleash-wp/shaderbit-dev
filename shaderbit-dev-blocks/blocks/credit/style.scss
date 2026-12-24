@@ -1,0 +1,19 @@
+@use "tools" as *;
+
+.wp-block-uwp-shaderbit-credit {
+	// A sentence stays on one line, a narrow screen puts the second one below.
+	&__part {
+		display: inline-block;
+	}
+
+	&__link {
+		--uwp-link-height: 1.5rem;
+		--uwp-link-space: 0;
+	}
+
+	&__logo {
+		width: auto;
+		height: 1.25rem;
+		vertical-align: middle;
+	}
+}

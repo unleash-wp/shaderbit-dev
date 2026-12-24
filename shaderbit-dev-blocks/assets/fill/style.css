@@ -1,0 +1,30 @@
+.fills:has(a) {
+  --uwp-shaderbit-side: max(var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem)), (100vw - var(--wp--style--global--wide-size, 90rem)) / 2);
+  position: relative;
+  isolation: isolate;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fills:has(a) {
+    transition: color var(--wp--custom--motion--sweep, 0.5s) var(--wp--custom--motion--ease, cubic-bezier(0.4, 0, 0.2, 1));
+  }
+}
+.fills:has(a)::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--uwp-shaderbit-side));
+  z-index: -1;
+  background: var(--wp--preset--color--accent-1, var(--wp--preset--color--contrast, canvastext));
+  clip-path: circle(0 at calc(var(--uwp-shaderbit-x, calc(50% - var(--uwp-shaderbit-side))) + var(--uwp-shaderbit-side)) var(--uwp-shaderbit-y, 50%));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fills:has(a)::before {
+    transition: clip-path var(--wp--custom--motion--sweep, 0.5s) var(--wp--custom--motion--ease, cubic-bezier(0.4, 0, 0.2, 1));
+  }
+}
+.fills:has(a):hover, .fills:has(a):has(a:focus-visible) {
+  --wp--custom--text--quiet: currentcolor;
+  color: var(--wp--preset--color--on-accent-1, var(--wp--preset--color--base, canvas));
+}
+.fills:has(a):hover::before, .fills:has(a):has(a:focus-visible)::before {
+  clip-path: circle(calc(var(--uwp-shaderbit-reach, 75%) + var(--uwp-shaderbit-side) + var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem))) at calc(var(--uwp-shaderbit-x, calc(50% - var(--uwp-shaderbit-side))) + var(--uwp-shaderbit-side)) var(--uwp-shaderbit-y, 50%));
+}

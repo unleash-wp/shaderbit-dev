@@ -1,0 +1,9 @@
+.wp-block-uwp-shaderbit-wordmark__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: currentcolor;
+  font-family: var(--wp--preset--font-family--display, inherit);
+  font-weight: var(--wp--custom--text--strong, 600);
+}

@@ -1,0 +1,134 @@
+.wp-block-uwp-shaderbit-project-list {
+  container-type: inline-size;
+}
+.wp-block-uwp-shaderbit-project-list__inner {
+  display: grid;
+  gap: var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--wp--style--global--wide-size, 90rem) + 2 * var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem)));
+  margin-inline: auto;
+  padding-inline: var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+}
+.wp-block-uwp-shaderbit-project-list__items {
+  display: grid;
+}
+.wp-block-uwp-shaderbit-project-list__more {
+  justify-self: start;
+}
+.wp-block-uwp-shaderbit-project-list__filter {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.25rem;
+  margin-inline: -0.25rem calc(-1 * var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem)));
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+.wp-block-uwp-shaderbit-project-list__filter > * {
+  flex: none;
+}
+.wp-block-uwp-shaderbit-project-list__filter::after {
+  content: "";
+  align-self: end;
+  flex: 1;
+  height: 1px;
+  background: currentcolor;
+  opacity: 0;
+}
+.wp-block-uwp-shaderbit-project-list.is-loading .wp-block-uwp-shaderbit-project-list__filter::after {
+  opacity: 1;
+}
+.wp-block-uwp-shaderbit-project-list.is-loading .wp-block-uwp-shaderbit-project-list__items {
+  opacity: 0.4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wp-block-uwp-shaderbit-project-list.is-loading .wp-block-uwp-shaderbit-project-list__filter::after, .wp-block-uwp-shaderbit-project-list.is-loading .wp-block-uwp-shaderbit-project-list__items {
+    transition: opacity var(--wp--custom--motion--fast, 0.3s) var(--wp--custom--motion--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1)) var(--wp--custom--motion--fast, 0.3s);
+  }
+}
+.wp-block-uwp-shaderbit-project-list__pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+.wp-block-uwp-shaderbit-project-list__pages .page-numbers {
+  display: flex;
+  align-items: center;
+  min-width: 1.5rem;
+  min-height: 2.75rem;
+}
+.wp-block-uwp-shaderbit-project-list__item {
+  --uwp-tile-frame: 0.5rem;
+  display: grid;
+  scroll-margin-block: 2rem;
+}
+.wp-block-uwp-shaderbit-project-list__picture {
+  --uwp-media-ground: var(--wp--preset--color--accent-5, color-mix(in srgb, canvastext 10%, canvas));
+}
+.wp-block-uwp-shaderbit-project-list__item:has(a:focus) .wp-block-uwp-shaderbit-project-list__picture {
+  view-transition-name: var(--uwp-shaderbit-shared);
+}
+.wp-block-uwp-shaderbit-project-list__caption {
+  display: grid;
+  gap: 0.5rem;
+}
+.wp-block-uwp-shaderbit-project-list--pictures .wp-block-uwp-shaderbit-project-list__items {
+  gap: clamp(3rem, 5vw, 4rem) var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+}
+@container (min-width: 48rem) {
+  .wp-block-uwp-shaderbit-project-list--pictures .wp-block-uwp-shaderbit-project-list__items {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+.wp-block-uwp-shaderbit-project-list--pictures .wp-block-uwp-shaderbit-project-list__item {
+  gap: 1.25rem;
+  align-content: start;
+}
+@container (min-width: 48rem) {
+  .wp-block-uwp-shaderbit-project-list--pictures .wp-block-uwp-shaderbit-project-list__item {
+    grid-column: span 7;
+  }
+  .wp-block-uwp-shaderbit-project-list--pictures .wp-block-uwp-shaderbit-project-list__item:nth-child(4n+2), .wp-block-uwp-shaderbit-project-list--pictures .wp-block-uwp-shaderbit-project-list__item:nth-child(4n+3) {
+    grid-column: span 5;
+  }
+  .wp-block-uwp-shaderbit-project-list--pictures .wp-block-uwp-shaderbit-project-list__item:nth-child(odd):last-child {
+    grid-column: 1 / -1;
+  }
+}
+.wp-block-uwp-shaderbit-project-list--pictures .wp-block-uwp-shaderbit-project-list__picture {
+  --uwp-media-ratio: 4 / 3;
+}
+@container (min-width: 48rem) {
+  .wp-block-uwp-shaderbit-project-list--pictures .wp-block-uwp-shaderbit-project-list__picture {
+    --uwp-media-ratio: auto;
+    height: clamp(18rem, 36cqi, 34rem);
+  }
+}
+.wp-block-uwp-shaderbit-project-list--rows .wp-block-uwp-shaderbit-project-list__item {
+  grid-template-columns: 6rem 1fr;
+  gap: 0 1rem;
+  align-items: center;
+  padding-block: 1rem;
+}
+@container (min-width: 48rem) {
+  .wp-block-uwp-shaderbit-project-list--rows .wp-block-uwp-shaderbit-project-list__item {
+    grid-template-columns: 12rem 1fr;
+    gap: 0 var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+  }
+}
+.wp-block-uwp-shaderbit-project-list--rows .wp-block-uwp-shaderbit-project-list__picture {
+  --uwp-media-ratio: 1;
+}
+@container (min-width: 48rem) {
+  .wp-block-uwp-shaderbit-project-list--rows .wp-block-uwp-shaderbit-project-list__picture {
+    --uwp-media-ratio: 3 / 2;
+  }
+}
+@container (min-width: 64rem) {
+  .wp-block-uwp-shaderbit-project-list--rows .wp-block-uwp-shaderbit-project-list__caption {
+    grid-template-columns: 1fr auto;
+    gap: var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+    align-items: baseline;
+  }
+}

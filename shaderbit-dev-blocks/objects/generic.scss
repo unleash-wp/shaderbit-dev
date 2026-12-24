@@ -1,0 +1,15 @@
+// The calm start for everything inside our blocks. :where() has no weight, so every other rule wins.
+:where([class*="wp-block-uwp-"]),
+:where([class*="wp-block-uwp-"]) :where(h1, h2, h3, h4, p, ul, ol, li, dl, dd, figure, blockquote) {
+	margin: 0;
+}
+
+:where([class*="wp-block-uwp-"]) :where(img) {
+	display: block;
+	max-width: 100%;
+}
+
+// A word that is longer than its place breaks. "anywhere" also lets the column of a grid get narrower than the word.
+:where([class*="wp-block-uwp-"]) {
+	overflow-wrap: anywhere;
+}

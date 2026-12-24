@@ -1,0 +1,18 @@
+@use "tools" as *;
+
+.wp-block-uwp-shaderbit-notice {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0 1rem;
+	padding: 0 space(40);
+
+	&[hidden] {
+		display: none;
+	}
+
+	&__text {
+		padding-block: 0.75rem;
+	}
+}

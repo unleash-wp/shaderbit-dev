@@ -1,0 +1,33 @@
+=== Shaderbit Blocks ===
+Contributors: unleashwp
+Requires at least: 7.2
+Tested up to: 7.2
+Requires PHP: 8.1
+Stable tag: 1.0.0
+Author: UnleashWP
+Author URI: https://www.unleash-wp.com
+License: UnleashWP Starter Theme License, PHP code GPL-2.0-or-later
+License URI: https://github.com/unleash-wp/shaderbit-dev/blob/main/LICENSE
+
+The blocks, projects and company details of the theme Shaderbit, built with Easy Fields.
+
+== Description ==
+Every section is a block with fields that is edited in the page. Projects have their own menu, and the page "Company details" holds contact details, hours and social links. It works with the theme Shaderbit and with every other block theme.
+
+Editing needs the free plugin Easy Fields. Without it visitors still see every section.
+
+== Installation ==
+1. Install and activate Easy Fields.
+2. Upload this plugin under Plugins, Add Plugin, and activate it.
+3. Fill in "Company details" in the admin menu.
+
+== Changelog ==
+= 1.0.0 =
+* First version.
+
+== Copyright ==
+Shaderbit Blocks, (C) 2026 UnleashWP. UnleashWP Starter Theme License, PHP code GPL-2.0-or-later, see LICENSE and LICENSE-GPL.txt.
+Your own website, private or for your own company: free.
+Websites for clients, a product or SaaS: Enterprise License, business@unleash-wp.com.
+UnleashWP® is a registered trademark in Germany.
+The signs in assets/icons/ai-labels are the AI signs of the European Commission, free to use.

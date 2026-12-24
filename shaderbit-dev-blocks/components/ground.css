@@ -1,0 +1,21 @@
+:root .uwp-ground {
+  color: var(--uwp-ground-text, inherit);
+  background-color: var(--uwp-ground, transparent);
+}
+
+.uwp-ground--page {
+  --uwp-ground: var(--wp--preset--color--base, canvas);
+  --uwp-ground-text: var(--wp--preset--color--contrast, canvastext);
+}
+.uwp-ground--soft {
+  --uwp-ground: var(--wp--preset--color--accent-5, color-mix(in srgb, canvastext 10%, canvas));
+  --uwp-ground-text: var(--wp--preset--color--contrast, canvastext);
+}
+.uwp-ground--dark {
+  --uwp-ground: var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext));
+  --uwp-ground-text: var(--wp--preset--color--on-accent-3, var(--wp--preset--color--base, canvas));
+}
+.uwp-ground--accent {
+  --uwp-ground: var(--wp--preset--color--accent-1, var(--wp--preset--color--contrast, canvastext));
+  --uwp-ground-text: var(--wp--preset--color--on-accent-1, var(--wp--preset--color--base, canvas));
+}

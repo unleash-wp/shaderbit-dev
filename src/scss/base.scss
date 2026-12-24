@@ -1,0 +1,517 @@
+@use "tools" as *;
+
+// Arial in the width of the theme font, so lines break the same before and after the font has loaded.
+@font-face {
+	font-family: "Instrument Sans Fallback";
+	src: local("Arial"), local("Roboto");
+	size-adjust: 102%;
+}
+
+:where(h1, h2, h3, h4, blockquote) {
+	text-wrap: balance;
+	overflow-wrap: break-word;
+}
+
+// Short texts get lines of the same length. Texts for reading use the whole width.
+:where(p, li, dd, figcaption) {
+	text-wrap: balance;
+}
+
+:where(.wp-block-post-content) > :is(p, ul, ol) {
+	text-wrap: pretty;
+}
+
+// The focus never stops below the header, also when the element still moves up a little while it fades in.
+:where(a, button, input, summary) {
+	scroll-margin-block: 2rem;
+}
+
+:where(a, button, input, summary):focus-visible {
+	outline: 0.25rem solid currentcolor;
+	outline-offset: 0.25rem;
+}
+
+// Whatever number a block or a plugin uses, nothing in the content lies above the header.
+main {
+	overflow-x: clip;
+	isolation: isolate;
+}
+
+// Sections touch each other, their padding makes the space.
+body .wp-site-blocks > *,
+main > *,
+main > .wp-block-post-content > :is(.alignfull, .uwp-section) {
+	margin-block: 0;
+}
+
+// Loose text and rows keep their distance to the section before, after and to the end of the page.
+main > .wp-block-post-content > :first-child:not(.alignfull, .uwp-section) {
+	margin-block-start: var(--wp--preset--spacing--60);
+}
+
+// A block that brings space of its own says how much it still needs.
+main > .wp-block-post-content > .alignfull + :not(.alignfull, .uwp-section),
+main > .wp-block-post-content > :not(.alignfull) + .alignfull {
+	margin-block-start: var(--uwp-shaderbit-space-before, var(--wp--preset--spacing--60));
+}
+
+main > .wp-block-post-content > :last-child:not(.alignfull) {
+	margin-block-end: var(--wp--preset--spacing--60);
+}
+
+.wp-element-button,
+.wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.75rem;
+	box-sizing: border-box;
+	text-align: center;
+	text-decoration: none;
+	background-image: flat(var(--uwp-button-fill, var(--wp--preset--color--accent-4)));
+	background-repeat: no-repeat;
+	background-position: 100% 0;
+	background-size: 0 100%;
+
+	@include sweep;
+
+	// The accent color runs in from the left and leaves to the right. The accent section needs another one.
+	&:hover,
+	&:focus-visible {
+		color: var(--uwp-button-fill-text, var(--wp--preset--color--base));
+		background-position-x: 0;
+		background-size: 100% 100%;
+	}
+
+	@include inner-ring;
+}
+
+// This section is dark in both versions of the page, and so are the colors of everything in it.
+.is-style-section-brand {
+	--uwp-ground: var(--wp--preset--color--accent-3);
+	--uwp-shaderbit-ink: var(--wp--preset--color--accent-4);
+
+	// The color of a project ends here.
+	--uwp-shaderbit-project: initial;
+	--uwp-shaderbit-project-text: initial;
+	--uwp-button-accent: initial;
+	--uwp-button-on-accent: initial;
+	--uwp-button-tone: initial;
+
+	color-scheme: dark;
+}
+
+.is-style-section-accent {
+	--wp--custom--text--quiet: color-mix(in srgb, currentcolor 90%, transparent);
+	--uwp-shaderbit-ink: var(--wp--preset--color--on-accent-1);
+	--uwp-ground: var(--wp--preset--color--accent-1);
+	--uwp-button-fill: var(--wp--preset--color--accent-3);
+	--uwp-button-fill-text: var(--wp--preset--color--on-accent-3);
+}
+
+// The page color follows the device until the visitor chooses. See the block "Light and dark".
+:root {
+	color-scheme: light dark;
+
+	--uwp-shaderbit-top: var(--wp-admin--admin-bar--height, 0rem);
+
+	// On a phone the admin bar scrolls away.
+	@media (max-width: 37.5rem) {
+		--uwp-shaderbit-top: 0rem;
+	}
+}
+
+// Pages fade into each other. The header stays, and the picture of a project moves to its page. See the project blocks.
+@media (prefers-reduced-motion: no-preference) {
+
+	@view-transition {
+		navigation: auto;
+	}
+}
+
+// Every page has a scrollbar, so the header does not move sideways between a long and a short page.
+html {
+	overflow-y: scroll;
+
+	// A jump ends below the header.
+	--uwp-shaderbit-jump: calc(5rem + var(--uwp-shaderbit-top, 0rem));
+
+	scroll-padding-block-start: var(--uwp-shaderbit-jump);
+
+	@media (prefers-reduced-motion: no-preference) {
+		scroll-behavior: smooth;
+	}
+}
+
+// A sticky header needs the whole page as its parent, not the template part.
+.wp-block-template-part:has(> .uwp-shaderbit-header--overlay) {
+	display: contents;
+}
+
+// The sign is a normal icon block, so it can be exchanged in the editor. Its floors move a little under the mouse.
+.uwp-shaderbit-brand {
+	position: relative;
+	justify-self: start;
+
+	// Sign and name are one link.
+	.wp-block-site-title a::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+
+	.wp-block-icon {
+		line-height: 0;
+	}
+
+	path {
+		transform-origin: 0 50%;
+		transform-box: fill-box;
+
+		@include transition(scale, $duration: $base);
+	}
+
+	&:hover path {
+
+		&:nth-child(2) {
+			scale: 0.75 1;
+		}
+
+		&:nth-child(3) {
+			scale: 1.5 1;
+		}
+
+		&:nth-child(4) {
+			scale: 0.85 1;
+		}
+	}
+}
+
+$first: "main > .wp-block-post-content:first-child > :first-child";
+
+.uwp-shaderbit-header {
+
+	// The header is always in sight. Focus in it, such as after the menu closes, must not scroll the page.
+	:is(a, button, input) {
+		scroll-margin-block-start: calc(-1 * var(--uwp-shaderbit-jump));
+	}
+	position: relative;
+	z-index: var(--wp--custom--layer--header, 1000);
+
+	// It lies over the first section, leaves on the way down and returns on the way up. Its height never changes.
+	&--overlay {
+		--uwp-shaderbit-header-height: 5rem;
+
+		position: sticky;
+		inset-block-start: var(--uwp-shaderbit-top);
+		height: var(--uwp-shaderbit-header-height);
+		margin-block-end: calc(-1 * var(--uwp-shaderbit-header-height));
+		color: var(--uwp-shaderbit-project-text, var(--wp--preset--color--contrast));
+		pointer-events: none;
+		view-transition-name: uwp-shaderbit-header;
+
+		@include glide-away;
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background: var(--uwp-shaderbit-project, var(--wp--preset--color--base));
+			border-block-end: 1px solid transparent;
+
+			@include settle-header;
+		}
+
+		.uwp-shaderbit-header__inner {
+			pointer-events: auto;
+		}
+
+		// A shadow is hard to see on a dark page, so a fine line helps there.
+		&.is-solid::before {
+			border-color: light-dark(transparent, color-mix(in srgb, currentcolor 14%, transparent));
+			box-shadow: var(--uwp-shaderbit-header-shadow, var(--wp--custom--shadow--header));
+		}
+	}
+
+	// Clear at the top of a page that begins with a picture. Without the script it keeps the ground, because it then covers text.
+	@media (scripting: enabled) {
+
+		body:has(#{$first}:is(.starts-dark, .starts-page)) &--over-photo:not(.is-solid)::before {
+			opacity: 0;
+		}
+
+		// On a dark picture the letters are light in both versions of the page.
+		body:has(#{$first}.starts-dark) &--over-photo:not(.is-solid) {
+			color: var(--wp--preset--color--on-accent-3);
+
+			// Not the sheets of the menu, they have the colors of the page.
+			.uwp-shaderbit-header__inner > .uwp-shaderbit-brand,
+			.uwp-shaderbit-header__row > ul > li > :not(ul) {
+				color-scheme: dark;
+			}
+		}
+	}
+
+	&__inner {
+		height: 100%;
+	}
+
+	&__inner > .wp-block-group:not(.uwp-shaderbit-brand) {
+		gap: var(--wp--preset--spacing--40);
+	}
+
+	// The menu button stays above the sheet and turns into the cross. The button that closes lies in the sheet, exactly below it.
+	&__button .wp-block-navigation__responsive-container-open {
+		position: relative;
+		z-index: 101;
+		place-items: center end;
+
+		@include switch-letters;
+
+		// Its lines end at the edge of the page, the drawing has a rim.
+		svg {
+			translate: 21% 0;
+		}
+
+		path {
+			@include turn;
+		}
+
+		&:has(+ .is-menu-open) {
+			color: var(--wp--preset--color--contrast);
+			pointer-events: none;
+
+			path:nth-child(1) {
+				translate: 0 417%;
+				rotate: 45deg;
+				scale: 1.2 1;
+			}
+
+			path:nth-child(2) {
+				opacity: 0;
+			}
+
+			path:nth-child(3) {
+				translate: 0 -417%;
+				rotate: -45deg;
+				scale: 1.2 1;
+			}
+		}
+	}
+
+	// Two menus are in the header: a row for wide screens, a button for the others.
+	@media (max-width: #{$desktop - 0.25rem}) {
+
+		& &__row,
+		&__switch {
+			display: none;
+		}
+	}
+
+	@include from($desktop) {
+
+		& &__button {
+			display: none;
+		}
+	}
+
+	@media (max-width: 37.5rem) {
+
+		&__inner > .wp-block-group:not(.uwp-shaderbit-brand) {
+			gap: 0.5rem;
+		}
+
+		.wp-block-site-title {
+			white-space: nowrap;
+			font-size: var(--wp--preset--font-size--medium);
+
+			@media (max-width: 22.5rem) {
+				font-size: var(--wp--preset--font-size--small);
+			}
+
+			// Very large type on a phone: the sign alone, or the menu button would leave the screen.
+			@media (max-width: #{$tiny}) {
+				@include visually-hidden;
+			}
+		}
+
+		// The open menu has this button.
+		& &__inquiry {
+			display: none;
+		}
+	}
+}
+
+.uwp-shaderbit-footer {
+	overflow: clip;
+
+	// Four fields between fine lines that cross the whole screen. Two of them share a row on a phone.
+	&__cells {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		border-block: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+
+		> * {
+			margin-block: 0;
+		}
+
+		@media (max-width: #{$tiny}) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		@include from($tablet) {
+			grid-template-columns: 1fr 1fr 1.5fr;
+		}
+
+		@include from($desktop) {
+			grid-template-columns: 4fr 2.5fr 2.5fr 3fr;
+
+			// As far in as everything else. The padding of the page is not part of 100%.
+			padding-inline: max(var(--wp--style--root--padding-left), (100% + 2 * var(--wp--style--root--padding-left) - var(--wp--style--global--wide-size)) / 2);
+		}
+	}
+
+	&__cell {
+		// The height of a line in the lists. Fingers need a little more than a mouse.
+		--uwp-shaderbit-row: #{lines("text")};
+
+		display: grid;
+		align-content: start;
+		padding: 3rem var(--wp--style--root--padding-left);
+		font-size: var(--wp--preset--font-size--small);
+		border: solid color-mix(in srgb, currentcolor 18%, transparent);
+		border-width: 0;
+
+		> * {
+			margin-block: 0;
+		}
+
+		> .uwp-title {
+			--wp--custom--title--small--size: var(--wp--preset--font-size--small);
+			--wp--custom--title--small--line: #{lines("text")};
+			--wp--custom--title--small--weight: 500;
+			--wp--custom--title--tracking: 0;
+
+			margin-block-end: 0.75rem;
+
+			@include quiet;
+		}
+
+		.wp-block-navigation__container {
+			gap: 0;
+		}
+
+		.wp-block-navigation-item__content {
+			min-height: 0;
+			line-height: var(--uwp-shaderbit-row);
+		}
+
+		@include from($tablet) {
+			--uwp-shaderbit-row: #{lines("list")};
+		}
+
+		.wp-block-site-tagline {
+			padding-block: 1rem;
+
+			@include quiet;
+		}
+
+		&:first-child,
+		&:last-child {
+			grid-column: 1 / -1;
+		}
+
+		&:not(:first-child) {
+			border-block-start-width: 1px;
+		}
+
+		&:nth-child(3):not(:last-child) {
+			border-inline-start-width: 1px;
+		}
+
+		@include from($tablet) {
+
+			&:last-child {
+				grid-column: auto;
+				border-inline-start-width: 1px;
+			}
+		}
+
+		@include from($desktop) {
+			padding: 5rem clamp(1.5rem, 3.5vw, 3rem);
+
+			&:first-child,
+			&:last-child {
+				grid-column: auto;
+			}
+
+			&:first-child {
+				grid-template-rows: auto auto 1fr;
+				padding-inline-start: 0;
+
+				> :last-child {
+					align-self: end;
+				}
+			}
+
+			&:last-child {
+				padding-inline-end: 0;
+			}
+
+			&:not(:first-child) {
+				border-width: 0 0 0 1px;
+			}
+		}
+	}
+
+	// Copyright and legal links on the left, the credit on the right.
+	&__end {
+		display: flex;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+		align-items: center;
+		padding-block: 2rem;
+
+		@include from($desktop) {
+			padding-block: 2.5rem;
+		}
+
+		> * {
+			margin-block: 0;
+		}
+	}
+
+	&__rights {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+		align-items: center;
+
+		> * {
+			margin-block: 0;
+		}
+	}
+
+	&__legal {
+
+		.wp-block-navigation__container {
+			gap: 0 1.5rem;
+		}
+
+		.wp-block-navigation-item__content {
+			min-height: 1.5rem;
+		}
+	}
+}
+
+// In the editor the title begins where the sections begin.
+.edit-post-visual-editor__post-title-wrapper > .editor-post-title {
+	max-width: var(--wp--style--global--wide-size);
+}
+
+// Without the plugin nobody else gives a section its space. With it, its own rule wins.
+:where(main .uwp-section) {
+	padding-block: var(--wp--preset--spacing--60);
+}

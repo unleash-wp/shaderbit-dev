@@ -1,0 +1,90 @@
+@use "tools" as *;
+
+// The editor puts every block into wrappers the website does not have. These rules make both look the same, in every theme.
+$wrapped: ":has(> div > .unleashwp-fields-preview > .uwp-section";
+$section: ":is(.uwp-section, #{$wrapped}))";
+$head: "#{$wrapped}--head)";
+$apart: ":not(.alignfull, .uwp-section, #{$wrapped}))";
+$plain: ":is(.uwp-section, #{$wrapped}:not(#{$colored}, .uwp-section--head))):not(#{$colored})";
+
+.editor-styles-wrapper {
+
+	// The editor puts the printed block into a wrapper with the same class. The wrapper must not repeat its layout.
+	.block-editor-block-list__block[data-type^="uwp-shaderbit/"]:not([data-type="uwp-shaderbit/team"]) {
+
+		&,
+		&:hover,
+		&:focus-within {
+			display: block;
+			min-height: 0;
+			padding: 0;
+			border: 0;
+			overflow: visible;
+		}
+
+		// A block without anything to show, see uwp_shaderbit_empty_note().
+		&.uwp-shaderbit-note {
+			padding: var(--wp--preset--spacing--30, 1rem) var(--wp--style--root--padding-left, 1.5rem);
+		}
+	}
+
+	// While its fields are open the block is a form. Neither the layout nor the colors of the website reach it.
+	.block-editor-block-list__block.unleashwp-fields-inline.wp-block[data-type^="uwp-shaderbit/"] {
+
+		&,
+		&:hover,
+		&:focus-within {
+			padding: 2rem 1.5rem;
+			color-scheme: light;
+			background: canvas;
+		}
+
+		> .unleashwp-fields-inline__body {
+			box-sizing: border-box;
+			width: 100%;
+			max-width: 48rem;
+			margin-inline: auto;
+		}
+	}
+
+	// A person fills the room the list gives, so all wrappers pass it on.
+	.block-editor-block-list__block[data-type="uwp-shaderbit/person"] {
+
+		> div,
+		.unleashwp-fields-preview,
+		.unleashwp-fields-preview > * {
+			height: 100%;
+		}
+	}
+
+	// Easy Fields puts a small space around every preview.
+	.unleashwp-fields-preview > [class*="wp-block-uwp-shaderbit-"]:not(.uwp-button, .wp-block-uwp-shaderbit-notice) {
+		padding-inline: 0;
+	}
+
+	// The rules between two sections, see objects/section.scss. Here each one stands inside its wrappers.
+	#{$section} {
+		margin-block: 0;
+	}
+
+	#{$head} + #{$section} {
+		--uwp-section-start: var(--wp--preset--spacing--40, 2.5rem);
+	}
+
+	#{$plain} + #{$plain} {
+		--uwp-section-start: 0rem;
+	}
+
+	.is-root-container > #{$apart} + #{$section} {
+		margin-block-start: var(--wp--preset--spacing--60, 7rem);
+	}
+
+	[data-type="uwp-shaderbit/service"] + [data-type="uwp-shaderbit/service"] .wp-block-uwp-shaderbit-service {
+		--uwp-line-width: initial;
+	}
+}
+
+// A page that begins with a hero shows no title on the website. In the editor it stands in the sidebar.
+.edit-post-visual-editor__post-title-wrapper:has(+ .is-root-container > [data-type="uwp-shaderbit/hero"]:first-child) {
+	display: none;
+}

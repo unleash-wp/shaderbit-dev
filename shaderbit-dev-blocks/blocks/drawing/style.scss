@@ -1,0 +1,177 @@
+@use "tools" as *;
+
+// Everything here is visible until the script says that it is away. Then the parts return one after the other: words, red
+// line, buttons, house, light. A button with the focus keeps all of it on the screen.
+@mixin away {
+	@media (prefers-reduced-motion: no-preference) {
+
+		.wp-block-uwp-shaderbit-drawing.is-away:not(:focus-within) & {
+			@content;
+		}
+	}
+}
+
+.wp-block-uwp-shaderbit-drawing {
+	--uwp-shaderbit-line: #{color("accent-4")};
+
+	container-type: inline-size;
+
+	&__stage {
+		display: grid;
+		gap: 4rem 2rem;
+		padding-block-start: 6rem;
+
+		@include wide($desktop-inside) {
+			grid-template-columns: 5fr 6fr;
+			align-items: end;
+			padding-block-start: 9rem;
+		}
+	}
+
+	&__words {
+		display: grid;
+		gap: 2.5rem;
+		min-width: 0;
+
+		@include wide($desktop-inside) {
+			padding-block-end: 3rem;
+		}
+
+		@include wide(84rem) {
+			gap: 3rem;
+			padding-block-end: 6rem;
+		}
+	}
+
+	// The mask of one line. It is open to the right for the red line, and to the foot for letters such as g.
+	&__row {
+		position: relative;
+		display: block;
+		width: fit-content;
+		clip-path: inset(0 -100vw -0.5rem -1em);
+
+		&:last-child::after {
+			content: "";
+			position: absolute;
+			inset-block-end: 0.5rem;
+			inset-inline-start: calc(100% + 1.25rem);
+			width: 100vw;
+			height: 2px;
+			background: var(--uwp-shaderbit-line);
+			transform-origin: 0 50%;
+
+			@include leg(scale, calc(2 * #{$base}), 4);
+
+			@include wide($desktop-inside) {
+				width: 40cqi;
+			}
+
+			@include away {
+				scale: 0 1;
+			}
+		}
+	}
+
+	&__line {
+		display: block;
+
+		@include leg(translate, calc(2 * #{$base}));
+		@include away {
+			translate: 0 130%;
+		}
+	}
+
+	&__row + &__row &__line {
+		@include leg(translate, calc(2 * #{$base}), 1);
+	}
+
+	&__buttons {
+
+		@include button-row;
+
+		@include leg((opacity, translate), $base, 4);
+		@include away {
+			opacity: 0;
+			translate: 0 1rem;
+		}
+	}
+
+	&__house {
+		position: relative;
+		display: block;
+		width: 100%;
+		max-width: 36rem;
+		height: auto;
+		overflow: visible;
+		justify-self: end;
+		fill: none;
+		stroke: currentcolor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+
+		@include wide($desktop-inside) {
+			max-width: none;
+		}
+	}
+
+	&__guide,
+	&__face {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 0;
+
+		@include away {
+			stroke-dashoffset: 1;
+		}
+	}
+
+	&__guide {
+		stroke-width: 0.6;
+		opacity: 0.3;
+
+		@include leg(stroke-dashoffset, $base, 5);
+	}
+
+	// Filled with the ground, so that a wall hides the red line and what stands behind it.
+	&__face,
+	&__window {
+		stroke-width: 1.4;
+
+		@include wide($desktop-inside) {
+			stroke-width: 1.15;
+		}
+	}
+
+	&__face {
+		fill: var(--uwp-ground, #{color("base")});
+
+		@include leg(stroke-dashoffset, $slow, 6);
+	}
+
+	&__trim {
+		stroke-width: 0.8;
+		opacity: 0.6;
+
+		@include leg(opacity, $base, 10);
+	}
+
+	&__hatch {
+		stroke-width: 0.6;
+		opacity: 0.34;
+
+		@include leg(opacity, $base, 12);
+	}
+
+	&__window {
+		fill: color("accent-4");
+
+		@include leg(opacity, $base, 13);
+	}
+
+	&__trim,
+	&__hatch,
+	&__window {
+		@include away {
+			opacity: 0;
+		}
+	}
+}

@@ -1,0 +1,175 @@
+{
+	"blocks": {
+		"uwp-shaderbit/contact": [
+			"parts",
+			"size"
+		],
+		"uwp-shaderbit/cta": [
+			"title",
+			"text",
+			"action",
+			"label",
+			"link"
+		],
+		"uwp-shaderbit/steps": [
+			"title"
+		],
+		"uwp-shaderbit/figure": [
+			"value",
+			"label",
+			"text",
+			"source",
+			"source_url"
+		],
+		"uwp-shaderbit/hero": [
+			"title",
+			"text",
+			"image",
+			"focus",
+			"shade",
+			"action",
+			"label",
+			"link",
+			"link_second",
+			"height",
+			"layout",
+			"mono"
+		],
+		"uwp-shaderbit/inquiry": [
+			"label",
+			"look",
+			"link"
+		],
+		"core/navigation-link": [
+			"badge"
+		],
+		"uwp-shaderbit/page-intro": [],
+		"uwp-shaderbit/person": [
+			"name",
+			"role",
+			"text",
+			"photo",
+			"email"
+		],
+		"uwp-shaderbit/project-intro": [],
+		"uwp-shaderbit/project-list": [
+			"title",
+			"source",
+			"service",
+			"filter",
+			"link",
+			"layout",
+			"count",
+			"picked",
+			"status",
+			"orderby",
+			"direction"
+		],
+		"uwp-shaderbit/project-next": [],
+		"uwp-shaderbit/quote": [
+			"quote",
+			"name",
+			"role",
+			"image",
+			"focus",
+			"shade"
+		],
+		"uwp-shaderbit/section-title": [
+			"title",
+			"text"
+		],
+		"uwp-shaderbit/service": [
+			"title",
+			"text",
+			"includes",
+			"image",
+			"link"
+		],
+		"uwp-shaderbit/social": [],
+		"uwp-shaderbit/statement": [
+			"title",
+			"text",
+			"image",
+			"image_tall",
+			"image_small",
+			"link",
+			"layout",
+			"side"
+		],
+		"uwp-shaderbit/status": [
+			"kind",
+			"text"
+		],
+		"uwp-shaderbit/wordmark": [],
+		"uwp-shaderbit/color-mode": [
+			"label",
+			"show_label"
+		],
+		"uwp-shaderbit/notice": [],
+		"uwp-shaderbit/boxes": [],
+		"uwp-shaderbit/team": [],
+		"uwp-shaderbit/plan": [
+			"title",
+			"text",
+			"rooms",
+			"route",
+			"link"
+		],
+		"uwp-shaderbit/credit": [
+			"text",
+			"show_fields",
+			"show_claude"
+		],
+		"uwp-shaderbit/drawing": [
+			"title",
+			"label",
+			"link",
+			"phone_label"
+		]
+	},
+	"patterns": [
+		"uwp-shaderbit/footer-compact",
+		"uwp-shaderbit/footer",
+		"uwp-shaderbit/header-centered",
+		"uwp-shaderbit/header-plain",
+		"uwp-shaderbit/hidden-404",
+		"uwp-shaderbit/hidden-journal-title",
+		"uwp-shaderbit/hidden-more-posts",
+		"uwp-shaderbit/hidden-no-results",
+		"uwp-shaderbit/hidden-search",
+		"uwp-shaderbit/hidden-work-title",
+		"uwp-shaderbit/journal",
+		"uwp-shaderbit/contact",
+		"uwp-shaderbit/cta",
+		"uwp-shaderbit/faq",
+		"uwp-shaderbit/hero",
+		"uwp-shaderbit/page-about",
+		"uwp-shaderbit/page-contact",
+		"uwp-shaderbit/page-home",
+		"uwp-shaderbit/page-services",
+		"uwp-shaderbit/quote",
+		"uwp-shaderbit/services",
+		"uwp-shaderbit/statement",
+		"uwp-shaderbit/team",
+		"uwp-shaderbit/work",
+		"uwp-shaderbit/header",
+		"uwp-shaderbit/header-over-photo",
+		"uwp-shaderbit/hidden-header-row",
+		"uwp-shaderbit/hidden-navigation-overlay"
+	],
+	"numbered": {
+		"uwp-shaderbit/steps": [
+			"icon",
+			"name",
+			"text"
+		],
+		"uwp-shaderbit/boxes": [
+			"title",
+			"text",
+			"link",
+			"icon",
+			"background",
+			"image"
+		]
+	}
+}

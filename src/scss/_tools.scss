@@ -1,0 +1,699 @@
+@use "sass:map";
+
+// Custom properties do not work in media queries, so the breakpoints live here and not in theme.json.
+$tablet: 48rem;
+$desktop: 64rem;
+
+// A phone with type of twice the size.
+$tiny: 16rem;
+
+// The same for blocks that keep the space beside them, they are that much narrower than the screen.
+$tablet-inside: 45rem;
+$desktop-inside: 60rem;
+
+// Values of theme.json. The second value counts in a theme that does not have this name.
+$colors: (
+	"base": canvas,
+	"contrast": canvastext,
+	"accent-1": var(--wp--preset--color--contrast, canvastext),
+	"on-accent-1": var(--wp--preset--color--base, canvas),
+	"accent-3": var(--wp--preset--color--contrast, canvastext),
+	"on-accent-3": var(--wp--preset--color--base, canvas),
+	"accent-4": currentcolor,
+	"accent-5": color-mix(in srgb, canvastext 10%, canvas),
+);
+$spaces: (
+	30: 1rem,
+	40: clamp(1.5rem, 3vw, 2.5rem),
+	50: clamp(2.5rem, 5vw, 4rem),
+	60: clamp(4rem, 8vw, 8rem),
+);
+$sizes: (
+	"small": 1rem,
+	"medium": 1.25rem,
+	"large": clamp(1.25rem, 2vw, 1.5rem),
+	"card": clamp(1.5rem, 2vw, 1.75rem),
+	"x-large": clamp(1.75rem, 3vw, 2.5rem),
+	"xx-large": clamp(2rem, 4vw, 3.5rem),
+	"display": clamp(2.5rem, 5vw, 5rem),
+);
+
+@function color($name) {
+	@return var(--wp--preset--color--#{$name}, #{map.get($colors, $name)});
+}
+
+@function space($step) {
+	@return var(--wp--preset--spacing--#{$step}, #{map.get($spaces, $step)});
+}
+
+@function size($name) {
+	@return var(--wp--preset--font-size--#{$name}, #{map.get($sizes, $name)});
+}
+
+// The height of a line: running text, introductions, and short entries such as menus and labels.
+@function lines($kind) {
+	@return var(--wp--custom--text--#{map.get((text: line, lead: lead, list: list), $kind)}, #{map.get((text: 1.5, lead: 1.4, list: 1.25), $kind)});
+}
+
+// From the edge of a section over the whole width to the edge of its content.
+$edge: max(#{space(40)}, (100% - var(--wp--style--global--wide-size, 90rem)) / 2);
+
+// The space between a picture and the words beside it.
+$beside: clamp(4rem, 6vw, 7rem);
+
+$medium: var(--wp--custom--text--medium, 500);
+$strong: var(--wp--custom--text--strong, 600);
+$quiet: var(--wp--custom--text--quiet, color-mix(in srgb, currentcolor 75%, transparent));
+$line-width: var(--wp--custom--line--width, 1px);
+$line-color: var(--wp--custom--line--color, color-mix(in srgb, currentcolor 25%, transparent));
+
+// The color of a section, more or less transparent.
+@function shade($amount) {
+	@return color-mix(in srgb, var(--uwp-ground, #{color("accent-3")}) #{$amount}, transparent);
+}
+
+// All motion comes from theme.json, here are only names for it. The second value counts in a theme without these.
+$fast: var(--wp--custom--motion--fast, 0.3s);
+$base: var(--wp--custom--motion--base, 0.4s);
+$sweep: var(--wp--custom--motion--sweep, 0.5s);
+$slow: var(--wp--custom--motion--slow, 0.8s);
+$sketch: var(--wp--custom--motion--draw, 1.6s);
+$ease: var(--wp--custom--motion--ease, cubic-bezier(0.4, 0, 0.2, 1));
+$ease-out: var(--wp--custom--motion--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1));
+
+// The wait between neighbors: of elements that appear, and of icons that draw themselves.
+$step: var(--wp--custom--motion--step, 0.08s);
+$stagger: calc(#{$fast} * 0.4);
+$follow: calc(#{$sketch} / 7);
+
+// For header, navigation and the like, which belong to the screen.
+@mixin from($width) {
+	@media (min-width: $width) {
+		@content;
+	}
+}
+
+// For blocks: the width of the block counts, so it also fits into a column. Its root needs container-type: inline-size.
+@mixin wide($width) {
+	@container (min-width: #{$width}) {
+		@content;
+	}
+}
+
+@mixin motion {
+	@media (prefers-reduced-motion: no-preference) {
+		@content;
+	}
+}
+
+@mixin hover {
+	@media (hover: hover) and (pointer: fine) {
+		@content;
+	}
+}
+
+@mixin transition($property, $delay: null, $duration: $fast, $curve: $ease-out) {
+	@include motion {
+		transition: $property $duration $curve $delay;
+	}
+}
+
+// Elements that come into view, one after the other.
+@mixin rise {
+	$wait: calc(var(--uwp-reveal-step, 0) * #{$step});
+
+	transition: opacity $slow $ease-out $wait, translate $slow $ease-out $wait;
+}
+
+// Hidden for the time a script needs at most.
+@mixin appear-anyway {
+	animation: uwp-shaderbit-appear $fast $ease-out calc(4 * #{$slow}) backwards;
+
+	@at-root (without: all) {
+
+		@keyframes uwp-shaderbit-appear {
+
+			from {
+				opacity: 0;
+				translate: 0 1.5rem;
+			}
+		}
+	}
+}
+
+@mixin sweep {
+	@include motion {
+		transition: background-size $sweep $ease, border-color $sweep $ease;
+	}
+}
+
+// The header gains its ground.
+@mixin settle-header {
+	@include motion {
+		transition: opacity $base $ease, border-color $base $ease, box-shadow $base $ease;
+	}
+}
+
+// The header slides off the screen and back at one pace. It waits for the keyboard and for an open menu. The letters change
+// when the ground is halfway, so they can be read all the time.
+@mixin glide-away {
+	@include motion {
+		transition: translate $base $ease, color calc(#{$fast} / 6) linear calc(#{$fast} / 3);
+
+		&.is-away:not(:has(:focus-visible, .is-menu-open, [aria-expanded="true"])) {
+			--uwp-shaderbit-header-shadow: none; // It would show below the edge of the screen.
+
+			translate: 0 calc(-100% - var(--uwp-shaderbit-top, 0rem));
+		}
+	}
+}
+
+@mixin switch-letters {
+	@include motion {
+		transition: color calc(#{$fast} / 6) linear calc(#{$fast} / 3);
+	}
+}
+
+// One color as a picture, for places that take only pictures or need a color above another one.
+@function flat($color) {
+	@return linear-gradient($color, $color);
+}
+
+// WordPress shows the small picture again after exactly this time. A shorter way back would leave a gap, so it is no setting.
+$give-back: 0.4s;
+
+// The keyframes are those of WordPress, only their pace is ours.
+@mixin enlarge($duration: $fast, $curve: $ease) {
+	@include motion {
+		animation-duration: $duration;
+		animation-timing-function: $curve;
+	}
+}
+
+// One part of a longer movement: it begins after so many steps, and leaves at once and faster.
+@mixin leg($properties, $length, $steps: 0) {
+	@include motion {
+		transition: $length $ease-out calc(#{$steps} * #{$stagger});
+		transition-property: $properties;
+
+		.is-away:not(:focus-within) & {
+			transition-duration: $fast;
+			transition-delay: initial;
+		}
+	}
+}
+
+// A chevron that glides in from the left. The words beside it stand still.
+@mixin fading-chevron($right) {
+	position: relative;
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: calc(50% - 0.25rem) $right auto auto;
+		width: 0.5rem;
+		height: 0.5rem;
+		border: solid var(--wp--preset--color--accent-4);
+		border-width: 2px 2px 0 0;
+		opacity: 0;
+		rotate: 45deg;
+
+		@include motion {
+			translate: -0.5rem 0;
+			transition: opacity $base $ease, translate $base $ease;
+		}
+	}
+
+	&:is(:hover, :focus-visible, [aria-current])::after {
+		opacity: 1;
+		translate: 0 0;
+	}
+}
+
+// A chevron after the word, which moves a little under the mouse.
+@mixin chevron {
+
+	&::after {
+		content: "";
+		width: 0.5rem;
+		height: 0.5rem;
+		border: solid currentcolor;
+		border-width: 2px 2px 0 0;
+		rotate: 45deg;
+
+		@include transition(translate);
+	}
+
+	&:hover::after,
+	&:focus-visible::after {
+		translate: 0.25rem 0;
+	}
+}
+
+// A drawing with the class "uwp-reveal" does not fade like other elements: its lines are drawn one after the other.
+@mixin draw-itself {
+
+	path {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 0;
+	}
+
+	&.uwp-reveal.is-waiting {
+		opacity: 1;
+		translate: none;
+
+		path {
+			stroke-dashoffset: 1;
+		}
+	}
+
+	&.uwp-reveal.is-coming path {
+		@include motion {
+			transition: stroke-dashoffset calc(2 * #{$slow}) $ease-out;
+		}
+
+		@for $i from 2 through 9 {
+
+			&:nth-child(#{$i}) {
+				transition-delay: calc(#{$i - 1} * #{$stagger});
+			}
+		}
+	}
+}
+
+// Distances every section shares: from a heading to its text, and from there to a button.
+$to-text: 2rem;
+$to-button: 2.5rem;
+
+// A submenu fades and slides down into its place, and goes back the same way after a moment. When the mouse moves on to
+// another word the old sheet leaves at once, so two never lie on each other.
+
+@mixin sheet-in {
+	opacity: 1;
+	translate: 0;
+
+	@include motion {
+		transition: opacity $base $ease, translate $sweep $ease-out;
+	}
+}
+
+@mixin sheet-out {
+	visibility: hidden;
+	opacity: 0;
+	translate: 0 -0.5rem;
+
+	@include motion {
+		transition: opacity $fast $ease calc(#{$fast} / 3), translate $fast $ease calc(#{$fast} / 3), visibility calc(#{$fast} * 4 / 3);
+	}
+}
+
+@mixin sheet-gone {
+	@include motion {
+		transition-duration: calc(#{$fast} / 3);
+		transition-delay: initial;
+	}
+}
+
+// The menu on a phone comes in from the right. Its entries follow, the last one is there after 0.7 seconds.
+@mixin drawer($open: false) {
+	@include motion {
+		@if $open {
+			transition: translate $sweep $ease-out, opacity $sweep $ease-out, overflow 0s $sweep allow-discrete;
+		} @else {
+			transition: translate $fast $ease, opacity $fast $ease, display $fast allow-discrete;
+		}
+	}
+}
+
+@mixin follow-in {
+	@include motion {
+		// The rows of a submenu move with this rule too, a second transition would switch one of them off.
+		transition: opacity $base $ease var(--uwp-shaderbit-turn, 0s), translate $base $ease-out var(--uwp-shaderbit-turn, 0s), grid-template-rows $base $ease-out;
+
+		@for $i from 1 through 6 {
+
+			&:nth-child(#{$i}) {
+				--uwp-shaderbit-turn: calc(#{$i} * #{$fast} / 6);
+			}
+		}
+
+		@starting-style {
+			opacity: 0;
+			translate: 1.5rem 0;
+		}
+	}
+}
+
+// The three lines of the menu button turn into a cross and back.
+@mixin turn {
+	transform-origin: center;
+	transform-box: fill-box;
+
+	@include motion {
+		transition: translate $fast $ease, rotate $fast $ease, scale $fast $ease, opacity $fast $ease;
+	}
+}
+
+// A round button fills softly.
+@mixin glow {
+	@include motion {
+		transition: background-color $base ease, color $base ease, border-color $base ease, opacity $fast ease;
+	}
+}
+
+// The first picture comes to rest slowly. While the page scrolls it stays behind by up to a fifth of its
+// place. Browsers without scroll timelines show it still.
+@mixin settle {
+	position: absolute;
+	inset: -20% 0 0;
+	height: 120%;
+
+	@include motion {
+		animation: uwp-shaderbit-settle calc(1.5 * #{$sketch}) $ease-out both;
+	}
+
+	@include on-scroll {
+		animation: uwp-shaderbit-settle calc(1.5 * #{$sketch}) $ease-out both, uwp-shaderbit-parallax linear both;
+		animation-timeline: auto, scroll(root);
+		animation-range: normal, 0 52svh;
+	}
+
+	@at-root (without: all) {
+
+		@keyframes uwp-shaderbit-settle {
+
+			from {
+				opacity: 0;
+				scale: 1.08;
+			}
+		}
+
+		@keyframes uwp-shaderbit-parallax {
+
+			to {
+				translate: 0 16.66%;
+			}
+		}
+	}
+}
+
+// The first screen arrives once, in the pace of the elements that fade in while the page scrolls.
+@mixin arrive {
+	@include motion {
+		animation: uwp-arrive $slow $ease-out var(--uwp-arrive-delay, 0s) backwards;
+	}
+
+	@at-root (without: all) {
+
+		@keyframes uwp-arrive {
+
+			from {
+				opacity: 0;
+			}
+		}
+	}
+}
+
+// A line below a link draws itself again under the mouse.
+@mixin redraw {
+	@include motion {
+
+		&:hover {
+			animation: var(--uwp-link-motion, uwp-link-redraw) $base $ease-out;
+		}
+	}
+
+	@at-root (without: all) {
+
+		@keyframes uwp-link-redraw {
+
+			from {
+				background-size: 0 1px;
+			}
+		}
+	}
+}
+
+// The edges of a slider fade out, but only on the side where more waits. Two strips in the color of the section lie above the
+// row and only change their opacity, so nothing is painted again while it moves.
+@mixin soft-edges {
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset-block: 0;
+		z-index: var(--wp--custom--layer--raised, 1);
+		width: 2rem;
+		background: inherit;
+		opacity: 0;
+		pointer-events: none;
+
+		@include transition(opacity, $duration: $base);
+
+		@include wide($tablet-inside) {
+			width: 4rem;
+		}
+	}
+
+	&::before {
+		inset-inline-start: 0;
+		mask-image: linear-gradient(var(--uwp-shaderbit-to, to right), currentcolor, transparent);
+	}
+
+	&::after {
+		inset-inline-end: 0;
+		mask-image: linear-gradient(var(--uwp-shaderbit-to, to right), transparent, currentcolor);
+	}
+
+	&:dir(rtl) {
+		--uwp-shaderbit-to: to left;
+	}
+
+	// What has the focus is never covered.
+	&.has-before:not(:has(:focus-visible))::before,
+	&.has-after:not(:has(:focus-visible))::after {
+		opacity: 1;
+	}
+}
+
+// Rows that open from no height to the height of their content, in both directions.
+@mixin unfold {
+	@include motion {
+		transition: grid-template-rows $base $ease-out, content-visibility $base allow-discrete, visibility $base;
+	}
+}
+
+// What an unfolding row shows stands still and fades.
+@mixin uncover {
+	@include motion {
+		transition: opacity $fast $ease, content-visibility $base allow-discrete;
+	}
+}
+
+// The wide column inside a section that spans the screen.
+@mixin column {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: calc(var(--wp--style--global--wide-size, 90rem) + 2 * space(40));
+	margin-inline: auto;
+	padding-inline: space(40);
+}
+
+// Movements that follow the scroll bar. Only for large pictures, everything else fades in with the class "uwp-reveal".
+// A browser that does not know them, a printer and a visitor who wants no motion get the finished page.
+@mixin on-scroll {
+	@media screen and (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			@content;
+		}
+	}
+}
+
+// A large picture that starts in the column and grows to both edges with the first scrolling.
+@mixin grow {
+	clip-path: inset(0 #{$edge});
+
+	@include on-scroll {
+		animation: uwp-shaderbit-grow linear both;
+		animation-timeline: scroll();
+		animation-range: 0 16rem;
+	}
+
+	@at-root (without: all) {
+
+		@keyframes uwp-shaderbit-grow {
+
+			to {
+				clip-path: inset(0);
+			}
+		}
+	}
+}
+
+// Taller than its frame, it moves a little slower than the page.
+@mixin drift {
+	@include on-scroll {
+		height: 115%;
+		animation: uwp-shaderbit-drift linear both;
+		animation-timeline: view();
+	}
+
+	@at-root (without: all) {
+
+		@keyframes uwp-shaderbit-drift {
+
+			from {
+				translate: 0 -12%;
+			}
+
+			to {
+				translate: 0 0;
+			}
+		}
+	}
+}
+
+@mixin quiet {
+	color: $quiet;
+}
+
+@mixin line($side: block-start) {
+	border-#{$side}: $line-width solid $line-color;
+}
+
+// Out of sight, a screen reader still says it.
+@mixin visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@mixin cover {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+// A section with a color of its own.
+$colored: '[class*="is-style-section"], .has-background, .uwp-ground:not(.uwp-ground--page)';
+
+// Links whose markup comes from WordPress, so they cannot carry the class "uwp-link": the line draws itself from the left and
+// leaves to the right.
+@mixin draw-line($rest: 0%) {
+	background: linear-gradient(currentcolor, currentcolor) 100% 100% / #{$rest} 1px no-repeat;
+
+	@include sweep;
+
+	&:hover,
+	&:focus-visible {
+		background-position-x: 0;
+		background-size: 100% 1px;
+	}
+}
+
+@mixin quiet-link {
+	display: inline-block;
+	padding-block: 0.25rem;
+	color: inherit;
+	text-decoration: none;
+
+	@include draw-line;
+}
+
+// The focus ring of a button has the color of its words. It lies inside, or white words would give a white ring on a white page.
+@mixin inner-ring {
+
+	&:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: -0.5rem;
+	}
+}
+
+// The one link of a tile. Its area covers the whole tile, a screen reader hears only the title. The tile itself needs
+// position: relative, other links in it need a higher z-index. In the editor the text stays easy to click.
+@mixin tile-link($offset: 0.25rem) {
+	color: inherit;
+	text-decoration: none;
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: var(--wp--custom--layer--raised, 1);
+	}
+
+	&:focus-visible {
+		outline: 0;
+
+		&::after {
+			outline: 0.25rem solid currentcolor;
+			outline-offset: $offset;
+		}
+	}
+
+	.block-editor-block-list__block &::after {
+		content: none;
+	}
+}
+
+// Text at the foot of a section: words on the left, buttons on the right.
+@mixin foot($width: $tablet) {
+	display: grid;
+	gap: $to-text space(40);
+
+	@include wide($width) {
+		grid-template-columns: minmax(0, 36rem) auto;
+		justify-content: space-between;
+		align-items: end;
+	}
+}
+
+// Two buttons beside each other. On a phone both are as wide as the words.
+@mixin button-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+
+	> * {
+		--uwp-button-spread: space-between;
+
+		flex: 1 0 100%;
+
+		@include wide(30rem) {
+			flex: none;
+		}
+	}
+}
+
+// The top of a page or project: title, a few lines and a picture below.
+@mixin opening {
+
+	&__inner {
+		display: grid;
+		gap: $to-text space(40);
+		padding-block: calc(5rem + #{space(50)}) space(40);
+
+		@include column;
+
+		// Title and text share a row, so the picture below is on the first screen.
+		@include wide($desktop) {
+			grid-template-columns: 7fr 5fr;
+			align-items: first baseline;
+		}
+
+		.wp-block-breadcrumbs {
+			grid-column: 1 / -1;
+		}
+	}
+
+	&__media {
+		--uwp-credit-edge: calc(#{$edge} + 1rem);
+
+		height: min(60svh, 28rem);
+	}
+}

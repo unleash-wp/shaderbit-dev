@@ -1,0 +1,16 @@
+.uwp-line {
+  border-block-start: var(--uwp-line-width, var(--wp--custom--line--width, 1px)) solid var(--wp--custom--line--color, color-mix(in srgb, currentcolor 25%, transparent));
+}
+.uwp-line--sweep {
+  --uwp-line-width: 0rem;
+  background: linear-gradient(var(--wp--preset--color--accent-4, currentcolor), var(--wp--preset--color--accent-4, currentcolor)) 100% 0 / 0 1px no-repeat, linear-gradient(var(--wp--custom--line--color, color-mix(in srgb, currentcolor 25%, transparent)), var(--wp--custom--line--color, color-mix(in srgb, currentcolor 25%, transparent))) 0 0 / 100% 1px no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .uwp-line--sweep {
+    transition: background-size var(--wp--custom--motion--sweep, 0.5s) var(--wp--custom--motion--ease, cubic-bezier(0.4, 0, 0.2, 1)), border-color var(--wp--custom--motion--sweep, 0.5s) var(--wp--custom--motion--ease, cubic-bezier(0.4, 0, 0.2, 1));
+  }
+}
+.uwp-line--sweep:hover, .uwp-line--sweep:has(:focus-visible) {
+  background-position: 0 0;
+  background-size: 100% 1px;
+}

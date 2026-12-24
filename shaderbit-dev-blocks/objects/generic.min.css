@@ -1,0 +1,1 @@
+:where([class*=wp-block-uwp-]),:where([class*=wp-block-uwp-]) :where(h1,h2,h3,h4,p,ul,ol,li,dl,dd,figure,blockquote){margin:0}:where([class*=wp-block-uwp-]) :where(img){display:block;max-width:100%}:where([class*=wp-block-uwp-]){overflow-wrap:anywhere}

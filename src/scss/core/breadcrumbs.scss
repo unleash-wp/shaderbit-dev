@@ -1,0 +1,19 @@
+@use "../tools" as *;
+
+// Small and calm above the headline. Every link is high enough for a finger.
+.wp-block-breadcrumbs {
+	font-size: var(--wp--preset--font-size--small);
+
+	li:not(:last-child)::after {
+		margin-inline: 0.75rem;
+	}
+
+	a {
+		@include quiet-link;
+		@include quiet;
+	}
+
+	[aria-current] {
+		font-weight: $strong;
+	}
+}

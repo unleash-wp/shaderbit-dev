@@ -1,0 +1,133 @@
+@use "tools" as *;
+
+.wp-block-uwp-shaderbit-team {
+	--uwp-shaderbit-edge: max(#{space(40)}, (100cqi - var(--wp--style--global--wide-size, 90rem)) / 2);
+
+	container-type: inline-size;
+	display: grid;
+	gap: space(40);
+
+	&__head {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem space(40);
+		align-items: end;
+		justify-content: space-between;
+
+		@include column;
+	}
+
+	&__arrows {
+		display: flex;
+		gap: 0.5rem;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	// Begins below the heading and runs to the edge of the screen. The cut picture shows that there is more.
+	&__window {
+		position: relative;
+		min-width: 0;
+		background: inherit;
+
+		@include soft-edges;
+	}
+
+	&__track {
+		isolation: isolate;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-padding-inline: var(--uwp-shaderbit-edge);
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+
+		&:focus-visible {
+			outline: 0.25rem solid currentcolor;
+			outline-offset: -0.25rem;
+		}
+
+		// A wheel or a trackpad ends where the hand ends it.
+		@media (pointer: fine) {
+			scroll-snap-type: none;
+
+			:is(.has-before, .has-after) > & {
+				cursor: grab;
+			}
+		}
+
+		&.is-gliding {
+			scroll-snap-type: none;
+		}
+
+		&.is-held {
+			user-select: none;
+		}
+
+		&.is-dragged,
+		&.is-dragged a {
+			cursor: grabbing;
+		}
+	}
+
+	// Below the row itself, or the pictures cover the ring of the focus.
+	&__list {
+		position: relative;
+		z-index: -1;
+		display: grid;
+		grid-auto-columns: min(75cqi, 22rem);
+		grid-auto-flow: column;
+		gap: space(40);
+		box-sizing: border-box;
+		width: max-content;
+		min-width: 100%;
+		padding-inline: var(--uwp-shaderbit-edge);
+
+		@include wide($tablet-inside) {
+			grid-auto-columns: 40cqi;
+		}
+
+		@include wide($desktop) {
+			grid-auto-columns: min(26cqi, 26rem);
+		}
+
+		// One or two people share the row, and nothing has to scroll.
+		&:not(:has(> :nth-child(3))) {
+
+			@include wide($tablet-inside) {
+				grid-auto-columns: minmax(0, 1fr);
+				width: auto;
+			}
+		}
+
+		&--all {
+			grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+			grid-auto-flow: row;
+			width: auto;
+		}
+	}
+
+	&__person {
+		scroll-snap-align: start;
+	}
+
+	&__progress {
+		@include column;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	&__bar {
+		display: block;
+		height: 1px;
+		background: currentcolor;
+		transform-origin: 0 0;
+
+		&:dir(rtl) {
+			transform-origin: 100% 0;
+		}
+	}
+}

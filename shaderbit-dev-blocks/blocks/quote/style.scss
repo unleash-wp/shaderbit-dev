@@ -1,0 +1,42 @@
+@use "tools" as *;
+
+.wp-block-uwp-shaderbit-quote {
+	container-type: inline-size;
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	align-items: end;
+	overflow: clip;
+
+	&--picture {
+		--uwp-credit-edge: #{$edge};
+
+		box-sizing: border-box;
+		min-height: min(75svh, 40rem);
+	}
+
+	&__inner {
+		margin: 0;
+		position: relative;
+		display: grid;
+		gap: $to-text;
+
+		@include column;
+	}
+
+	&__text {
+
+		// In CSS, so the text can be typed in the editor without its marks.
+		p::before {
+			content: open-quote;
+		}
+
+		p::after {
+			content: close-quote;
+		}
+	}
+
+	&__by {
+		display: grid;
+	}
+}

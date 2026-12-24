@@ -1,0 +1,64 @@
+@use "tools" as *;
+
+.wp-block-uwp-shaderbit-project-intro {
+	--uwp-ground: var(--uwp-shaderbit-project, transparent);
+	--uwp-ground-text: var(--uwp-shaderbit-project-text, inherit);
+
+	// The color can be any, so muted text could become too weak on it.
+	--wp--custom--text--quiet: currentcolor;
+
+	container-type: inline-size;
+
+	@include opening;
+
+	&__summary {
+		max-width: 40rem;
+	}
+
+	&__details {
+		display: grid;
+		gap: 1.5rem;
+
+		@include wide($desktop) {
+			grid-column: 1 / -1;
+			padding-block-start: 1rem;
+		}
+	}
+
+	// A table on a phone, one row of columns on a wide screen.
+	&__facts {
+		--uwp-line-width: 0rem;
+
+		display: grid;
+
+		@include wide($desktop) {
+			grid-auto-columns: auto;
+			grid-auto-flow: column;
+			gap: space(40);
+			justify-content: space-between;
+			padding-block-start: 1.5rem;
+			--uwp-line-width: #{$line-width};
+		}
+	}
+
+	&__fact {
+		--uwp-line-width: #{$line-width};
+
+		// Links among words, not below each other.
+		--uwp-link-display: inline-block;
+		--uwp-link-height: 0;
+		--uwp-link-foot: 0rem;
+
+		display: grid;
+		grid-template-columns: 6rem 1fr;
+		gap: 0.25rem;
+		padding-block: 0.5rem;
+
+		@include wide($desktop) {
+			grid-template-columns: auto;
+			align-content: start;
+			padding: 0;
+			--uwp-line-width: 0rem;
+		}
+	}
+}

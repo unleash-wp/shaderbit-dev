@@ -1,0 +1,137 @@
+@use "tools" as *;
+
+.wp-block-uwp-shaderbit-statement {
+	container-type: inline-size;
+
+	&__inner {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: $to-text space(40);
+
+		@include column;
+
+		@include wide($tablet) {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+	}
+
+	&__title {
+		grid-column: 1 / -1;
+	}
+
+	&__picture {
+
+		&--main {
+			grid-column: 1 / -1;
+			--uwp-media-ratio: 4 / 3;
+		}
+
+		&--tall {
+			grid-column: 1 / span 4;
+			--uwp-media-ratio: 4 / 5;
+		}
+
+		&--small {
+			grid-column: 5 / span 2;
+			align-self: end;
+			--uwp-media-ratio: 1;
+		}
+	}
+
+	&__text {
+		display: grid;
+		gap: $to-button;
+		align-content: start;
+		justify-items: start;
+		grid-column: 1 / -1;
+		max-width: 36rem;
+	}
+
+	&__words {
+		display: grid;
+		gap: 1.5rem;
+		--uwp-text-wrap: pretty;
+	}
+
+	@include wide($tablet) {
+
+		// The tall picture stands beside the heading, the text right below it. The main picture runs to the edge of the screen.
+		&--collage &__title {
+			grid-column: 1 / span 8;
+			grid-row: 1;
+		}
+
+		&--collage &__picture--tall {
+			grid-column: 9 / -1;
+			grid-row: 1 / span 2;
+			--uwp-media-ratio: auto;
+		}
+
+		&--collage &__picture--main {
+			grid-column: 1 / span 8;
+			grid-row: 2 / span 2;
+			margin-inline-start: calc(-1 * max(space(40), (100cqi - var(--wp--style--global--wide-size, 90rem)) / 2));
+			--uwp-media-ratio: auto;
+		}
+
+		// Lies on the corner of the main picture.
+		&--collage &__picture--small {
+			z-index: var(--wp--custom--layer--raised, 1);
+			grid-column: 7 / span 2;
+			grid-row: 3;
+		}
+
+		&--collage &__text {
+			grid-column: 9 / -1;
+			grid-row: 3;
+		}
+
+		// Heading, text and button stand together in the middle of the picture.
+		&--side &__inner {
+			grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+			grid-template-rows: 1fr auto auto 1fr;
+			gap: 0 $beside;
+		}
+
+		&--side &__title {
+			grid-column: 2;
+			grid-row: 2;
+			padding-block-end: $to-text;
+		}
+
+		&--side &__text {
+			grid-column: 2;
+			grid-row: 3;
+		}
+
+		// Never shorter than the words beside it.
+		&--side &__picture--main {
+			grid-column: 1;
+			grid-row: 1 / -1;
+			width: 100%;
+			min-height: 100%;
+		}
+
+		&--picture-right &__inner {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+		}
+
+		&--picture-right &__picture--main {
+			grid-column: 2;
+		}
+
+		&--picture-right &__title,
+		&--picture-right &__text {
+			grid-column: 1;
+		}
+
+		&--side#{&}--no-picture &__title {
+			grid-column: 1;
+		}
+
+		&--side#{&}--no-picture &__text {
+			grid-column: 2;
+			grid-row: 2;
+		}
+	}
+}

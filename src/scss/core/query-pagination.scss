@@ -1,0 +1,32 @@
+@use "../tools" as *;
+
+// Every number is large enough for a finger. The current one has the brick line of the menus.
+.wp-block-query-pagination {
+
+	a {
+		text-decoration: none;
+
+		@include draw-line;
+	}
+
+	&-previous,
+	&-next {
+		padding-block: 0.5rem 0.25rem;
+	}
+
+	&-numbers {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.page-numbers {
+		min-width: 1.5rem;
+		padding: 0.5rem 0.5rem 0.25rem;
+		text-align: center;
+	}
+
+	.current {
+		background: linear-gradient(var(--wp--preset--color--accent-4), var(--wp--preset--color--accent-4)) 0 100% / 100% 2px no-repeat;
+	}
+}

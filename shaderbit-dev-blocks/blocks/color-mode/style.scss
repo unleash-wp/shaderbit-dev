@@ -1,0 +1,151 @@
+@use "tools" as *;
+
+:root[data-color-mode="light"] {
+	color-scheme: light;
+}
+
+:root[data-color-mode="dark"] {
+	color-scheme: dark;
+}
+
+// The page fades from one version to the other, only the switch keeps moving.
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: $fast;
+}
+
+::view-transition-old(uwp-shaderbit-color-mode) {
+	display: none;
+}
+
+::view-transition-new(uwp-shaderbit-color-mode) {
+	animation: none;
+}
+
+// The page knows the version before the first paint, aria-checked follows with the script.
+@mixin dark {
+	@media (prefers-color-scheme: dark) {
+
+		:root:not([data-color-mode="light"]) & {
+			@content;
+		}
+	}
+
+	:root[data-color-mode="dark"] & {
+		@content;
+	}
+}
+
+.wp-block-uwp-shaderbit-color-mode {
+	flex-shrink: 0;
+
+	@media (scripting: none) {
+		display: none;
+	}
+
+	&__switch {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		padding: 0;
+		font: inherit;
+		color: inherit;
+		background: none;
+		border: 0;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 0;
+		}
+	}
+
+	&:not(.has-label) &__label {
+		@include visually-hidden;
+	}
+
+	&__track {
+		display: grid;
+		align-items: center;
+		justify-items: start;
+		box-sizing: border-box;
+		width: 3.5rem;
+		height: 2rem;
+
+		// Forced colors draw this border and with it the shape.
+		border: 1px solid transparent;
+		border-radius: var(--wp--custom--radius--pill, 1rem);
+		background: color-mix(in srgb, currentcolor 25%, transparent);
+		backdrop-filter: blur(0.5rem);
+		view-transition-name: uwp-shaderbit-color-mode;
+	}
+
+	&__switch:focus-visible &__track {
+		outline: 0.25rem solid currentcolor;
+		outline-offset: 0.25rem;
+	}
+
+	&__knob {
+		--uwp-shaderbit-stretch: 0rem;
+
+		display: grid;
+		place-items: center;
+		width: calc(1.75rem + var(--uwp-shaderbit-stretch));
+		height: 1.75rem;
+		color: color("accent-3");
+		background: color("on-accent-3");
+		border-radius: var(--wp--custom--radius--pill, 1rem);
+		box-shadow: 0 0.25rem 0.5rem color-mix(in srgb, #{color("accent-3")} 25%, transparent);
+
+		@include motion {
+			transition:
+				translate $base $ease-out,
+				width $fast $ease-out;
+		}
+
+		@include dark {
+			translate: calc(1.5rem - var(--uwp-shaderbit-stretch)) 0;
+		}
+
+		@media (forced-colors: active) {
+			color: buttonface;
+			background: buttontext;
+			forced-color-adjust: none;
+		}
+	}
+
+	&__switch:active &__knob {
+		--uwp-shaderbit-stretch: 0.5rem;
+	}
+
+	&__sun,
+	&__moon {
+		grid-area: 1 / 1;
+		width: 1rem;
+		height: 1rem;
+		fill: none;
+		stroke: currentcolor;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+
+		@include transition(opacity, $duration: $base);
+	}
+
+	&__moon {
+		opacity: 0;
+
+		@include dark {
+			opacity: 1;
+		}
+	}
+
+	&__sun {
+		@include dark {
+			opacity: 0;
+		}
+	}
+}

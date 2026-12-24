@@ -1,0 +1,11 @@
+.wp-block-uwp-shaderbit-figure {
+  display: grid;
+  gap: 0.5rem;
+  padding-block-start: var(--wp--preset--spacing--30, 1rem);
+}
+.wp-block-uwp-shaderbit-figure__value {
+  font-variant-numeric: tabular-nums;
+}
+.wp-block-uwp-shaderbit-figure__label {
+  --uwp-text-line: var(--wp--custom--text--list, 1.25);
+}

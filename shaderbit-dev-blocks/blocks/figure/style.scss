@@ -1,0 +1,15 @@
+@use "tools" as *;
+
+.wp-block-uwp-shaderbit-figure {
+	display: grid;
+	gap: 0.5rem;
+	padding-block-start: space(30);
+
+	&__value {
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__label {
+		--uwp-text-line: #{lines("list")};
+	}
+}

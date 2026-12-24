@@ -1,0 +1,14 @@
+.wp-block-uwp-shaderbit-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 1rem;
+  padding: 0 var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+}
+.wp-block-uwp-shaderbit-notice[hidden] {
+  display: none;
+}
+.wp-block-uwp-shaderbit-notice__text {
+  padding-block: 0.75rem;
+}

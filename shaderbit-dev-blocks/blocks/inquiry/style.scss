@@ -1,0 +1,9 @@
+@use "tools" as *;
+
+.wp-block-uwp-shaderbit-inquiry {
+	flex-shrink: 0;
+
+	&__link {
+		--uwp-link-space: 0;
+	}
+}

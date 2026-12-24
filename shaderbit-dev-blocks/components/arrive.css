@@ -1,0 +1,10 @@
+@media (prefers-reduced-motion: no-preference) {
+  .uwp-arrive {
+    animation: uwp-arrive var(--wp--custom--motion--slow, 0.8s) var(--wp--custom--motion--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1)) var(--uwp-arrive-delay, 0s) backwards;
+  }
+}
+@keyframes uwp-arrive {
+  from {
+    opacity: 0;
+  }
+}

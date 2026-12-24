@@ -1,0 +1,48 @@
+@use "tools" as *;
+
+// Component: a round button or link with one icon. It fills with the accent color.
+:root .uwp-round {
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: var(--uwp-round-size, 3rem);
+	height: var(--uwp-round-size, 3rem);
+	padding: 0;
+	color: var(--uwp-round-text, inherit);
+	background-color: var(--uwp-round-ground, transparent);
+	border: 1px solid var(--uwp-round-edge, color-mix(in srgb, currentcolor 50%, transparent));
+	border-radius: var(--wp--custom--radius--round, 50%);
+	cursor: pointer;
+
+	@include glow;
+
+	@include inner-ring;
+
+	// The second selector is for an icon inside a larger link.
+	&:is(:hover, :focus-visible):not([aria-disabled="true"]),
+	&--part:is(:hover > *) {
+		--uwp-round-text: #{color("on-accent-1")};
+		--uwp-round-ground: #{color("accent-1")};
+		--uwp-round-edge: #{color("accent-1")};
+	}
+
+	// At the end of a slider. It stays where it is and keeps the focus.
+	&[aria-disabled="true"] {
+		opacity: 0.35;
+		cursor: default;
+	}
+
+	svg {
+		width: 1.5rem;
+		height: 1.5rem;
+	}
+}
+
+// A variant weighs as much as one class, so a block can set the variables again.
+.uwp-round {
+
+	&--soft {
+		--uwp-round-ground: color-mix(in srgb, currentcolor 14%, transparent);
+		--uwp-round-edge: transparent;
+	}
+}

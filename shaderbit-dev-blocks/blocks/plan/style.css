@@ -1,0 +1,96 @@
+.wp-block-uwp-shaderbit-plan {
+  container-type: inline-size;
+}
+.wp-block-uwp-shaderbit-plan__inner {
+  display: grid;
+  gap: var(--wp--preset--spacing--50, clamp(2.5rem, 5vw, 4rem));
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--wp--style--global--wide-size, 90rem) + 2 * var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem)));
+  margin-inline: auto;
+  padding-inline: var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+}
+@container (min-width: 60rem) {
+  .wp-block-uwp-shaderbit-plan__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(4rem, 6vw, 7rem);
+  }
+}
+.wp-block-uwp-shaderbit-plan--alone {
+  --uwp-section-start: 0rem;
+  --uwp-section-end: 0rem;
+}
+.wp-block-uwp-shaderbit-plan--alone .wp-block-uwp-shaderbit-plan__inner {
+  display: block;
+  width: 100%;
+  padding-inline: 0;
+}
+.wp-block-uwp-shaderbit-plan__words {
+  display: grid;
+  gap: 2rem;
+}
+.wp-block-uwp-shaderbit-plan__text {
+  max-width: 30rem;
+}
+.wp-block-uwp-shaderbit-plan__drawing {
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: currentcolor;
+}
+.wp-block-uwp-shaderbit-plan__drawing path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.wp-block-uwp-shaderbit-plan__drawing.uwp-reveal.is-waiting {
+  opacity: 1;
+  translate: none;
+}
+.wp-block-uwp-shaderbit-plan__drawing.uwp-reveal.is-waiting path {
+  stroke-dashoffset: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wp-block-uwp-shaderbit-plan__drawing.uwp-reveal.is-coming path {
+    transition: stroke-dashoffset calc(2 * var(--wp--custom--motion--slow, 0.8s)) var(--wp--custom--motion--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1));
+  }
+}
+.wp-block-uwp-shaderbit-plan__drawing.uwp-reveal.is-coming path:nth-child(2) {
+  transition-delay: calc(1 * calc(var(--wp--custom--motion--fast, 0.3s) * 0.4));
+}
+.wp-block-uwp-shaderbit-plan__drawing.uwp-reveal.is-coming path:nth-child(3) {
+  transition-delay: calc(2 * calc(var(--wp--custom--motion--fast, 0.3s) * 0.4));
+}
+.wp-block-uwp-shaderbit-plan__drawing.uwp-reveal.is-coming path:nth-child(4) {
+  transition-delay: calc(3 * calc(var(--wp--custom--motion--fast, 0.3s) * 0.4));
+}
+.wp-block-uwp-shaderbit-plan__drawing.uwp-reveal.is-coming path:nth-child(5) {
+  transition-delay: calc(4 * calc(var(--wp--custom--motion--fast, 0.3s) * 0.4));
+}
+.wp-block-uwp-shaderbit-plan__drawing.uwp-reveal.is-coming path:nth-child(6) {
+  transition-delay: calc(5 * calc(var(--wp--custom--motion--fast, 0.3s) * 0.4));
+}
+.wp-block-uwp-shaderbit-plan__drawing.uwp-reveal.is-coming path:nth-child(7) {
+  transition-delay: calc(6 * calc(var(--wp--custom--motion--fast, 0.3s) * 0.4));
+}
+.wp-block-uwp-shaderbit-plan__drawing.uwp-reveal.is-coming path:nth-child(8) {
+  transition-delay: calc(7 * calc(var(--wp--custom--motion--fast, 0.3s) * 0.4));
+}
+.wp-block-uwp-shaderbit-plan__drawing.uwp-reveal.is-coming path:nth-child(9) {
+  transition-delay: calc(8 * calc(var(--wp--custom--motion--fast, 0.3s) * 0.4));
+}
+.wp-block-uwp-shaderbit-plan__wall {
+  stroke-width: 5;
+}
+.wp-block-uwp-shaderbit-plan__line {
+  stroke-width: 1.5;
+}
+.wp-block-uwp-shaderbit-plan__route {
+  stroke: var(--wp--preset--color--accent-4, currentcolor);
+  stroke-width: 2;
+}
+.wp-block-uwp-shaderbit-plan__room {
+  fill: currentcolor;
+  stroke: none;
+  text-anchor: middle;
+}

@@ -1,0 +1,40 @@
+@use "tools" as *;
+
+// Component: a link with a line below it, as high as a finger needs. The line draws itself again under the mouse.
+:root .uwp-link {
+	display: var(--uwp-link-display, inline-flex);
+	align-items: center;
+	width: fit-content;
+	min-height: var(--uwp-link-height, 2.75rem);
+	padding-block: var(--uwp-link-space, 0);
+	font-weight: var(--uwp-link-weight, inherit);
+	color: inherit;
+	text-decoration: none;
+	background: linear-gradient(currentcolor, currentcolor) var(--uwp-link-from, 0) calc(100% - var(--uwp-link-foot, 0.5rem)) / var(--uwp-link-line, 100%) 1px no-repeat;
+
+	@include sweep;
+	@include redraw;
+}
+
+// A variant weighs as much as one class, so a block can set the variables again.
+.uwp-link {
+	--uwp-link-weight: #{$strong};
+
+	// One of several below each other: plain words, the line comes with the mouse from the left and leaves to the right.
+	&--quiet {
+		--uwp-link-display: inline-block;
+		--uwp-link-height: 0;
+		--uwp-link-space: 0.25rem;
+		--uwp-link-weight: initial;
+		--uwp-link-foot: 0rem;
+		--uwp-link-line: 0%;
+		--uwp-link-from: 100%;
+		--uwp-link-motion: none;
+
+		&:hover,
+		&:focus-visible {
+			--uwp-link-line: 100%;
+			--uwp-link-from: 0;
+		}
+	}
+}

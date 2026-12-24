@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
+	"version": 3,
+	"title": "Soft",
+	"slug": "section-soft",
+	"blockTypes": [
+		"core/group",
+		"uwp-shaderbit/hero",
+		"uwp-shaderbit/section-title",
+		"uwp-shaderbit/statement",
+		"uwp-shaderbit/boxes",
+		"uwp-shaderbit/project-list",
+		"uwp-shaderbit/plan",
+		"uwp-shaderbit/team",
+		"uwp-shaderbit/quote",
+		"uwp-shaderbit/cta"
+	],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|accent-2",
+			"text": "var:preset|color|contrast"
+		},
+		"elements": {
+			"button": {
+				"color": {
+					"background": "var:preset|color|contrast",
+					"text": "var:preset|color|base"
+				}
+			}
+		}
+	}
+}

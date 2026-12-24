@@ -1,0 +1,22 @@
+.wp-block-uwp-shaderbit-section-title {
+  container-type: inline-size;
+}
+.wp-block-uwp-shaderbit-section-title__inner {
+  display: grid;
+  gap: 2rem var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+}
+@container (min-width: 45rem) {
+  .wp-block-uwp-shaderbit-section-title__inner {
+    grid-template-columns: minmax(0, 36rem) auto;
+    justify-content: space-between;
+    align-items: end;
+  }
+}
+@container (min-width: 60rem) {
+  .wp-block-uwp-shaderbit-section-title__inner {
+    grid-template-columns: 8fr 4fr;
+  }
+}
+.wp-block-uwp-shaderbit-section-title + * {
+  --uwp-shaderbit-space-before: 0rem;
+}

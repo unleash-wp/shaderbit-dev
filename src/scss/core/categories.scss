@@ -1,0 +1,23 @@
+@use "../tools" as *;
+
+// Topics as a row of links above a list. The current one has the brick line of the menus.
+.wp-block-categories {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 2rem;
+	padding: 0;
+	margin-block-start: $to-text;
+	list-style: none;
+
+	a {
+		display: inline-block;
+		padding-block: 0.5rem 0.25rem;
+		text-decoration: none;
+
+		@include draw-line;
+
+		&[aria-current] {
+			background: linear-gradient(var(--wp--preset--color--accent-4), var(--wp--preset--color--accent-4)) 0 100% / 100% 2px no-repeat;
+		}
+	}
+}

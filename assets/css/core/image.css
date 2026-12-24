@@ -1,0 +1,58 @@
+.wp-lightbox-container button.lightbox-trigger {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--wp--custom--radius--round);
+}
+
+.wp-lightbox-overlay {
+  color-scheme: dark;
+}
+.wp-lightbox-overlay .scrim {
+  background-image: linear-gradient(var(--wp--preset--color--accent-3), var(--wp--preset--color--accent-3));
+  opacity: 1;
+}
+.wp-lightbox-overlay .wp-lightbox-close-button, .wp-lightbox-overlay .wp-lightbox-close-button:hover, .wp-lightbox-overlay .wp-lightbox-close-button:focus, .wp-lightbox-overlay .wp-lightbox-close-button:not(:hover):not(:active):not(.has-background),
+.wp-lightbox-overlay .wp-lightbox-navigation-button,
+.wp-lightbox-overlay .wp-lightbox-navigation-button:hover,
+.wp-lightbox-overlay .wp-lightbox-navigation-button:focus,
+.wp-lightbox-overlay .wp-lightbox-navigation-button:not(:hover):not(:active):not(.has-background) {
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  background: color-mix(in srgb, var(--wp--preset--color--accent-3) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wp--preset--color--on-accent-3) 60%, transparent);
+  border-radius: var(--wp--custom--radius--round);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wp-lightbox-overlay .wp-lightbox-close-button, .wp-lightbox-overlay .wp-lightbox-close-button:hover, .wp-lightbox-overlay .wp-lightbox-close-button:focus, .wp-lightbox-overlay .wp-lightbox-close-button:not(:hover):not(:active):not(.has-background),
+  .wp-lightbox-overlay .wp-lightbox-navigation-button,
+  .wp-lightbox-overlay .wp-lightbox-navigation-button:hover,
+  .wp-lightbox-overlay .wp-lightbox-navigation-button:focus,
+  .wp-lightbox-overlay .wp-lightbox-navigation-button:not(:hover):not(:active):not(.has-background) {
+    transition: background-color var(--wp--custom--motion--base, 0.4s) ease, color var(--wp--custom--motion--base, 0.4s) ease, border-color var(--wp--custom--motion--base, 0.4s) ease, opacity var(--wp--custom--motion--fast, 0.3s) ease;
+  }
+}
+.wp-lightbox-overlay .wp-lightbox-close-button:hover:not(:disabled):not(.has-background),
+.wp-lightbox-overlay .wp-lightbox-navigation-button:hover:not(:disabled):not(.has-background) {
+  background: var(--wp--preset--color--accent-1);
+  border-color: var(--wp--preset--color--accent-1);
+}
+.wp-lightbox-overlay .wp-lightbox-close-button:focus-visible,
+.wp-lightbox-overlay .wp-lightbox-navigation-button:focus-visible {
+  outline: 0.25rem solid var(--wp--preset--color--on-accent-3);
+  outline-offset: 0.25rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wp-lightbox-overlay.zoom.active .lightbox-image-container,
+  .wp-lightbox-overlay.zoom.active .scrim {
+    animation-duration: var(--wp--custom--motion--fast, 0.3s);
+    animation-timing-function: var(--wp--custom--motion--ease, cubic-bezier(0.4, 0, 0.2, 1));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wp-lightbox-overlay.zoom.show-closing-animation:not(.active) .lightbox-image-container,
+  .wp-lightbox-overlay.zoom.show-closing-animation:not(.active) .scrim {
+    animation-duration: 0.4s;
+    animation-timing-function: var(--wp--custom--motion--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1));
+  }
+}

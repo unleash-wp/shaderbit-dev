@@ -1,0 +1,20 @@
+@use "tools" as *;
+
+// Object: the space above and below a section. Blocks and groups of WordPress carry it, so all pages have the same rhythm.
+.uwp-section {
+	padding-block: var(--uwp-section-start, #{space(60)}) var(--uwp-section-end, #{space(60)});
+
+	// A heading of its own belongs to the section after it.
+	&--head {
+		--uwp-section-end: 0rem;
+
+		+ .uwp-section {
+			--uwp-section-start: #{space(40)};
+		}
+	}
+
+	// Two sections in the color of the page need the space between them only once.
+	&:not(#{$colored}, .uwp-section--head) + &:not(#{$colored}) {
+		--uwp-section-start: 0rem;
+	}
+}

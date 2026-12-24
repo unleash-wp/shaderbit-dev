@@ -1,0 +1,101 @@
+.uwp-media {
+  position: var(--uwp-media-position, relative);
+  inset: var(--uwp-media-inset, auto);
+  z-index: var(--uwp-media-layer, auto);
+  overflow: clip;
+  aspect-ratio: var(--uwp-media-ratio, auto);
+  background-color: var(--uwp-media-ground, transparent);
+}
+.uwp-media__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--uwp-media-focus, center);
+  scale: var(--uwp-media-zoom, none);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .uwp-media__image {
+    transition: scale var(--wp--custom--motion--slow, 0.8s) var(--wp--custom--motion--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1));
+  }
+}
+.uwp-media--wide {
+  --uwp-media-ratio: 3 / 2;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .uwp-media--drift .uwp-media__image {
+      height: 115%;
+      animation: uwp-shaderbit-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes uwp-shaderbit-drift {
+  from {
+    translate: 0 -12%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+.uwp-media--parallax .uwp-media__image {
+  position: absolute;
+  inset: -20% 0 0;
+  height: 120%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .uwp-media--parallax .uwp-media__image {
+    animation: uwp-shaderbit-settle calc(1.5 * var(--wp--custom--motion--draw, 1.6s)) var(--wp--custom--motion--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .uwp-media--parallax .uwp-media__image {
+      animation: uwp-shaderbit-settle calc(1.5 * var(--wp--custom--motion--draw, 1.6s)) var(--wp--custom--motion--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1)) both, uwp-shaderbit-parallax linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 52svh;
+    }
+  }
+}
+@keyframes uwp-shaderbit-settle {
+  from {
+    opacity: 0;
+    scale: 1.08;
+  }
+}
+@keyframes uwp-shaderbit-parallax {
+  to {
+    translate: 0 16.66%;
+  }
+}
+.uwp-media--mono .uwp-media__image {
+  filter: grayscale(1) contrast(1.05);
+}
+.uwp-media--grow {
+  clip-path: inset(0 max(var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem)), (100% - var(--wp--style--global--wide-size, 90rem)) / 2));
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .uwp-media--grow {
+      animation: uwp-shaderbit-grow linear both;
+      animation-timeline: scroll();
+      animation-range: 0 16rem;
+    }
+  }
+}
+@keyframes uwp-shaderbit-grow {
+  to {
+    clip-path: inset(0);
+  }
+}
+.uwp-media--top {
+  --uwp-media-focus: top;
+}
+.uwp-media--bottom {
+  --uwp-media-focus: bottom;
+}
+.uwp-media--fill {
+  --uwp-media-position: absolute;
+  --uwp-media-inset: 0;
+  --uwp-media-layer: -1;
+}

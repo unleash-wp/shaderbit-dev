@@ -1,0 +1,72 @@
+@use "tools" as *;
+
+// Component: every button our blocks print, see uwp_shaderbit_button(). Shape and font come from theme.json. A variant and a
+// section only set variables. WordPress writes its rules with :root, so does this file.
+:root .uwp-button {
+	display: inline-flex;
+	gap: 1rem;
+	align-items: center;
+	justify-content: var(--uwp-button-spread, center);
+	min-height: var(--uwp-button-height, 3.5rem);
+	padding-inline: var(--uwp-button-inset, var(--wp--custom--button--padding-inline, 1.75rem));
+	font-size: var(--uwp-button-size, #{size("small")});
+	border: 1px solid var(--uwp-button-edge, transparent);
+	text-align: center;
+	text-decoration: none;
+
+	&--small {
+		--uwp-button-height: 2.75rem;
+		--uwp-button-inset: 1.25rem;
+	}
+
+	&--large {
+		--uwp-button-height: 4.75rem;
+		--uwp-button-inset: 2.5rem;
+		--uwp-button-size: #{size("large")};
+	}
+
+	// Without one of these two the button has the colors of its section.
+	&--accent,
+	&--outline {
+		color: var(--uwp-button-text);
+		background-color: var(--uwp-button-ground);
+	}
+
+	// A section on a color of its own sets --uwp-button-accent, or red would vanish on red. The fill gets darker, so the words
+	// can be read while it runs.
+	&--accent {
+		--uwp-button-text: var(--uwp-button-on-accent, #{color("on-accent-1")});
+		--uwp-button-ground: var(--uwp-button-accent, #{color("accent-1")});
+		--uwp-button-fill: color-mix(in srgb, var(--uwp-button-ground) var(--uwp-button-tone, 65%), var(--uwp-button-on-accent, #{color("accent-3")}));
+		--uwp-button-fill-text: var(--uwp-button-text);
+	}
+
+	&--outline {
+		--uwp-button-text: currentcolor;
+		--uwp-button-ground: var(--uwp-button-behind, transparent);
+		--uwp-button-edge: var(--uwp-button-frame, color-mix(in srgb, currentcolor 50%, transparent));
+		--uwp-button-fill: color-mix(in srgb, currentcolor 16%, transparent);
+		--uwp-button-fill-text: currentcolor;
+
+		&:hover,
+		&:focus-visible {
+			--uwp-button-ground: transparent;
+			--uwp-button-edge: currentcolor;
+		}
+
+		// The one that is chosen from a row.
+		&[aria-current] {
+			--uwp-button-text: #{color("base")};
+			--uwp-button-ground: #{color("contrast")};
+			--uwp-button-edge: transparent;
+			--uwp-button-fill: transparent;
+			--uwp-button-fill-text: var(--uwp-button-text);
+		}
+	}
+
+	&--forward {
+		--uwp-button-spread: space-between;
+
+		@include chevron;
+	}
+}

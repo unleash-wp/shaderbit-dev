@@ -1,0 +1,68 @@
+:root .uwp-button {
+  display: inline-flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: var(--uwp-button-spread, center);
+  min-height: var(--uwp-button-height, 3.5rem);
+  padding-inline: var(--uwp-button-inset, var(--wp--custom--button--padding-inline, 1.75rem));
+  font-size: var(--uwp-button-size, var(--wp--preset--font-size--small, 1rem));
+  border: 1px solid var(--uwp-button-edge, transparent);
+  text-align: center;
+  text-decoration: none;
+}
+:root .uwp-button--small {
+  --uwp-button-height: 2.75rem;
+  --uwp-button-inset: 1.25rem;
+}
+:root .uwp-button--large {
+  --uwp-button-height: 4.75rem;
+  --uwp-button-inset: 2.5rem;
+  --uwp-button-size: var(--wp--preset--font-size--large, clamp(1.25rem, 2vw, 1.5rem));
+}
+:root .uwp-button--accent, :root .uwp-button--outline {
+  color: var(--uwp-button-text);
+  background-color: var(--uwp-button-ground);
+}
+:root .uwp-button--accent {
+  --uwp-button-text: var(--uwp-button-on-accent, var(--wp--preset--color--on-accent-1, var(--wp--preset--color--base, canvas)));
+  --uwp-button-ground: var(--uwp-button-accent, var(--wp--preset--color--accent-1, var(--wp--preset--color--contrast, canvastext)));
+  --uwp-button-fill: color-mix(in srgb, var(--uwp-button-ground) var(--uwp-button-tone, 65%), var(--uwp-button-on-accent, var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext))));
+  --uwp-button-fill-text: var(--uwp-button-text);
+}
+:root .uwp-button--outline {
+  --uwp-button-text: currentcolor;
+  --uwp-button-ground: var(--uwp-button-behind, transparent);
+  --uwp-button-edge: var(--uwp-button-frame, color-mix(in srgb, currentcolor 50%, transparent));
+  --uwp-button-fill: color-mix(in srgb, currentcolor 16%, transparent);
+  --uwp-button-fill-text: currentcolor;
+}
+:root .uwp-button--outline:hover, :root .uwp-button--outline:focus-visible {
+  --uwp-button-ground: transparent;
+  --uwp-button-edge: currentcolor;
+}
+:root .uwp-button--outline[aria-current] {
+  --uwp-button-text: var(--wp--preset--color--base, canvas);
+  --uwp-button-ground: var(--wp--preset--color--contrast, canvastext);
+  --uwp-button-edge: transparent;
+  --uwp-button-fill: transparent;
+  --uwp-button-fill-text: var(--uwp-button-text);
+}
+:root .uwp-button--forward {
+  --uwp-button-spread: space-between;
+}
+:root .uwp-button--forward::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid currentcolor;
+  border-width: 2px 2px 0 0;
+  rotate: 45deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root .uwp-button--forward::after {
+    transition: translate var(--wp--custom--motion--fast, 0.3s) var(--wp--custom--motion--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1));
+  }
+}
+:root .uwp-button--forward:hover::after, :root .uwp-button--forward:focus-visible::after {
+  translate: 0.25rem 0;
+}

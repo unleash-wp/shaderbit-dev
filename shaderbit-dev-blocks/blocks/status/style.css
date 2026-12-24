@@ -1,0 +1,13 @@
+.wp-block-uwp-shaderbit-status.has-dot {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+.wp-block-uwp-shaderbit-status.has-dot::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--uwp-shaderbit-signal, currentcolor);
+  border-radius: var(--wp--custom--radius--round, 50%);
+}

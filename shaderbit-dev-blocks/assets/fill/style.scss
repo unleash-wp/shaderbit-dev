@@ -1,0 +1,34 @@
+@use "tools" as *;
+
+// Only an element that leads somewhere fills, from one edge of the screen to the other. The page cuts off what a scrollbar covers.
+.fills:has(a) {
+	--uwp-shaderbit-side: max(#{space(40)}, (100vw - var(--wp--style--global--wide-size, 90rem)) / 2);
+
+	position: relative;
+	isolation: isolate;
+
+	// The words change while the color runs below them.
+	@include transition(color, $duration: $sweep, $curve: $ease);
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0 calc(-1 * var(--uwp-shaderbit-side));
+		z-index: -1;
+		background: color("accent-1");
+		clip-path: circle(0 at calc(var(--uwp-shaderbit-x, calc(50% - var(--uwp-shaderbit-side))) + var(--uwp-shaderbit-side)) var(--uwp-shaderbit-y, 50%));
+
+		@include transition(clip-path, $duration: $sweep, $curve: $ease);
+	}
+
+	&:hover,
+	&:has(a:focus-visible) {
+		--wp--custom--text--quiet: currentcolor;
+
+		color: color("on-accent-1");
+
+		&::before {
+			clip-path: circle(calc(var(--uwp-shaderbit-reach, 75%) + var(--uwp-shaderbit-side) + #{space(40)}) at calc(var(--uwp-shaderbit-x, calc(50% - var(--uwp-shaderbit-side))) + var(--uwp-shaderbit-side)) var(--uwp-shaderbit-y, 50%));
+		}
+	}
+}

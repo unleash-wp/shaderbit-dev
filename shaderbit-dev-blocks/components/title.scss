@@ -1,0 +1,32 @@
+@use "sass:list";
+@use "tools" as *;
+
+$steps: (
+	display: (size("display"), 500),
+	section: (size("xx-large"), 500),
+	part: (size("x-large"), 600),
+	card: (size("card"), 600),
+	small: (size("large"), 600),
+);
+
+// Component: every heading, and words that look like one. All values are in theme.json under settings.custom.title. One class
+// for the step belongs to it, and a section that needs another value sets the variable of theme.json for itself.
+// The space around it belongs to the container.
+:root .uwp-title {
+	font-family: var(--wp--custom--title--font, inherit);
+	font-size: var(--uwp-title-size);
+	font-weight: var(--uwp-title-weight);
+	line-height: var(--uwp-title-line);
+	letter-spacing: var(--wp--custom--title--tracking, -0.03em);
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+
+	@each $name, $values in $steps {
+
+		&--#{$name} {
+			--uwp-title-size: var(--wp--custom--title--#{$name}--size, #{list.nth($values, 1)});
+			--uwp-title-weight: var(--wp--custom--title--#{$name}--weight, var(--wp--custom--title--weight, #{list.nth($values, 2)}));
+			--uwp-title-line: var(--wp--custom--title--#{$name}--line, 1.1);
+		}
+	}
+}

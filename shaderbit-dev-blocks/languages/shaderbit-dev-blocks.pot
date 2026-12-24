@@ -1,0 +1,2069 @@
+# Copyright (C) 2026 UnleashWP
+# This file is distributed under the UnleashWP Starter Theme License, PHP code GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Shaderbit Blocks 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shaderbit-dev-blocks\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-24T01:07:17+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: shaderbit-dev-blocks\n"
+
+#. Plugin Name of the plugin
+#: shaderbit-dev-blocks.php
+msgid "Shaderbit Blocks"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: shaderbit-dev-blocks.php
+msgid "https://www.unleash-wp.com/"
+msgstr ""
+
+#. Description of the plugin
+#: shaderbit-dev-blocks.php
+msgid "The blocks, projects and company details of the theme Shaderbit, built with Easy Fields. Works with every block theme."
+msgstr ""
+
+#. Author of the plugin
+#: shaderbit-dev-blocks.php
+msgid "UnleashWP"
+msgstr ""
+
+#. Author URI of the plugin
+#: shaderbit-dev-blocks.php
+msgid "https://www.unleash-wp.com"
+msgstr ""
+
+#: blocks/accordion/block.php:14
+#: blocks/accordion/block.php:18
+#: blocks/questions/block.php:47
+msgid "Questions and answers"
+msgstr ""
+
+#: blocks/accordion/block.php:19
+msgid "These are questions with their answers. Search engines and AI then read them as such."
+msgstr ""
+
+#. translators: %d: number of the box
+#: blocks/boxes/block.php:18
+#, php-format
+msgid "Box %d"
+msgstr ""
+
+#: blocks/boxes/block.php:22
+#: blocks/project-list/block.php:105
+msgid "Title"
+msgstr ""
+
+#: blocks/boxes/block.php:23
+msgid "A box without a title is not shown. The sizes follow from the order."
+msgstr ""
+
+#: blocks/boxes/block.php:27
+#: blocks/cta/block.php:39
+#: blocks/inquiry/block.php:33
+#: blocks/plan/block.php:33
+#: blocks/questions/block.php:19
+#: blocks/section-title/block.php:33
+#: blocks/statement/block.php:37
+#: blocks/status/block.php:37
+#: inc/details.php:125
+msgid "Text"
+msgstr ""
+
+#: blocks/boxes/block.php:28
+msgid "One sentence is enough."
+msgstr ""
+
+#: blocks/boxes/block.php:33
+#: blocks/cta/block.php:44
+#: blocks/cta/block.php:51
+#: blocks/hero/block.php:144
+#: blocks/hero/block.php:151
+#: blocks/person/block.php:57
+#: blocks/person/block.php:61
+#: blocks/plan/block.php:49
+#: blocks/project-list/block.php:173
+#: blocks/service/block.php:57
+#: blocks/service/block.php:61
+#: blocks/statement/block.php:83
+#: blocks/statement/block.php:87
+#: inc/details.php:130
+msgid "Link"
+msgstr ""
+
+#: blocks/boxes/block.php:34
+msgid "Makes the whole box a link and shows a chevron."
+msgstr ""
+
+#: blocks/boxes/block.php:39
+msgid "Background"
+msgstr ""
+
+#: blocks/boxes/block.php:40
+msgid "The text gets the color that is easy to read on it."
+msgstr ""
+
+#: blocks/boxes/block.php:44
+#: blocks/hero/block.php:51
+#: blocks/service/block.php:51
+msgid "Picture"
+msgstr ""
+
+#: blocks/boxes/block.php:45
+msgid "Lies on the background color, which darkens or lightens it behind the text. At least 1600 pixels wide."
+msgstr ""
+
+#: blocks/boxes/block.php:55
+msgid "Boxes"
+msgstr ""
+
+#: blocks/boxes/block.php:56
+msgid "Up to six boxes of different sizes that fill the rows together. A whole box can be clicked."
+msgstr ""
+
+#: blocks/boxes/block.php:67
+#: blocks/service/block.php:67
+msgid "New buildings"
+msgstr ""
+
+#: blocks/boxes/block.php:68
+#: blocks/service/block.php:68
+msgid "From the plot to the finished house."
+msgstr ""
+
+#: blocks/boxes/block.php:70
+msgid "Conversions"
+msgstr ""
+
+#: blocks/boxes/block.php:71
+msgid "We keep what still works."
+msgstr ""
+
+#: blocks/boxes/block.php:72
+msgid "Interiors"
+msgstr ""
+
+#: blocks/boxes/block.php:73
+msgid "Stairs, shelves and light."
+msgstr ""
+
+#: blocks/color-mode/block.php:16
+msgid "Light and dark"
+msgstr ""
+
+#: blocks/color-mode/block.php:17
+msgid "A switch between light and dark colors. Until a visitor uses it, the device decides."
+msgstr ""
+
+#: blocks/color-mode/block.php:24
+#: blocks/person/block.php:32
+#: blocks/quote/block.php:38
+#: blocks/service/block.php:32
+#: blocks/steps/block.php:28
+#: inc/site-plan.php:211
+msgid "Name"
+msgstr ""
+
+#: blocks/color-mode/block.php:25
+msgid "Screen readers say it. Leave empty for \"Dark colors\"."
+msgstr ""
+
+#: blocks/color-mode/block.php:29
+msgid "Name beside the switch"
+msgstr ""
+
+#: blocks/color-mode/block.php:30
+#: blocks/credit/block.php:43
+msgid "Show the name"
+msgstr ""
+
+#: blocks/color-mode/render.php:17
+msgid "Dark colors"
+msgstr ""
+
+#: blocks/contact/block.php:16
+msgid "Contact details"
+msgstr ""
+
+#: blocks/contact/block.php:17
+msgid "Email, phone, address and hours from the page \"Company details\"."
+msgstr ""
+
+#: blocks/contact/block.php:28
+msgid "Show"
+msgstr ""
+
+#: blocks/contact/block.php:29
+msgid "What is empty under \"Company details\" is left out."
+msgstr ""
+
+#: blocks/contact/block.php:31
+#: blocks/contact/render.php:26
+#: blocks/person/block.php:66
+#: inc/details.php:40
+#: inc/details.php:59
+msgid "Email"
+msgstr ""
+
+#: blocks/contact/block.php:32
+#: blocks/contact/render.php:27
+#: inc/details.php:44
+#: inc/details.php:60
+msgid "Phone"
+msgstr ""
+
+#: blocks/contact/block.php:33
+#: blocks/contact/render.php:28
+#: inc/bindings.php:18
+#: inc/details.php:48
+msgid "Address"
+msgstr ""
+
+#: blocks/contact/block.php:34
+#: blocks/contact/render.php:29
+#: inc/bindings.php:19
+#: inc/details.php:88
+msgid "Hours"
+msgstr ""
+
+#: blocks/contact/block.php:40
+msgid "Size"
+msgstr ""
+
+#: blocks/contact/block.php:41
+msgid "Large is made for the contact page, Lines for the footer."
+msgstr ""
+
+#: blocks/contact/block.php:43
+msgid "Normal"
+msgstr ""
+
+#: blocks/contact/block.php:44
+msgid "Large"
+msgstr ""
+
+#: blocks/contact/block.php:45
+msgid "Lines"
+msgstr ""
+
+#: blocks/credit/block.php:16
+#: blocks/credit/block.php:32
+#: blocks/credit/render.php:36
+msgid "Built with"
+msgstr ""
+
+#: blocks/credit/block.php:17
+msgid "One line that names the tools behind this website. Made for the footer."
+msgstr ""
+
+#: blocks/credit/block.php:25
+msgid "Name the agency"
+msgstr ""
+
+#: blocks/credit/block.php:26
+msgid "Kreo Pulse designs and builds websites like this one. The line links to them."
+msgstr ""
+
+#: blocks/credit/block.php:31
+msgid "Text before the names"
+msgstr ""
+
+#: blocks/credit/block.php:37
+msgid "Show the logo"
+msgstr ""
+
+#: blocks/credit/render.php:16
+#: inc/helpers.php:78
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: blocks/credit/render.php:33
+msgctxt "followed by the name of an agency"
+msgid "Website by"
+msgstr ""
+
+#: blocks/credit/render.php:36
+msgid "and"
+msgstr ""
+
+#: blocks/cta/block.php:19
+msgid "Call to action"
+msgstr ""
+
+#: blocks/cta/block.php:20
+msgid "A large invitation at the end of a page."
+msgstr ""
+
+#: blocks/cta/block.php:31
+#: blocks/hero/block.php:31
+#: blocks/person/block.php:28
+#: blocks/project-list/block.php:29
+#: blocks/quote/block.php:28
+#: blocks/service/block.php:28
+#: blocks/statement/block.php:28
+msgid "Content"
+msgstr ""
+
+#: blocks/cta/block.php:35
+#: blocks/plan/block.php:28
+#: blocks/project-list/block.php:33
+#: blocks/questions/block.php:15
+#: blocks/section-title/block.php:28
+#: blocks/statement/block.php:32
+#: blocks/steps/block.php:15
+#: blocks/team/editor.js:30
+msgid "Heading"
+msgstr ""
+
+#: blocks/cta/block.php:48
+#: blocks/hero/block.php:148
+msgid "Main button"
+msgstr ""
+
+#: blocks/cta/block.php:49
+#: blocks/hero/block.php:149
+msgid "Inquiry uses the way set on the page \"Company details\"."
+msgstr ""
+
+#: blocks/cta/block.php:50
+#: blocks/hero/block.php:150
+msgid "Inquiry"
+msgstr ""
+
+#: blocks/cta/block.php:52
+#: blocks/hero/block.php:152
+msgid "None"
+msgstr ""
+
+#: blocks/cta/block.php:58
+#: blocks/hero/block.php:158
+#: blocks/inquiry/block.php:24
+#: inc/details.php:84
+msgid "Text on the button"
+msgstr ""
+
+#: blocks/cta/block.php:59
+#: blocks/drawing/block.php:34
+#: blocks/hero/block.php:159
+#: blocks/inquiry/block.php:25
+msgid "Leave empty to use the text from \"Company details\"."
+msgstr ""
+
+#: blocks/cta/block.php:72
+#: blocks/hero/block.php:172
+msgid "Main link"
+msgstr ""
+
+#: blocks/cta/block.php:88
+msgid "Tell us what has to work"
+msgstr ""
+
+#: blocks/cta/block.php:89
+msgid "A few lines are enough to start."
+msgstr ""
+
+#: blocks/drawing/block.php:16
+msgid "Headline with drawing"
+msgstr ""
+
+#: blocks/drawing/block.php:17
+msgid "A headline whose last line runs on into the drawing of a house. Made for the footer."
+msgstr ""
+
+#: blocks/drawing/block.php:27
+msgid "Headline"
+msgstr ""
+
+#: blocks/drawing/block.php:28
+msgid "Two short lines look best. The line begins after the last one."
+msgstr ""
+
+#: blocks/drawing/block.php:33
+msgid "Text on the first button"
+msgstr ""
+
+#: blocks/drawing/block.php:38
+msgid "The first button leads to"
+msgstr ""
+
+#: blocks/drawing/block.php:39
+#: blocks/inquiry/block.php:40
+msgid "Leave empty to use the inquiry from \"Company details\"."
+msgstr ""
+
+#: blocks/drawing/block.php:43
+msgid "Text on the phone button"
+msgstr ""
+
+#: blocks/drawing/block.php:44
+msgid "It calls the number from \"Company details\". Leave empty for no second button."
+msgstr ""
+
+#: blocks/drawing/block.php:49
+msgid ""
+"Every house\n"
+"starts with a line"
+msgstr ""
+
+#: blocks/figure/block.php:16
+msgid "Figure"
+msgstr ""
+
+#: blocks/figure/block.php:17
+msgid "One number and what it stands for. Put several into a grid."
+msgstr ""
+
+#: blocks/figure/block.php:27
+msgid "Number"
+msgstr ""
+
+#: blocks/figure/block.php:28
+msgid "A number with an optional sign or unit, such as 98% or 12."
+msgstr ""
+
+#: blocks/figure/block.php:32
+msgid "What it counts"
+msgstr ""
+
+#: blocks/figure/block.php:36
+msgid "More about it"
+msgstr ""
+
+#: blocks/figure/block.php:37
+msgid "One sentence, optional."
+msgstr ""
+
+#: blocks/figure/block.php:42
+msgid "Source"
+msgstr ""
+
+#: blocks/figure/block.php:43
+msgid "Where the number comes from, optional."
+msgstr ""
+
+#: blocks/figure/block.php:47
+msgid "Link to the source"
+msgstr ""
+
+#: blocks/figure/block.php:60
+msgid "98%"
+msgstr ""
+
+#: blocks/figure/block.php:61
+msgid "of clients come back"
+msgstr ""
+
+#: blocks/figure/render.php:31
+msgid "Source:"
+msgstr ""
+
+#: blocks/hero/block.php:19
+msgid "Hero"
+msgstr ""
+
+#: blocks/hero/block.php:20
+msgid "The first screen of the site: a picture, a large statement and two buttons."
+msgstr ""
+
+#: blocks/hero/block.php:35
+msgid "Statement"
+msgstr ""
+
+#: blocks/hero/block.php:36
+msgid "Two to six words work best. A line break stays."
+msgstr ""
+
+#: blocks/hero/block.php:41
+msgid "Introduction"
+msgstr ""
+
+#: blocks/hero/block.php:42
+#: blocks/person/block.php:41
+msgid "One or two sentences."
+msgstr ""
+
+#: blocks/hero/block.php:47
+#: blocks/person/block.php:46
+#: blocks/quote/block.php:46
+#: blocks/service/block.php:47
+#: blocks/statement/block.php:43
+msgid "Image"
+msgstr ""
+
+#: blocks/hero/block.php:52
+msgid "At least 2400 pixels wide. Without a picture the area shows the theme color."
+msgstr ""
+
+#: blocks/hero/block.php:57
+msgid "Place of the picture"
+msgstr ""
+
+#: blocks/hero/block.php:59
+msgid "Above the text"
+msgstr ""
+
+#: blocks/hero/block.php:60
+msgid "Below the text"
+msgstr ""
+
+#: blocks/hero/block.php:61
+msgid "Behind the text"
+msgstr ""
+
+#: blocks/hero/block.php:75
+msgid "Black and white"
+msgstr ""
+
+#: blocks/hero/block.php:76
+msgid "Show the picture without colors"
+msgstr ""
+
+#: blocks/hero/block.php:88
+#: blocks/quote/block.php:56
+#: inc/picture.php:22
+msgid "Keep in view"
+msgstr ""
+
+#: blocks/hero/block.php:89
+#: blocks/quote/block.php:57
+msgid "The part of the picture that stays visible when it is cropped."
+msgstr ""
+
+#: blocks/hero/block.php:91
+#: blocks/quote/block.php:59
+msgid "Center"
+msgstr ""
+
+#: blocks/hero/block.php:92
+#: blocks/quote/block.php:60
+#: inc/picture.php:25
+msgid "Top"
+msgstr ""
+
+#: blocks/hero/block.php:93
+#: blocks/quote/block.php:61
+#: inc/picture.php:27
+msgid "Bottom"
+msgstr ""
+
+#: blocks/hero/block.php:107
+msgid "Color over the picture"
+msgstr ""
+
+#: blocks/hero/block.php:108
+msgid "The text gets the color that is easy to read on it. Background goes with light and dark pages."
+msgstr ""
+
+#: blocks/hero/block.php:121
+msgid "Strength of the color"
+msgstr ""
+
+#: blocks/hero/block.php:122
+#: blocks/quote/block.php:76
+msgid "Choose Strong when the text is hard to read."
+msgstr ""
+
+#: blocks/hero/block.php:124
+#: blocks/quote/block.php:78
+msgid "Medium"
+msgstr ""
+
+#: blocks/hero/block.php:125
+#: blocks/quote/block.php:79
+msgid "Strong"
+msgstr ""
+
+#: blocks/hero/block.php:187
+msgid "Second link"
+msgstr ""
+
+#: blocks/hero/block.php:193
+#: blocks/project-list/block.php:184
+#: blocks/statement/block.php:93
+msgid "Display"
+msgstr ""
+
+#: blocks/hero/block.php:197
+msgid "Height"
+msgstr ""
+
+#: blocks/hero/block.php:199
+msgid "Tall"
+msgstr ""
+
+#: blocks/hero/block.php:200
+msgid "Compact"
+msgstr ""
+
+#: blocks/hero/block.php:220
+msgid "Homes made of wood and light"
+msgstr ""
+
+#: blocks/hero/block.php:221
+msgid "We plan homes, schools and libraries."
+msgstr ""
+
+#: blocks/inquiry/block.php:16
+msgid "Inquiry button"
+msgstr ""
+
+#: blocks/inquiry/block.php:17
+msgid "Leads to your page, email or phone, as set under \"Company details\". Made for header and footer."
+msgstr ""
+
+#: blocks/inquiry/block.php:29
+msgid "Look"
+msgstr ""
+
+#: blocks/inquiry/block.php:31
+msgid "Filled"
+msgstr ""
+
+#: blocks/inquiry/block.php:32
+msgid "Outline"
+msgstr ""
+
+#: blocks/inquiry/block.php:39
+msgid "Leads to"
+msgstr ""
+
+#: blocks/menu-badge/block.php:14
+msgid "Badge"
+msgstr ""
+
+#: blocks/menu-badge/block.php:18
+msgid "Text beside the link"
+msgstr ""
+
+#: blocks/menu-badge/block.php:19
+msgid "Two or three words, for example \"New\" or \"2 open roles\"."
+msgstr ""
+
+#: blocks/notice/block.php:16
+#: inc/details.php:117
+msgid "Notice"
+msgstr ""
+
+#: blocks/notice/block.php:17
+msgid "A line above the header, for holidays or news. You switch it on under \"Company details\"."
+msgstr ""
+
+#: blocks/notice/render.php:18
+msgid "The notice is off. You switch it on under \"Company details\"."
+msgstr ""
+
+#: blocks/page-intro/block.php:16
+msgid "Page opening"
+msgstr ""
+
+#: blocks/page-intro/block.php:17
+msgid "Title, excerpt and featured image of the page. Edit them in the page itself."
+msgstr ""
+
+#: blocks/person/block.php:16
+msgid "Team member"
+msgstr ""
+
+#: blocks/person/block.php:17
+msgid "One person of the team. Works with and without a photo."
+msgstr ""
+
+#: blocks/person/block.php:36
+msgid "Role"
+msgstr ""
+
+#: blocks/person/block.php:40
+msgid "About"
+msgstr ""
+
+#: blocks/person/block.php:50
+msgid "Photo"
+msgstr ""
+
+#: blocks/person/block.php:51
+msgid "Optional, portrait. Use photos for all people or for none."
+msgstr ""
+
+#: blocks/person/block.php:62
+msgid "Optional. The photo and the text then lead to this page."
+msgstr ""
+
+#: blocks/person/block.php:67
+msgid "Shown to everyone. Leave empty if you do not want that."
+msgstr ""
+
+#: blocks/person/block.php:72
+#: blocks/team/block.php:40
+msgid "Mara Lindt"
+msgstr ""
+
+#: blocks/person/block.php:73
+#: blocks/team/block.php:41
+msgid "Founder, architect"
+msgstr ""
+
+#: blocks/person/block.php:74
+msgid "Draws the first sketch on the plot, not at the desk."
+msgstr ""
+
+#: blocks/plan/block.php:16
+msgid "Floor plan"
+msgstr ""
+
+#: blocks/plan/block.php:17
+msgid "A floor plan that draws itself once, with or without a text beside it."
+msgstr ""
+
+#: blocks/plan/block.php:38
+msgid "Names of the rooms"
+msgstr ""
+
+#: blocks/plan/block.php:39
+msgid "Write the names into the plan"
+msgstr ""
+
+#: blocks/plan/block.php:43
+msgid "Way through the house"
+msgstr ""
+
+#: blocks/plan/block.php:44
+msgid "Draw the way from the door in the accent color"
+msgstr ""
+
+#: blocks/plan/block.php:56
+msgid "We plan around your day"
+msgstr ""
+
+#: blocks/plan/block.php:57
+msgid "We walk through your day first, then we draw."
+msgstr ""
+
+#: blocks/plan/render.php:26
+msgid "Bedroom"
+msgstr ""
+
+#: blocks/plan/render.php:27
+msgid "Study"
+msgstr ""
+
+#: blocks/plan/render.php:28
+msgid "Bath"
+msgstr ""
+
+#: blocks/plan/render.php:29
+msgid "Kitchen"
+msgstr ""
+
+#: blocks/plan/render.php:30
+msgid "Living room"
+msgstr ""
+
+#: blocks/plan/render.php:48
+msgid "Floor plan of a house"
+msgstr ""
+
+#: blocks/project-intro/block.php:16
+msgid "Project opening"
+msgstr ""
+
+#: blocks/project-intro/block.php:17
+msgid "Title, summary, details and picture of a project, in the color of the project. Edit them in the project itself."
+msgstr ""
+
+#: blocks/project-intro/render.php:18
+msgid "The opening of a project shows here, on the page of that project."
+msgstr ""
+
+#: blocks/project-intro/render.php:24
+#: inc/projects.php:91
+msgid "Place"
+msgstr ""
+
+#: blocks/project-intro/render.php:25
+#: inc/projects.php:95
+msgid "Building"
+msgstr ""
+
+#: blocks/project-intro/render.php:26
+msgid "Area"
+msgstr ""
+
+#: blocks/project-intro/render.php:27
+#: inc/projects.php:82
+msgid "Client"
+msgstr ""
+
+#: blocks/project-intro/render.php:28
+#: blocks/project-intro/render.php:38
+#: blocks/project-list/block.php:51
+#: blocks/service/block.php:16
+#: inc/projects.php:26
+msgid "Service"
+msgstr ""
+
+#: blocks/project-intro/render.php:29
+#: inc/projects.php:86
+msgid "Year"
+msgstr ""
+
+#: blocks/project-intro/render.php:30
+#: blocks/project-list/block.php:80
+#: blocks/status/block.php:16
+#: inc/projects.php:106
+msgid "Status"
+msgstr ""
+
+#: blocks/project-intro/render.php:31
+#: inc/projects.php:112
+msgid "Handover"
+msgstr ""
+
+#: blocks/project-intro/render.php:47
+msgid "Visit the project"
+msgstr ""
+
+#: blocks/project-list/block.php:16
+msgid "Project list"
+msgstr ""
+
+#: blocks/project-list/block.php:17
+msgid "Shows projects with their picture. They come from the menu \"Projects\"."
+msgstr ""
+
+#: blocks/project-list/block.php:34
+#: blocks/service/block.php:52
+msgid "Optional."
+msgstr ""
+
+#: blocks/project-list/block.php:39
+#: inc/projects.php:44
+#: inc/projects.php:50
+msgid "Projects"
+msgstr ""
+
+#: blocks/project-list/block.php:40
+msgid "Choose \"Of the current page\" only in the template of the project archive."
+msgstr ""
+
+#: blocks/project-list/block.php:42
+#: inc/projects.php:49
+msgid "All projects"
+msgstr ""
+
+#: blocks/project-list/block.php:43
+msgid "Chosen by hand"
+msgstr ""
+
+#: blocks/project-list/block.php:44
+msgid "One service"
+msgstr ""
+
+#: blocks/project-list/block.php:45
+msgid "Of the current page"
+msgstr ""
+
+#: blocks/project-list/block.php:66
+msgid "Projects to show"
+msgstr ""
+
+#: blocks/project-list/block.php:81
+msgid "Every status"
+msgstr ""
+
+#: blocks/project-list/block.php:102
+msgid "Sort by"
+msgstr ""
+
+#: blocks/project-list/block.php:104
+msgid "Number under \"Order\""
+msgstr ""
+
+#: blocks/project-list/block.php:106
+msgid "Date"
+msgstr ""
+
+#: blocks/project-list/block.php:107
+msgid "Floor area"
+msgstr ""
+
+#: blocks/project-list/block.php:136
+msgid "Direction"
+msgstr ""
+
+#: blocks/project-list/block.php:138
+msgid "Ascending"
+msgstr ""
+
+#: blocks/project-list/block.php:139
+msgid "Descending"
+msgstr ""
+
+#: blocks/project-list/block.php:159
+msgid "Filter"
+msgstr ""
+
+#: blocks/project-list/block.php:160
+msgid "Let visitors choose a service"
+msgstr ""
+
+#: blocks/project-list/block.php:177
+msgid "Link below the list"
+msgstr ""
+
+#: blocks/project-list/block.php:178
+msgid "For example to all projects."
+msgstr ""
+
+#: blocks/project-list/block.php:188
+#: blocks/statement/block.php:97
+msgid "Layout"
+msgstr ""
+
+#: blocks/project-list/block.php:190
+msgid "Pictures"
+msgstr ""
+
+#: blocks/project-list/block.php:191
+msgid "Rows"
+msgstr ""
+
+#: blocks/project-list/block.php:198
+msgid "Number of projects"
+msgstr ""
+
+#: blocks/project-list/block.php:199
+msgid "Leave empty to show all."
+msgstr ""
+
+#: blocks/project-list/block.php:222
+msgid "Recent projects"
+msgstr ""
+
+#: blocks/project-list/render.php:48
+msgid "Projects by service"
+msgstr ""
+
+#: blocks/project-list/render.php:79
+msgid "Pages of the project list"
+msgstr ""
+
+#: blocks/project-next/block.php:16
+#: blocks/project-next/render.php:28
+#: blocks/project-next/render.php:47
+msgid "Next project"
+msgstr ""
+
+#: blocks/project-next/block.php:17
+msgid "A large link to the project that follows in the list."
+msgstr ""
+
+#: blocks/project-next/render.php:18
+msgid "The next project shows here, on the page of a project."
+msgstr ""
+
+#. translators: %d: number of the question
+#: blocks/questions/block.php:28
+#, php-format
+msgid "Question %d"
+msgstr ""
+
+#: blocks/questions/block.php:32
+msgid "Question"
+msgstr ""
+
+#: blocks/questions/block.php:33
+msgid "Only a question with an answer is shown."
+msgstr ""
+
+#: blocks/questions/block.php:37
+msgid "Answer"
+msgstr ""
+
+#: blocks/questions/block.php:48
+msgid "A heading beside up to eight questions. Each opens to show its answer, and search engines read them as questions and answers."
+msgstr ""
+
+#: blocks/questions/block.php:59
+msgid "Common questions"
+msgstr ""
+
+#: blocks/questions/block.php:60
+msgid "What does a project cost?"
+msgstr ""
+
+#: blocks/questions/block.php:61
+msgid "Name a range. Visitors who know it ask better questions."
+msgstr ""
+
+#: blocks/questions/block.php:62
+msgid "How long does it take?"
+msgstr ""
+
+#: blocks/questions/block.php:63
+msgid "Say how long most projects take and what it depends on."
+msgstr ""
+
+#: blocks/quote/block.php:16
+msgid "Client quote"
+msgstr ""
+
+#: blocks/quote/block.php:17
+msgid "What a client says about you, on a color or over a picture."
+msgstr ""
+
+#: blocks/quote/block.php:32
+msgid "Quote"
+msgstr ""
+
+#: blocks/quote/block.php:33
+msgid "Without quotation marks, they are added."
+msgstr ""
+
+#: blocks/quote/block.php:42
+msgid "Role and company"
+msgstr ""
+
+#: blocks/quote/block.php:50
+msgid "Picture behind the quote"
+msgstr ""
+
+#: blocks/quote/block.php:51
+msgid "Optional. A calm picture works best."
+msgstr ""
+
+#: blocks/quote/block.php:75
+msgid "Shade over the picture"
+msgstr ""
+
+#: blocks/quote/block.php:94
+msgid "They asked better questions than we did."
+msgstr ""
+
+#: blocks/quote/block.php:95
+msgid "Client name"
+msgstr ""
+
+#: blocks/quote/block.php:96
+msgid "Role, company"
+msgstr ""
+
+#: blocks/section-title/block.php:16
+msgid "Section heading"
+msgstr ""
+
+#: blocks/section-title/block.php:17
+msgid "A large heading with a short text beside it. Services, questions or people follow below."
+msgstr ""
+
+#: blocks/section-title/block.php:29
+msgid "Two to five words work best."
+msgstr ""
+
+#: blocks/section-title/block.php:34
+msgid "Optional, one or two sentences."
+msgstr ""
+
+#: blocks/section-title/block.php:40
+msgid "What we do"
+msgstr ""
+
+#: blocks/section-title/block.php:41
+msgid "Four services that work alone or together."
+msgstr ""
+
+#: blocks/service/block.php:17
+msgid "One service as a wide row. Add one block for each service."
+msgstr ""
+
+#: blocks/service/block.php:36
+#: blocks/steps/block.php:33
+msgid "Description"
+msgstr ""
+
+#: blocks/service/block.php:41
+msgid "What is included"
+msgstr ""
+
+#: blocks/service/block.php:42
+msgid "One entry per line."
+msgstr ""
+
+#: blocks/service/block.php:62
+msgid "For example to the projects of this service. The whole row leads there."
+msgstr ""
+
+#: blocks/service/block.php:69
+msgid ""
+"Sketch and model\n"
+"Permits\n"
+"Cost plan"
+msgstr ""
+
+#: blocks/social/block.php:16
+#: inc/details.php:141
+msgid "Social links"
+msgstr ""
+
+#: blocks/social/block.php:17
+msgid "The profiles from the page \"Company details\" as round buttons."
+msgstr ""
+
+#: blocks/statement/block.php:16
+msgid "Text with pictures"
+msgstr ""
+
+#: blocks/statement/block.php:17
+msgid "A large statement with a text and one to three pictures."
+msgstr ""
+
+#: blocks/statement/block.php:38
+msgid "An empty line starts a new paragraph."
+msgstr ""
+
+#: blocks/statement/block.php:47
+msgid "Main picture"
+msgstr ""
+
+#: blocks/statement/block.php:48
+msgid "Landscape works best."
+msgstr ""
+
+#: blocks/statement/block.php:53
+msgid "Tall picture"
+msgstr ""
+
+#: blocks/statement/block.php:54
+msgid "Portrait, beside the heading."
+msgstr ""
+
+#: blocks/statement/block.php:68
+msgid "Small picture"
+msgstr ""
+
+#: blocks/statement/block.php:69
+msgid "Square, next to the main picture."
+msgstr ""
+
+#: blocks/statement/block.php:98
+msgid "Collage shows up to three pictures."
+msgstr ""
+
+#: blocks/statement/block.php:100
+msgid "Collage"
+msgstr ""
+
+#: blocks/statement/block.php:101
+msgid "Side by side"
+msgstr ""
+
+#: blocks/statement/block.php:108
+msgid "Picture is on the"
+msgstr ""
+
+#: blocks/statement/block.php:110
+msgid "Left"
+msgstr ""
+
+#: blocks/statement/block.php:111
+msgid "Right"
+msgstr ""
+
+#: blocks/statement/block.php:127
+msgid "Buildings that can be repaired"
+msgstr ""
+
+#: blocks/statement/block.php:128
+msgid "You talk to the people who do the work."
+msgstr ""
+
+#: blocks/status/block.php:17
+msgid "Says whether you can be reached now, from the hours under \"Company details\", or shows a short text of yours."
+msgstr ""
+
+#: blocks/status/block.php:28
+msgid "Shows"
+msgstr ""
+
+#: blocks/status/block.php:30
+msgid "Opening status"
+msgstr ""
+
+#: blocks/status/block.php:31
+msgid "Your own text"
+msgstr ""
+
+#: blocks/status/block.php:38
+msgid "A few words about your time, for example \"Taking new projects\"."
+msgstr ""
+
+#. translators: %d: number of the entry
+#: blocks/steps/block.php:23
+#, php-format
+msgid "Entry %d"
+msgstr ""
+
+#: blocks/steps/block.php:29
+msgid "An entry without a name is not shown."
+msgstr ""
+
+#: blocks/steps/block.php:43
+msgid "Steps"
+msgstr ""
+
+#: blocks/steps/block.php:44
+msgid "A heading above up to six steps with an icon each."
+msgstr ""
+
+#: blocks/steps/block.php:55
+msgid "From the first sketch to the keys"
+msgstr ""
+
+#: blocks/steps/block.php:57
+msgid "Draw"
+msgstr ""
+
+#: blocks/steps/block.php:58
+msgid "You see plans and models you can read."
+msgstr ""
+
+#: blocks/steps/block.php:60
+msgid "Build"
+msgstr ""
+
+#: blocks/steps/block.php:61
+msgid "One of us is on site every week."
+msgstr ""
+
+#: blocks/team/block.php:16
+#: blocks/team/render.php:21
+msgid "Team"
+msgstr ""
+
+#: blocks/team/block.php:17
+msgid "The people of the office side by side. Visitors swipe, drag or use the arrows."
+msgstr ""
+
+#: blocks/team/block.php:34
+msgid "The people who plan and build"
+msgstr ""
+
+#: blocks/team/block.php:47
+msgid "Jonas Weber"
+msgstr ""
+
+#: blocks/team/block.php:48
+msgid "Architect"
+msgstr ""
+
+#: blocks/team/render.php:46
+msgid "Previous person"
+msgstr ""
+
+#: blocks/team/render.php:49
+msgid "Next person"
+msgstr ""
+
+#: blocks/wordmark/block.php:16
+msgid "Large site name"
+msgstr ""
+
+#: blocks/wordmark/block.php:17
+msgid "The site title across the full width. Made for the end of the footer."
+msgstr ""
+
+#: inc/bindings.php:17
+#: inc/details.php:34
+msgid "One sentence about you"
+msgstr ""
+
+#: inc/bindings.php:20
+msgid "Copyright line"
+msgstr ""
+
+#: inc/bindings.php:21
+msgid "Address of the inquiry button"
+msgstr ""
+
+#: inc/bindings.php:29
+#: inc/details.php:19
+msgid "Company details"
+msgstr ""
+
+#: inc/credit.php:15
+msgid "AI generated"
+msgstr ""
+
+#: inc/credit.php:16
+msgid "AI modified"
+msgstr ""
+
+#: inc/credit.php:61
+msgid "Not specified"
+msgstr ""
+
+#: inc/credit.php:67
+#: inc/credit.php:161
+msgid "Photo credit"
+msgstr ""
+
+#: inc/credit.php:69
+msgid "The name that is shown on the picture."
+msgstr ""
+
+#: inc/credit.php:72
+#: inc/icons.php:68
+msgid "AI"
+msgstr ""
+
+#: inc/credit.php:75
+msgid "Choose this for pictures that look real but were made or changed with AI. The sign is always visible."
+msgstr ""
+
+#. translators: %s: name of the photographer
+#: inc/credit.php:137
+#, php-format
+msgid "Photo: %s"
+msgstr ""
+
+#: inc/details.php:31
+msgid "Contact"
+msgstr ""
+
+#: inc/details.php:35
+msgid "Search engines and assistants read it as the description of your company."
+msgstr ""
+
+#: inc/details.php:52
+msgid "Inquiries"
+msgstr ""
+
+#: inc/details.php:55
+msgid "People reach you by"
+msgstr ""
+
+#: inc/details.php:56
+msgid "Decides what every inquiry button on the site does."
+msgstr ""
+
+#: inc/details.php:58
+msgid "Page"
+msgstr ""
+
+#: inc/details.php:66
+msgid "Page for inquiries"
+msgstr ""
+
+#: inc/details.php:67
+msgid "For example your contact page or a booking service."
+msgstr ""
+
+#: inc/details.php:72
+msgid "Subject of the email"
+msgstr ""
+
+#: inc/details.php:73
+msgid "Filled in for the visitor. The email goes to the address under Contact."
+msgstr ""
+
+#: inc/details.php:78
+msgid "Phone number"
+msgstr ""
+
+#: inc/details.php:79
+msgid "The button calls the number under Contact."
+msgstr ""
+
+#: inc/details.php:85
+msgid "Leave empty for \"Start a project\"."
+msgstr ""
+
+#: inc/details.php:91
+msgid "Days you can be reached"
+msgstr ""
+
+#: inc/details.php:97
+msgid "From"
+msgstr ""
+
+#: inc/details.php:102
+msgid "Until"
+msgstr ""
+
+#: inc/details.php:107
+msgid "Closed for a while"
+msgstr ""
+
+#: inc/details.php:108
+msgid "Show that you are away"
+msgstr ""
+
+#: inc/details.php:112
+msgid "Back on"
+msgstr ""
+
+#: inc/details.php:113
+msgid "From this day on the normal hours show again."
+msgstr ""
+
+#: inc/details.php:120
+msgid "Notice above the header"
+msgstr ""
+
+#: inc/details.php:121
+msgid "Show a line on every page"
+msgstr ""
+
+#: inc/details.php:136
+msgid "Show until"
+msgstr ""
+
+#: inc/details.php:137
+msgid "The notice disappears by itself after this day."
+msgstr ""
+
+#: inc/details.php:211
+msgid "Start a project"
+msgstr ""
+
+#: inc/helpers.php:77
+msgid "Read more"
+msgstr ""
+
+#: inc/hours.php:17
+msgid "Monday"
+msgstr ""
+
+#: inc/hours.php:18
+msgid "Tuesday"
+msgstr ""
+
+#: inc/hours.php:19
+msgid "Wednesday"
+msgstr ""
+
+#: inc/hours.php:20
+msgid "Thursday"
+msgstr ""
+
+#: inc/hours.php:21
+msgid "Friday"
+msgstr ""
+
+#: inc/hours.php:22
+msgid "Saturday"
+msgstr ""
+
+#: inc/hours.php:23
+msgid "Sunday"
+msgstr ""
+
+#. translators: 1: first day, 2: last day
+#: inc/hours.php:55
+#, php-format
+msgid "%1$s to %2$s"
+msgstr ""
+
+#. translators: 1: days, 2: opening time, 3: closing time
+#: inc/hours.php:59
+#, php-format
+msgid "%1$s, %2$s to %3$s"
+msgstr ""
+
+#: inc/hours.php:73
+msgid "We are away at the moment"
+msgstr ""
+
+#. translators: %s: date
+#: inc/hours.php:75
+#, php-format
+msgid "We are away and back on %s"
+msgstr ""
+
+#. translators: %s: closing time
+#: inc/hours.php:90
+#, php-format
+msgid "Open now, until %s"
+msgstr ""
+
+#. translators: %s: opening time
+#: inc/hours.php:97
+#, php-format
+msgid "Closed now, open today from %s"
+msgstr ""
+
+#. translators: 1: day, 2: opening time
+#: inc/hours.php:107
+#, php-format
+msgid "Closed now, open %1$s from %2$s"
+msgstr ""
+
+#: inc/icons.php:105
+msgid "This icon picker is part of Easy SVG Pro, a paid plugin."
+msgstr ""
+
+#: inc/icons.php:106
+msgid "Easy SVG Pro, a paid plugin, replaces this list with an icon picker."
+msgstr ""
+
+#: inc/icons.php:116
+msgid "Icon"
+msgstr ""
+
+#: inc/icons.php:149
+msgid "View Easy SVG Pro"
+msgstr ""
+
+#: inc/notice.php:18
+msgid "Visitors see your pages as before, but you can edit the sections only with the plugin Easy Fields. Activate it under Plugins."
+msgstr ""
+
+#: inc/patterns.php:13
+msgid "Shaderbit sections"
+msgstr ""
+
+#: inc/patterns.php:14
+msgid "Shaderbit pages"
+msgstr ""
+
+#: inc/patterns.php:42
+msgctxt "Pattern title"
+msgid "Contact"
+msgstr ""
+
+#: inc/patterns.php:42
+msgctxt "Pattern description"
+msgid "Contact details and the opening status."
+msgstr ""
+
+#: inc/patterns.php:43
+msgctxt "Pattern title"
+msgid "Call to action"
+msgstr ""
+
+#: inc/patterns.php:43
+msgctxt "Pattern description"
+msgid "A large invitation with the inquiry button."
+msgstr ""
+
+#: inc/patterns.php:44
+msgctxt "Pattern title"
+msgid "Questions and answers"
+msgstr ""
+
+#: inc/patterns.php:44
+msgctxt "Pattern description"
+msgid "A heading with three questions."
+msgstr ""
+
+#: inc/patterns.php:45
+msgctxt "Pattern title"
+msgid "Gallery"
+msgstr ""
+
+#: inc/patterns.php:45
+msgctxt "Pattern description"
+msgid "One large picture and smaller ones around it. A click shows them large, one after the other."
+msgstr ""
+
+#: inc/patterns.php:46
+msgctxt "Pattern title"
+msgid "Hero"
+msgstr ""
+
+#: inc/patterns.php:46
+msgctxt "Pattern description"
+msgid "A large statement over a picture."
+msgstr ""
+
+#: inc/patterns.php:47
+msgctxt "Pattern title"
+msgid "About page"
+msgstr ""
+
+#: inc/patterns.php:47
+msgctxt "Pattern description"
+msgid "Text, team and a quote."
+msgstr ""
+
+#: inc/patterns.php:48
+msgctxt "Pattern title"
+msgid "Contact page"
+msgstr ""
+
+#: inc/patterns.php:48
+msgctxt "Pattern description"
+msgid "Contact details and questions."
+msgstr ""
+
+#: inc/patterns.php:49
+msgctxt "Pattern title"
+msgid "Start page"
+msgstr ""
+
+#: inc/patterns.php:49
+msgctxt "Pattern description"
+msgid "Hero, text, projects, services, quote and a call to action."
+msgstr ""
+
+#: inc/patterns.php:50
+msgctxt "Pattern title"
+msgid "Services page"
+msgstr ""
+
+#: inc/patterns.php:50
+msgctxt "Pattern description"
+msgid "Services, questions and a call to action."
+msgstr ""
+
+#: inc/patterns.php:51
+msgctxt "Pattern title"
+msgid "Client quote"
+msgstr ""
+
+#: inc/patterns.php:51
+msgctxt "Pattern description"
+msgid "One sentence from a client on the brand color."
+msgstr ""
+
+#: inc/patterns.php:52
+msgctxt "Pattern title"
+msgid "Services"
+msgstr ""
+
+#: inc/patterns.php:52
+msgctxt "Pattern description"
+msgid "A heading with three services as rows."
+msgstr ""
+
+#: inc/patterns.php:53
+msgctxt "Pattern title"
+msgid "Text with pictures"
+msgstr ""
+
+#: inc/patterns.php:53
+msgctxt "Pattern description"
+msgid "A heading, a text and up to three pictures."
+msgstr ""
+
+#: inc/patterns.php:54
+msgctxt "Pattern title"
+msgid "Team"
+msgstr ""
+
+#: inc/patterns.php:54
+msgctxt "Pattern description"
+msgid "A heading with three people."
+msgstr ""
+
+#: inc/patterns.php:55
+msgctxt "Pattern title"
+msgid "Recent work"
+msgstr ""
+
+#: inc/patterns.php:55
+msgctxt "Pattern description"
+msgid "Four projects with large pictures."
+msgstr ""
+
+#: inc/picture.php:23
+msgid "The top of the page shows a wide strip of the featured image."
+msgstr ""
+
+#: inc/picture.php:26
+msgid "Middle"
+msgstr ""
+
+#: inc/picture.php:34
+msgid "Picture at the top"
+msgstr ""
+
+#: inc/projects.php:25
+msgid "Services"
+msgstr ""
+
+#: inc/projects.php:27
+msgid "Add service"
+msgstr ""
+
+#: inc/projects.php:28
+msgid "Edit service"
+msgstr ""
+
+#: inc/projects.php:45
+msgid "Project"
+msgstr ""
+
+#: inc/projects.php:46
+#: inc/projects.php:47
+msgid "Add project"
+msgstr ""
+
+#: inc/projects.php:48
+msgid "Edit project"
+msgstr ""
+
+#: inc/projects.php:69
+msgid "Project details"
+msgstr ""
+
+#: inc/projects.php:87
+msgid "For example 2026, or 2025 to 2026."
+msgstr ""
+
+#: inc/projects.php:101
+msgid "Floor area in square meters"
+msgstr ""
+
+#: inc/projects.php:113
+msgid "The day the keys are handed over, as planned today."
+msgstr ""
+
+#: inc/projects.php:118
+msgid "Project color"
+msgstr ""
+
+#: inc/projects.php:119
+msgid "Optional. Fills the top of the project page. The text turns dark or white by itself."
+msgstr ""
+
+#: inc/projects.php:123
+msgid "Link to the result"
+msgstr ""
+
+#: inc/projects.php:124
+msgid "The project can be visited online"
+msgstr ""
+
+#: inc/projects.php:128
+msgid "Address of the result"
+msgstr ""
+
+#: inc/projects.php:133
+msgid "Link text"
+msgstr ""
+
+#: inc/projects.php:134
+msgid "Leave empty for \"Visit the project\"."
+msgstr ""
+
+#: inc/projects.php:142
+msgid "Home"
+msgstr ""
+
+#: inc/projects.php:143
+msgid "Housing"
+msgstr ""
+
+#: inc/projects.php:144
+msgid "School"
+msgstr ""
+
+#: inc/projects.php:145
+msgid "Library"
+msgstr ""
+
+#: inc/projects.php:146
+msgid "Baths"
+msgstr ""
+
+#: inc/projects.php:147
+msgid "Studio"
+msgstr ""
+
+#: inc/projects.php:148
+msgid "Culture"
+msgstr ""
+
+#: inc/projects.php:154
+msgid "Finished"
+msgstr ""
+
+#: inc/projects.php:155
+msgid "Under construction"
+msgstr ""
+
+#: inc/projects.php:156
+msgid "In planning"
+msgstr ""
+
+#. translators: %s: number of square meters
+#: inc/projects.php:181
+#, php-format
+msgid "%s m²"
+msgstr ""
+
+#: inc/projects.php:332
+msgid "No projects yet"
+msgstr ""
+
+#: inc/projects.php:342
+msgid "Previous"
+msgstr ""
+
+#: inc/projects.php:343
+msgid "Next"
+msgstr ""
+
+#: inc/projects.php:395
+msgid "No services yet"
+msgstr ""
+
+#: inc/projects.php:407
+msgid "All"
+msgstr ""
+
+#. translators: 1: name of the list, such as Projects, 2: name of the website, 3: titles of the entries
+#: inc/schema.php:130
+#, php-format
+msgid "%1$s by %2$s: %3$s"
+msgstr ""
+
+#: inc/site-plan.php:20
+msgid "Shaderbit"
+msgstr ""
+
+#: inc/site-plan.php:21
+msgid "How the website made with the theme Shaderbit is built."
+msgstr ""
+
+#: inc/site-plan.php:31
+msgid "Get the plan of the website"
+msgstr ""
+
+#: inc/site-plan.php:32
+msgid "Returns how this website is built: its pages with purpose, template and blocks, what every block is for, the keys of the page \"Company details\", the menus with their fixed names, where colors, font and logo are set, and which sample content nobody has changed yet. Read it first when you turn the theme into another website. Then write with the abilities of Easy Fields: update-options-values, set-block-values, build-page and set-menu."
+msgstr ""
+
+#: inc/site-plan.php:75
+msgid "The excerpt of the page, which also stands below its title."
+msgstr ""
+
+#: inc/site-plan.php:85
+msgid "In the order of the page, without the blocks inside them."
+msgstr ""
+
+#: inc/site-plan.php:109
+msgid "The theme finds the menu by this name, send it to set-menu as it is."
+msgstr ""
+
+#: inc/site-plan.php:199
+msgid "Colors"
+msgstr ""
+
+#: inc/site-plan.php:200
+msgid "settings.color.palette in theme.json of the theme, or Site Editor, Styles, Colors. Keep the slugs, every block uses them. A color made with light-dark() has a value for light and one for dark."
+msgstr ""
+
+#: inc/site-plan.php:203
+msgid "Font"
+msgstr ""
+
+#: inc/site-plan.php:204
+msgid "settings.typography.fontFamilies in theme.json of the theme, or Site Editor, Styles, Typography. The slugs are body and display."
+msgstr ""
+
+#: inc/site-plan.php:207
+msgid "Logo"
+msgstr ""
+
+#: inc/site-plan.php:208
+msgid "Site Editor, Patterns, Header: put the block Site Logo in the place of the drawn sign. The name beside it is the site title."
+msgstr ""
+
+#: inc/site-plan.php:212
+msgid "Settings, General: site title and tagline."
+msgstr ""
+
+#: inc/site-plan.php:238
+msgid "Header, also as the menu of a phone"
+msgstr ""
+
+#: inc/site-plan.php:239
+msgid "Footer, column \"Office\""
+msgstr ""
+
+#: inc/site-plan.php:240
+msgid "Footer, column \"Services\""
+msgstr ""
+
+#: inc/site-plan.php:241
+msgid "Last line of the footer"
+msgstr ""
+
+#: patterns/cta.php:12
+msgctxt "Pattern text"
+msgid "Tell us what you are building"
+msgstr ""
+
+#: patterns/cta.php:13
+msgctxt "Pattern text"
+msgid "Say what happens after a visitor writes to you, and how fast."
+msgstr ""
+
+#: patterns/faq.php:13
+msgctxt "Pattern text"
+msgid "Common questions"
+msgstr ""
+
+#: patterns/faq.php:14
+msgctxt "Pattern text"
+msgid "What does a project cost?"
+msgstr ""
+
+#: patterns/faq.php:15
+msgctxt "Pattern text"
+msgid "Name a range. Visitors who know it ask better questions."
+msgstr ""
+
+#: patterns/faq.php:16
+msgctxt "Pattern text"
+msgid "How long does it take?"
+msgstr ""
+
+#: patterns/faq.php:17
+msgctxt "Pattern text"
+msgid "Say how long most projects take and what it depends on."
+msgstr ""
+
+#: patterns/faq.php:18
+msgctxt "Pattern text"
+msgid "Can we edit everything ourselves?"
+msgstr ""
+
+#: patterns/faq.php:19
+msgctxt "Pattern text"
+msgid "Yes. Every text and picture can be changed in WordPress."
+msgstr ""
+
+#: patterns/gallery.php:8
+msgctxt "Pattern text"
+msgid "A look inside"
+msgstr ""
+
+#: patterns/hero.php:12
+msgctxt "Pattern text"
+msgid "Say what you do in five words"
+msgstr ""
+
+#: patterns/hero.php:13
+msgctxt "Pattern text"
+msgid "One or two sentences about who you work for and why they come to you."
+msgstr ""
+
+#: patterns/quote.php:12
+msgctxt "Pattern text"
+msgid "They asked better questions than we did."
+msgstr ""
+
+#: patterns/quote.php:13
+msgctxt "Pattern text"
+msgid "Client name"
+msgstr ""
+
+#: patterns/quote.php:14
+msgctxt "Pattern text"
+msgid "Role, company"
+msgstr ""
+
+#: patterns/services.php:12
+msgctxt "Pattern text"
+msgid "What we do"
+msgstr ""
+
+#: patterns/services.php:13
+msgctxt "Pattern text"
+msgid "Three services that work alone or together."
+msgstr ""
+
+#: patterns/services.php:19
+msgctxt "Pattern text"
+msgid "Brand"
+msgstr ""
+
+#: patterns/services.php:20
+msgctxt "Pattern text"
+msgid "A name, a look and a voice that hold together everywhere."
+msgstr ""
+
+#: patterns/services.php:26
+msgctxt "Pattern text"
+msgid "Websites"
+msgstr ""
+
+#: patterns/services.php:27
+msgctxt "Pattern text"
+msgid "Websites your team keeps up to date without help."
+msgstr ""
+
+#: patterns/services.php:33
+msgctxt "Pattern text"
+msgid "Campaigns"
+msgstr ""
+
+#: patterns/services.php:34
+msgctxt "Pattern text"
+msgid "Posters, films and pages, planned as one idea."
+msgstr ""
+
+#: patterns/statement.php:12
+msgctxt "Pattern text"
+msgid "What makes you different"
+msgstr ""
+
+#: patterns/statement.php:13
+msgctxt "Pattern text"
+msgid "Tell visitors how you work. Two short paragraphs are enough."
+msgstr ""
+
+#: patterns/team.php:12
+msgctxt "Pattern text"
+msgid "The team"
+msgstr ""
+
+#: patterns/team.php:18
+msgctxt "Pattern text"
+msgid "First person"
+msgstr ""
+
+#: patterns/team.php:19
+msgctxt "Pattern text"
+msgid "Strategy"
+msgstr ""
+
+#: patterns/team.php:20
+#: patterns/team.php:28
+#: patterns/team.php:36
+msgctxt "Pattern text"
+msgid "One sentence about this person."
+msgstr ""
+
+#: patterns/team.php:26
+msgctxt "Pattern text"
+msgid "Second person"
+msgstr ""
+
+#: patterns/team.php:27
+msgctxt "Pattern text"
+msgid "Design"
+msgstr ""
+
+#: patterns/team.php:34
+msgctxt "Pattern text"
+msgid "Third person"
+msgstr ""
+
+#: patterns/team.php:35
+msgctxt "Pattern text"
+msgid "Development"
+msgstr ""
+
+#: patterns/work.php:12
+msgctxt "Pattern text"
+msgid "Recent work"
+msgstr ""

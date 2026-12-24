@@ -1,0 +1,32 @@
+@use "tools" as *;
+
+// Component: a color and the words that can be read on it. The editor chooses the color, see uwp_shaderbit_ground(), or a variant
+// sets it. Everything inside can use --uwp-ground.
+:root .uwp-ground {
+	color: var(--uwp-ground-text, inherit);
+	background-color: var(--uwp-ground, transparent);
+}
+
+// A variant weighs as much as one class, so a block can set the variables again.
+.uwp-ground {
+
+	&--page {
+		--uwp-ground: #{color("base")};
+		--uwp-ground-text: #{color("contrast")};
+	}
+
+	&--soft {
+		--uwp-ground: #{color("accent-5")};
+		--uwp-ground-text: #{color("contrast")};
+	}
+
+	&--dark {
+		--uwp-ground: #{color("accent-3")};
+		--uwp-ground-text: #{color("on-accent-3")};
+	}
+
+	&--accent {
+		--uwp-ground: #{color("accent-1")};
+		--uwp-ground-text: #{color("on-accent-1")};
+	}
+}

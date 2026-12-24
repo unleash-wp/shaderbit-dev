@@ -1,0 +1,43 @@
+@use "tools" as *;
+
+.wp-block-uwp-shaderbit-person {
+	container-type: inline-size;
+
+	&__inner {
+		--uwp-line-width: 0rem;
+
+		display: grid;
+		gap: 0.25rem space(40);
+
+		// Alone on a page the person is a row, in the block "Team" a card.
+		@include wide($tablet-inside) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 5fr);
+			align-items: baseline;
+			padding-block: space(40);
+			--uwp-line-width: #{$line-width};
+
+			&:has(img) {
+				grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr);
+				align-items: center;
+			}
+		}
+	}
+
+	&__photo {
+		--uwp-media-ratio: 8 / 9;
+	}
+
+	&__name {
+		padding-block-start: 1rem;
+	}
+
+	&__text {
+		max-width: 26rem;
+	}
+
+	// Stays clickable above the link of the tile.
+	&__email {
+		position: relative;
+		z-index: 2;
+	}
+}

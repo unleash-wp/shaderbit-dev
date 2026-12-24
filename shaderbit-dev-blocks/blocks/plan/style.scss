@@ -1,0 +1,67 @@
+@use "tools" as *;
+
+.wp-block-uwp-shaderbit-plan {
+	container-type: inline-size;
+
+	&__inner {
+		display: grid;
+		gap: space(50);
+		align-items: center;
+
+		@include column;
+
+		@include wide($desktop-inside) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+			gap: $beside;
+		}
+	}
+
+	// The drawing without words fills the place it stands in.
+	&--alone {
+		--uwp-section-start: 0rem;
+		--uwp-section-end: 0rem;
+	}
+
+	&--alone &__inner {
+		display: block;
+		width: 100%;
+		padding-inline: 0;
+	}
+
+	&__words {
+		display: grid;
+		gap: $to-text;
+	}
+
+	&__text {
+		max-width: 30rem;
+	}
+
+	&__drawing {
+		width: 100%;
+		height: auto;
+		fill: none;
+		stroke: currentcolor;
+
+		@include draw-itself;
+	}
+
+	&__wall {
+		stroke-width: 5;
+	}
+
+	&__line {
+		stroke-width: 1.5;
+	}
+
+	&__route {
+		stroke: color("accent-4");
+		stroke-width: 2;
+	}
+
+	&__room {
+		fill: currentcolor;
+		stroke: none;
+		text-anchor: middle;
+	}
+}

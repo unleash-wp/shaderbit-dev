@@ -1,0 +1,12 @@
+.wp-block-uwp-shaderbit-credit__part {
+  display: inline-block;
+}
+.wp-block-uwp-shaderbit-credit__link {
+  --uwp-link-height: 1.5rem;
+  --uwp-link-space: 0;
+}
+.wp-block-uwp-shaderbit-credit__logo {
+  width: auto;
+  height: 1.25rem;
+  vertical-align: middle;
+}

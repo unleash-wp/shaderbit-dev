@@ -1,0 +1,34 @@
+:root .uwp-title {
+  font-family: var(--wp--custom--title--font, inherit);
+  font-size: var(--uwp-title-size);
+  font-weight: var(--uwp-title-weight);
+  line-height: var(--uwp-title-line);
+  letter-spacing: var(--wp--custom--title--tracking, -0.03em);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+:root .uwp-title--display {
+  --uwp-title-size: var(--wp--custom--title--display--size, var(--wp--preset--font-size--display, clamp(2.5rem, 5vw, 5rem)));
+  --uwp-title-weight: var(--wp--custom--title--display--weight, var(--wp--custom--title--weight, 500));
+  --uwp-title-line: var(--wp--custom--title--display--line, 1.1);
+}
+:root .uwp-title--section {
+  --uwp-title-size: var(--wp--custom--title--section--size, var(--wp--preset--font-size--xx-large, clamp(2rem, 4vw, 3.5rem)));
+  --uwp-title-weight: var(--wp--custom--title--section--weight, var(--wp--custom--title--weight, 500));
+  --uwp-title-line: var(--wp--custom--title--section--line, 1.1);
+}
+:root .uwp-title--part {
+  --uwp-title-size: var(--wp--custom--title--part--size, var(--wp--preset--font-size--x-large, clamp(1.75rem, 3vw, 2.5rem)));
+  --uwp-title-weight: var(--wp--custom--title--part--weight, var(--wp--custom--title--weight, 600));
+  --uwp-title-line: var(--wp--custom--title--part--line, 1.1);
+}
+:root .uwp-title--card {
+  --uwp-title-size: var(--wp--custom--title--card--size, var(--wp--preset--font-size--card, clamp(1.5rem, 2vw, 1.75rem)));
+  --uwp-title-weight: var(--wp--custom--title--card--weight, var(--wp--custom--title--weight, 600));
+  --uwp-title-line: var(--wp--custom--title--card--line, 1.1);
+}
+:root .uwp-title--small {
+  --uwp-title-size: var(--wp--custom--title--small--size, var(--wp--preset--font-size--large, clamp(1.25rem, 2vw, 1.5rem)));
+  --uwp-title-weight: var(--wp--custom--title--small--weight, var(--wp--custom--title--weight, 600));
+  --uwp-title-line: var(--wp--custom--title--small--line, 1.1);
+}

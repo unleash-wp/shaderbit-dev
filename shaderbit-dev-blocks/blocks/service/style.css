@@ -1,0 +1,40 @@
+.wp-block-uwp-shaderbit-service {
+  --uwp-tile-frame: -0.5rem;
+  container-type: inline-size;
+}
+:root .wp-block-uwp-shaderbit-service + .wp-block-uwp-shaderbit-service {
+  margin-block: 0;
+}
+.wp-block-uwp-shaderbit-service .uwp-tile__link::after {
+  inset-inline: calc(-1 * var(--uwp-shaderbit-side, 0rem));
+}
+.wp-block-uwp-shaderbit-service:not(.wp-block-uwp-shaderbit-service + .wp-block-uwp-shaderbit-service) {
+  --uwp-line-width: 0rem;
+}
+.wp-block-uwp-shaderbit-service__inner {
+  display: grid;
+  gap: 1rem var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+  align-items: center;
+  padding-block: var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+}
+@container (min-width: 45rem) {
+  .wp-block-uwp-shaderbit-service__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@container (min-width: 72rem) {
+  .wp-block-uwp-shaderbit-service__inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 9fr) minmax(0, 7fr) 14rem;
+  }
+}
+@container (min-width: 45rem) {
+  .wp-block-uwp-shaderbit-service__picture {
+    grid-row: 1 / span 3;
+    grid-column: 2;
+  }
+}
+@container (min-width: 72rem) {
+  .wp-block-uwp-shaderbit-service__picture {
+    grid-area: auto;
+  }
+}

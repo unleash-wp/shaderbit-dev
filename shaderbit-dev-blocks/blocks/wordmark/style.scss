@@ -1,0 +1,14 @@
+@use "tools" as *;
+
+.wp-block-uwp-shaderbit-wordmark {
+
+	&__svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+		fill: currentcolor;
+		font-family: var(--wp--preset--font-family--display, inherit);
+		font-weight: $strong;
+	}
+}

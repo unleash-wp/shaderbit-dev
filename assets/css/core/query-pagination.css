@@ -1,0 +1,29 @@
+.wp-block-query-pagination a {
+  text-decoration: none;
+  background: linear-gradient(currentcolor, currentcolor) 100% 100% / 0% 1px no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wp-block-query-pagination a {
+    transition: background-size var(--wp--custom--motion--sweep, 0.5s) var(--wp--custom--motion--ease, cubic-bezier(0.4, 0, 0.2, 1)), border-color var(--wp--custom--motion--sweep, 0.5s) var(--wp--custom--motion--ease, cubic-bezier(0.4, 0, 0.2, 1));
+  }
+}
+.wp-block-query-pagination a:hover, .wp-block-query-pagination a:focus-visible {
+  background-position-x: 0;
+  background-size: 100% 1px;
+}
+.wp-block-query-pagination-previous, .wp-block-query-pagination-next {
+  padding-block: 0.5rem 0.25rem;
+}
+.wp-block-query-pagination-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.wp-block-query-pagination .page-numbers {
+  min-width: 1.5rem;
+  padding: 0.5rem 0.5rem 0.25rem;
+  text-align: center;
+}
+.wp-block-query-pagination .current {
+  background: linear-gradient(var(--wp--preset--color--accent-4), var(--wp--preset--color--accent-4)) 0 100% / 100% 2px no-repeat;
+}

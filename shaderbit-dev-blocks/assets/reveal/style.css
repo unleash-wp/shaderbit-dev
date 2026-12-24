@@ -1,0 +1,24 @@
+.uwp-reveal.is-coming {
+  transition: opacity var(--wp--custom--motion--slow, 0.8s) var(--wp--custom--motion--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1)) calc(var(--uwp-reveal-step, 0) * var(--wp--custom--motion--step, 0.08s)), translate var(--wp--custom--motion--slow, 0.8s) var(--wp--custom--motion--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1)) calc(var(--uwp-reveal-step, 0) * var(--wp--custom--motion--step, 0.08s));
+}
+@media screen {
+  .uwp-reveal.is-waiting {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+  .uwp-reveal .uwp-reveal.is-waiting {
+    translate: none;
+  }
+}
+
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  :root:not(.is-revealing) .uwp-reveal {
+    animation: uwp-shaderbit-appear var(--wp--custom--motion--fast, 0.3s) var(--wp--custom--motion--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1)) calc(4 * var(--wp--custom--motion--slow, 0.8s)) backwards;
+  }
+}
+@keyframes uwp-shaderbit-appear {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}

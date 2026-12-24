@@ -1,0 +1,66 @@
+@use "tools" as *;
+
+.wp-block-uwp-shaderbit-contact {
+	--uwp-line-width: 0rem;
+
+	display: grid;
+	gap: 1.5rem;
+
+	&__item {
+		display: grid;
+		gap: 0.25rem;
+	}
+
+	// Without the words "Email" and "Phone". Only a screen reader needs them there.
+	&--lines {
+		--uwp-text-line: var(--uwp-shaderbit-row, #{lines("list")});
+
+		gap: 0;
+
+		.wp-block-uwp-shaderbit-contact__item {
+			display: block;
+		}
+
+		.wp-block-uwp-shaderbit-contact__label {
+			@include visually-hidden;
+		}
+
+		// A link brings its own space, the address does not.
+		.wp-block-uwp-shaderbit-contact__value:not(:has(a)) {
+			padding-block: 0.25rem;
+		}
+	}
+
+	&--large {
+		container-type: inline-size;
+		gap: 0;
+
+		.wp-block-uwp-shaderbit-contact__item {
+			padding-block: 1.5rem;
+
+			&:not(:first-child) {
+				--uwp-line-width: #{$line-width};
+			}
+
+			@include wide($tablet-inside) {
+				grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+				gap: space(40);
+				align-items: baseline;
+			}
+		}
+
+		.wp-block-uwp-shaderbit-contact__value {
+			--uwp-title-size: clamp(1.25rem, 6cqi, #{size("x-large")});
+			--uwp-title-line: #{lines("list")};
+
+			display: grid;
+			gap: 0.5rem;
+		}
+
+		.wp-block-uwp-shaderbit-contact__link {
+			--uwp-link-height: 0;
+			--uwp-link-space: 0 0.25rem;
+			--uwp-link-foot: 0rem;
+		}
+	}
+}

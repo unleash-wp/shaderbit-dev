@@ -1,0 +1,31 @@
+@use "tools" as *;
+
+// Fades in and rises a little, once. Neighbors follow each other.
+.uwp-reveal {
+
+	&.is-coming {
+		@include rise;
+	}
+
+	@media screen {
+
+		&.is-waiting {
+			opacity: 0;
+			translate: 0 1.5rem;
+		}
+
+		// The words of a tile only fade. While they move, their link would cover them alone and not the whole tile.
+		.uwp-reveal.is-waiting {
+			translate: none;
+		}
+	}
+}
+
+// Hidden from the first moment, or the page would show them, hide them and fade them in. If the script never comes, they
+// appear by themselves.
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+
+	:root:not(.is-revealing) .uwp-reveal {
+		@include appear-anyway;
+	}
+}

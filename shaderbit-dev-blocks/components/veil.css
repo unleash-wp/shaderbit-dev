@@ -1,0 +1,49 @@
+.uwp-veil {
+  --uwp-veil-shade: 80%;
+}
+.uwp-veil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--uwp-veil);
+  opacity: var(--uwp-veil-show, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .uwp-veil::after {
+    transition: opacity var(--wp--custom--motion--base, 0.4s) var(--wp--custom--motion--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1));
+  }
+}
+.uwp-veil--strong {
+  --uwp-veil-shade: 90%;
+}
+.uwp-veil--start {
+  --uwp-veil: linear-gradient(color-mix(in srgb, var(--uwp-ground, var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext))) calc(var(--uwp-veil-shade) * 0.8), transparent), color-mix(in srgb, var(--uwp-ground, var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext))) calc(var(--uwp-veil-shade) * 0.8), transparent));
+}
+@container (min-width: 48rem) {
+  .uwp-veil--start {
+    --uwp-veil-edge: max(var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem)), (100cqi - var(--wp--style--global--wide-size, 90rem)) / 2);
+    --uwp-veil-calm: light-dark(transparent, color-mix(in srgb, var(--uwp-ground, var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext))) 30%, transparent));
+    --uwp-veil:
+    	linear-gradient(color-mix(in srgb, var(--uwp-ground, var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext))) 70%, transparent) 4rem, transparent 10rem),
+    	linear-gradient(90deg, color-mix(in srgb, var(--uwp-ground, var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext))) var(--uwp-veil-shade), transparent) var(--uwp-veil-edge), color-mix(in srgb, var(--uwp-ground, var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext))) calc(var(--uwp-veil-shade) * 0.95), transparent) calc(var(--uwp-veil-edge) + 26rem), transparent calc(var(--uwp-veil-edge) + 60rem)),
+    	linear-gradient(var(--uwp-veil-calm), var(--uwp-veil-calm));
+  }
+}
+.uwp-veil--foot {
+  --uwp-veil: linear-gradient(to top, color-mix(in srgb, var(--uwp-ground, var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext))) calc(var(--uwp-veil-shade) + 10%), transparent), color-mix(in srgb, var(--uwp-ground, var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext))) calc(var(--uwp-veil-shade) - 15%), transparent) 14rem, color-mix(in srgb, var(--uwp-ground, var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext))) 5%, transparent));
+}
+.uwp-veil--link {
+  --uwp-veil: linear-gradient(transparent 40%, color-mix(in srgb, var(--uwp-ground, var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext))) 70%, transparent));
+  --uwp-veil-show: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  :has(.uwp-tile__link):hover .uwp-veil--link {
+    --uwp-veil-show: 1;
+  }
+}
+.uwp-veil__head {
+  background: linear-gradient(color-mix(in srgb, var(--uwp-ground, var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext))) 85%, transparent), color-mix(in srgb, var(--uwp-ground, var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext))) 65%, transparent) calc(100% - 4rem), color-mix(in srgb, var(--uwp-ground, var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext))) 25%, transparent) calc(100% - 2rem), transparent);
+}
+.uwp-veil__foot {
+  background: linear-gradient(transparent, color-mix(in srgb, var(--uwp-ground, var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext))) 25%, transparent) 2rem, color-mix(in srgb, var(--uwp-ground, var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext))) 65%, transparent) 4rem, color-mix(in srgb, var(--uwp-ground, var(--wp--preset--color--accent-3, var(--wp--preset--color--contrast, canvastext))) 85%, transparent));
+}

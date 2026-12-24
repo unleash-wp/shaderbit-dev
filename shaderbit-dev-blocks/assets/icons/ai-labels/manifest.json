@@ -1,0 +1,33 @@
+{
+	"version": 1,
+	"slug": "ai-labels",
+	"label": "AI labels",
+	"icons": {
+		"ai": {
+			"file": "ai.svg",
+			"label": "AI"
+		},
+		"ai-light": {
+			"file": "ai-light.svg",
+			"label": "AI light"
+		},
+		"ai-generated": {
+			"file": "ai-generated.svg",
+			"label": "AI generated"
+		},
+		"ai-generated-light": {
+			"file": "ai-generated-light.svg",
+			"label": "AI generated light"
+		},
+		"ai-modified": {
+			"file": "ai-modified.svg",
+			"label": "AI modified"
+		},
+		"ai-modified-light": {
+			"file": "ai-modified-light.svg",
+			"label": "AI modified light"
+		}
+	},
+	"author": "European Commission",
+	"license": "Free to use, no credit needed"
+}

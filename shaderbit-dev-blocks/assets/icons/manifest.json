@@ -1,0 +1,77 @@
+{
+	"version": 1,
+	"slug": "uwp-shaderbit",
+	"label": "Shaderbit",
+	"icons": {
+		"measure": {
+			"file": "measure.svg",
+			"label": "Measure"
+		},
+		"draw": {
+			"file": "draw.svg",
+			"label": "Draw"
+		},
+		"build": {
+			"file": "build.svg",
+			"label": "Build"
+		},
+		"hand-over": {
+			"file": "hand-over.svg",
+			"label": "Hand over"
+		},
+		"stairs": {
+			"file": "stairs.svg",
+			"label": "Stairs"
+		},
+		"window": {
+			"file": "window.svg",
+			"label": "Window"
+		},
+		"model": {
+			"file": "model.svg",
+			"label": "Model"
+		},
+		"tree": {
+			"file": "tree.svg",
+			"label": "Tree"
+		},
+		"chevron-down": {
+			"file": "chevron-down.svg",
+			"label": "Chevron down"
+		},
+		"chevron-left": {
+			"file": "chevron-left.svg",
+			"label": "Chevron left"
+		},
+		"chevron-right": {
+			"file": "chevron-right.svg",
+			"label": "Chevron right"
+		},
+		"instagram": {
+			"file": "instagram.svg",
+			"label": "Instagram"
+		},
+		"linkedin": {
+			"file": "linkedin.svg",
+			"label": "LinkedIn"
+		},
+		"facebook": {
+			"file": "facebook.svg",
+			"label": "Facebook"
+		},
+		"youtube": {
+			"file": "youtube.svg",
+			"label": "YouTube"
+		},
+		"pinterest": {
+			"file": "pinterest.svg",
+			"label": "Pinterest"
+		},
+		"mark": {
+			"file": "mark.svg",
+			"label": "Sign of the office"
+		}
+	},
+	"author": "UnleashWP",
+	"license": "UnleashWP Starter Theme License"
+}

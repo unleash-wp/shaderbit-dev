@@ -1,0 +1,6 @@
+@use "tools" as *;
+
+// Component: a part of the first screen that fades in once. The block sets how long it waits.
+.uwp-arrive {
+	@include arrive;
+}

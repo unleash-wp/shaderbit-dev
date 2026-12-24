@@ -1,0 +1,33 @@
+.wp-block-uwp-shaderbit-person {
+  container-type: inline-size;
+}
+.wp-block-uwp-shaderbit-person__inner {
+  --uwp-line-width: 0rem;
+  display: grid;
+  gap: 0.25rem var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+}
+@container (min-width: 45rem) {
+  .wp-block-uwp-shaderbit-person__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 5fr);
+    align-items: baseline;
+    padding-block: var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+    --uwp-line-width: var(--wp--custom--line--width, 1px);
+  }
+  .wp-block-uwp-shaderbit-person__inner:has(img) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr);
+    align-items: center;
+  }
+}
+.wp-block-uwp-shaderbit-person__photo {
+  --uwp-media-ratio: 8 / 9;
+}
+.wp-block-uwp-shaderbit-person__name {
+  padding-block-start: 1rem;
+}
+.wp-block-uwp-shaderbit-person__text {
+  max-width: 26rem;
+}
+.wp-block-uwp-shaderbit-person__email {
+  position: relative;
+  z-index: 2;
+}

@@ -1,0 +1,36 @@
+{
+	"name": "uwp-shaderbit",
+	"version": "1.0.0",
+	"private": true,
+	"license": "SEE LICENSE IN LICENSE",
+	"description": "Developer starter theme for every trade.",
+	"scripts": {
+		"build": "npm run build:css && node bin/minify.mjs",
+		"build:css": "node bin/css.mjs",
+		"watch": "npm run build:css -- --watch",
+		"lint": "npm run lint:css && npm run lint:js",
+		"lint:css": "stylelint 'src/**/*.scss' 'shaderbit-dev-blocks/**/*.scss'",
+		"lint:js": "eslint --no-error-on-unmatched-pattern assets/js bin 'shaderbit-dev-blocks/**/*.js'",
+		"pot": "wp i18n make-pot . languages/shaderbit-dev.pot --domain=shaderbit-dev --exclude=shaderbit-dev-blocks,demo,tests,bin,src && wp i18n make-pot shaderbit-dev-blocks shaderbit-dev-blocks/languages/shaderbit-dev-blocks.pot --domain=shaderbit-dev-blocks",
+		"zip": "sh bin/zip.sh"
+	},
+	"devDependencies": {
+		"@wordpress/eslint-plugin": "30.0.1",
+		"@wordpress/stylelint-config": "28.0.1",
+		"esbuild": "0.28.2",
+		"eslint": "9.39.5",
+		"sass": "2.3.0",
+		"stylelint": "18.2.0"
+	},
+	"stylelint": {
+		"extends": "@wordpress/stylelint-config/scss",
+		"rules": {
+			"selector-class-pattern": [
+				"^[a-z][a-z0-9-]*(__[a-z0-9-]+)?(--[a-z0-9-]+)?$",
+				{
+					"message": "Write classes as block__element--modifier"
+				}
+			]
+		}
+	}
+}

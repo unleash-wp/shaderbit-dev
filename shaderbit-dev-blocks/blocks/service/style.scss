@@ -1,0 +1,52 @@
+@use "tools" as *;
+
+// Four columns need this much, or the list breaks its lines.
+$row: 72rem;
+
+.wp-block-uwp-shaderbit-service {
+	--uwp-tile-frame: -0.5rem;
+
+	container-type: inline-size;
+
+	// From line to line, the row itself has the space.
+	:root & + & {
+		margin-block: 0;
+	}
+
+	// All of the colored area leads somewhere, and the ring around it does not touch the words.
+	.uwp-tile__link::after {
+		inset-inline: calc(-1 * var(--uwp-shaderbit-side, 0rem));
+	}
+
+	&:not(& + &) {
+		--uwp-line-width: 0rem;
+	}
+
+	&__inner {
+		display: grid;
+		gap: 1rem space(40);
+		align-items: center;
+		padding-block: space(40);
+
+		// The words below each other, the picture beside all of them.
+		@include wide($tablet-inside) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+
+		@include wide($row) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 9fr) minmax(0, 7fr) 14rem;
+		}
+	}
+
+	&__picture {
+
+		@include wide($tablet-inside) {
+			grid-row: 1 / span 3;
+			grid-column: 2;
+		}
+
+		@include wide($row) {
+			grid-area: auto;
+		}
+	}
+}

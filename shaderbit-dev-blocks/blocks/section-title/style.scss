@@ -1,0 +1,18 @@
+@use "tools" as *;
+
+.wp-block-uwp-shaderbit-section-title {
+	container-type: inline-size;
+
+	&__inner {
+		@include foot($tablet-inside);
+
+		@include wide($desktop-inside) {
+			grid-template-columns: 8fr 4fr;
+		}
+	}
+
+	// What belongs to the heading follows closely.
+	+ * {
+		--uwp-shaderbit-space-before: 0rem;
+	}
+}

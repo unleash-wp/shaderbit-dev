@@ -1,0 +1,28 @@
+.wp-block-uwp-shaderbit-questions {
+  container-type: inline-size;
+}
+.wp-block-uwp-shaderbit-questions__inner {
+  display: grid;
+  gap: 1.5rem var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--wp--style--global--wide-size, 90rem) + 2 * var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem)));
+  margin-inline: auto;
+  padding-inline: var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+}
+@container (min-width: 48rem) {
+  .wp-block-uwp-shaderbit-questions__inner {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+.wp-block-uwp-shaderbit-questions__head {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+  max-width: 36rem;
+}
+@container (min-width: 48rem) {
+  .wp-block-uwp-shaderbit-questions__list {
+    grid-column: 2;
+  }
+}

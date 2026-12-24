@@ -1,0 +1,170 @@
+@use "tools" as *;
+
+.wp-block-uwp-shaderbit-project-list {
+	container-type: inline-size;
+
+	&__inner {
+		display: grid;
+		gap: space(40);
+
+		@include column;
+	}
+
+	&__items {
+		display: grid;
+	}
+
+	&__more {
+		justify-self: start;
+	}
+
+	// One line that scrolls on a phone, so the first project stays on the first screen.
+	&__filter {
+		display: flex;
+		gap: 0.5rem;
+		padding: 0.25rem;
+
+		// The inner space keeps the focus ring visible. On phones the row runs to the edge of the screen.
+		margin-inline: -0.25rem calc(-1 * space(40));
+		overflow-x: auto;
+		scrollbar-width: none;
+		white-space: nowrap;
+
+		> * {
+			flex: none;
+		}
+	}
+
+	// The line below the filter shows that projects are on their way. The old ones keep their place until then.
+	&__filter::after {
+		content: "";
+		align-self: end;
+		flex: 1;
+		height: 1px;
+		background: currentcolor;
+		opacity: 0;
+	}
+
+	&.is-loading &__filter::after {
+		opacity: 1;
+	}
+
+	&.is-loading &__items {
+		opacity: 0.4;
+	}
+
+	// A quick answer changes the projects at once. Only a slow one fades the old ones, after a moment.
+	&.is-loading &__filter::after,
+	&.is-loading &__items {
+		@include transition(opacity, $fast);
+	}
+
+	&__pages {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1.5rem;
+
+		.page-numbers {
+			display: flex;
+			align-items: center;
+			min-width: 1.5rem;
+			min-height: 2.75rem;
+		}
+	}
+
+	&__item {
+		--uwp-tile-frame: 0.5rem;
+
+		display: grid;
+
+		// Room for a header that stays on the screen.
+		scroll-margin-block: 2rem;
+	}
+
+	&__picture {
+		--uwp-media-ground: #{color("accent-5")};
+	}
+
+	// Only the clicked picture moves to the page of its project, all others fade with the page.
+	&__item:has(a:focus) &__picture {
+		view-transition-name: var(--uwp-shaderbit-shared);
+	}
+
+	&__caption {
+		display: grid;
+		gap: 0.5rem;
+	}
+
+	// A wide and a narrow picture share a row and its height, then they change sides.
+	&--pictures {
+
+		.wp-block-uwp-shaderbit-project-list__items {
+			gap: clamp(3rem, 5vw, 4rem) space(40);
+
+			@include wide($tablet) {
+				grid-template-columns: repeat(12, minmax(0, 1fr));
+			}
+		}
+
+		.wp-block-uwp-shaderbit-project-list__item {
+			gap: 1.25rem;
+			align-content: start;
+
+			@include wide($tablet) {
+				grid-column: span 7;
+
+				&:nth-child(4n + 2),
+				&:nth-child(4n + 3) {
+					grid-column: span 5;
+				}
+
+				// The last one alone fills its row.
+				&:nth-child(odd):last-child {
+					grid-column: 1 / -1;
+				}
+			}
+		}
+
+		.wp-block-uwp-shaderbit-project-list__picture {
+			--uwp-media-ratio: 4 / 3;
+
+			@include wide($tablet) {
+				--uwp-media-ratio: auto;
+
+				height: clamp(18rem, 36cqi, 34rem);
+			}
+		}
+	}
+
+	&--rows {
+
+		.wp-block-uwp-shaderbit-project-list__item {
+			grid-template-columns: 6rem 1fr;
+			gap: 0 1rem;
+			align-items: center;
+			padding-block: 1rem;
+
+			@include wide($tablet) {
+				grid-template-columns: 12rem 1fr;
+				gap: 0 space(40);
+			}
+		}
+
+		.wp-block-uwp-shaderbit-project-list__picture {
+			--uwp-media-ratio: 1;
+
+			@include wide($tablet) {
+				--uwp-media-ratio: 3 / 2;
+			}
+		}
+
+		.wp-block-uwp-shaderbit-project-list__caption {
+
+			@include wide($desktop) {
+				grid-template-columns: 1fr auto;
+				gap: space(40);
+				align-items: baseline;
+			}
+		}
+	}
+}

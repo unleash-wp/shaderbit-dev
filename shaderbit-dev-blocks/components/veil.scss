@@ -1,0 +1,61 @@
+@use "tools" as *;
+
+// Component: a veil in the color of the section (.uwp-ground) between a picture and the words on it.
+.uwp-veil {
+	--uwp-veil-shade: 80%;
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: var(--uwp-veil);
+		opacity: var(--uwp-veil-show, 1);
+
+		@include transition(opacity, $duration: $base);
+	}
+
+	&--strong {
+		--uwp-veil-shade: 90%;
+	}
+
+	// The color lies only where the words and the menu stand, on a phone that is everywhere.
+	&--start {
+		--uwp-veil: #{flat(shade(calc(var(--uwp-veil-shade) * 0.8)))};
+
+		@include wide($tablet) {
+			--uwp-veil-edge: max(#{space(40)}, (100cqi - var(--wp--style--global--wide-size, 90rem)) / 2);
+			--uwp-veil-calm: light-dark(transparent, #{shade(30%)});
+			--uwp-veil:
+				linear-gradient(#{shade(70%)} 4rem, transparent 10rem),
+				linear-gradient(90deg, #{shade(var(--uwp-veil-shade))} var(--uwp-veil-edge), #{shade(calc(var(--uwp-veil-shade) * 0.95))} calc(var(--uwp-veil-edge) + 26rem), transparent calc(var(--uwp-veil-edge) + 60rem)),
+				#{flat(var(--uwp-veil-calm))};
+		}
+	}
+
+	// The words stand at the foot of the picture.
+	&--foot {
+		--uwp-veil: linear-gradient(to top, #{shade(calc(var(--uwp-veil-shade) + 10%))}, #{shade(calc(var(--uwp-veil-shade) - 15%))} 14rem, #{shade(5%)});
+	}
+
+	// Comes with the mouse, when the picture leads somewhere.
+	&--link {
+		--uwp-veil: linear-gradient(transparent 40%, #{shade(70%)});
+		--uwp-veil-show: 0;
+	}
+
+	@include hover {
+
+		:has(.uwp-tile__link):hover &--link {
+			--uwp-veil-show: 1;
+		}
+	}
+
+	// Words that bring their own ground, so they can be read on every photo and in every length.
+	&__head {
+		background: linear-gradient(#{shade(85%)}, #{shade(65%)} calc(100% - 4rem), #{shade(25%)} calc(100% - 2rem), transparent);
+	}
+
+	&__foot {
+		background: linear-gradient(transparent, #{shade(25%)} 2rem, #{shade(65%)} 4rem, #{shade(85%)});
+	}
+}

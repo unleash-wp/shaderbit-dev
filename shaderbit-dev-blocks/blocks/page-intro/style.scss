@@ -1,0 +1,20 @@
+@use "tools" as *;
+
+.wp-block-uwp-shaderbit-page-intro {
+	container-type: inline-size;
+
+	@include opening;
+
+	&__text {
+		max-width: 40rem;
+	}
+
+	&__date {
+		grid-column: 1 / -1;
+	}
+
+	// The content below brings the space.
+	&--no-picture &__inner {
+		padding-block-end: 0;
+	}
+}

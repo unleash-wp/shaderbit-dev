@@ -1,0 +1,8 @@
+.uwp-shaderbit-menu-badge {
+  --uwp-text-line: 1;
+  --uwp-text-color: var(--uwp-shaderbit-signal, inherit);
+  position: relative;
+  inset-block-start: -0.5rem;
+  margin-inline-start: 0.25rem;
+  white-space: nowrap;
+}

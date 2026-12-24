@@ -1,0 +1,60 @@
+@use "tools" as *;
+
+// Component: words that are no heading. A variant only sets variables, several can stand together. Without one the words look
+// like those around them.
+:root .uwp-text {
+	font-family: var(--uwp-text-font, inherit);
+	font-size: var(--uwp-text-size, inherit);
+	font-weight: var(--uwp-text-weight, inherit);
+	line-height: var(--uwp-text-line, inherit);
+	letter-spacing: var(--uwp-text-tracking, inherit);
+	color: var(--uwp-text-color, inherit);
+	text-wrap: var(--uwp-text-wrap, inherit);
+}
+
+// A variant weighs as much as one class, so a block can set the variables again.
+.uwp-text {
+
+	// An introduction below or beside a heading.
+	&--lead {
+		--uwp-text-size: #{size("large")};
+		--uwp-text-weight: #{$medium};
+		--uwp-text-line: #{lines("lead")};
+		--uwp-text-wrap: balance;
+	}
+
+	&--large {
+		--uwp-text-size: #{size("large")};
+		--uwp-text-line: #{lines("lead")};
+	}
+
+	&--medium {
+		--uwp-text-size: #{size("medium")};
+	}
+
+	&--small {
+		--uwp-text-size: #{size("small")};
+	}
+
+	&--tiny {
+		--uwp-text-size: var(--wp--custom--text--tiny, 0.75rem);
+	}
+
+	&--strong {
+		--uwp-text-weight: #{$strong};
+	}
+
+	&--quiet {
+		--uwp-text-color: #{$quiet};
+	}
+
+	&--balance {
+		--uwp-text-wrap: balance;
+	}
+
+	// The body font inside a heading or a menu.
+	&--body {
+		--uwp-text-font: var(--wp--preset--font-family--body, inherit);
+		--uwp-text-tracking: normal;
+	}
+}

@@ -1,0 +1,74 @@
+.wp-block-uwp-shaderbit-project-intro {
+  --uwp-ground: var(--uwp-shaderbit-project, transparent);
+  --uwp-ground-text: var(--uwp-shaderbit-project-text, inherit);
+  --wp--custom--text--quiet: currentcolor;
+  container-type: inline-size;
+}
+.wp-block-uwp-shaderbit-project-intro__inner {
+  display: grid;
+  gap: 2rem var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+  padding-block: calc(5rem + var(--wp--preset--spacing--50, clamp(2.5rem, 5vw, 4rem))) var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--wp--style--global--wide-size, 90rem) + 2 * var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem)));
+  margin-inline: auto;
+  padding-inline: var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+}
+@container (min-width: 64rem) {
+  .wp-block-uwp-shaderbit-project-intro__inner {
+    grid-template-columns: 7fr 5fr;
+    align-items: first baseline;
+  }
+}
+.wp-block-uwp-shaderbit-project-intro__inner .wp-block-breadcrumbs {
+  grid-column: 1 / -1;
+}
+.wp-block-uwp-shaderbit-project-intro__media {
+  --uwp-credit-edge: calc(max(var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem)), (100% - var(--wp--style--global--wide-size, 90rem)) / 2) + 1rem);
+  height: min(60svh, 28rem);
+}
+.wp-block-uwp-shaderbit-project-intro__summary {
+  max-width: 40rem;
+}
+.wp-block-uwp-shaderbit-project-intro__details {
+  display: grid;
+  gap: 1.5rem;
+}
+@container (min-width: 64rem) {
+  .wp-block-uwp-shaderbit-project-intro__details {
+    grid-column: 1 / -1;
+    padding-block-start: 1rem;
+  }
+}
+.wp-block-uwp-shaderbit-project-intro__facts {
+  --uwp-line-width: 0rem;
+  display: grid;
+}
+@container (min-width: 64rem) {
+  .wp-block-uwp-shaderbit-project-intro__facts {
+    grid-auto-columns: auto;
+    grid-auto-flow: column;
+    gap: var(--wp--preset--spacing--40, clamp(1.5rem, 3vw, 2.5rem));
+    justify-content: space-between;
+    padding-block-start: 1.5rem;
+    --uwp-line-width: var(--wp--custom--line--width, 1px);
+  }
+}
+.wp-block-uwp-shaderbit-project-intro__fact {
+  --uwp-line-width: var(--wp--custom--line--width, 1px);
+  --uwp-link-display: inline-block;
+  --uwp-link-height: 0;
+  --uwp-link-foot: 0rem;
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 0.25rem;
+  padding-block: 0.5rem;
+}
+@container (min-width: 64rem) {
+  .wp-block-uwp-shaderbit-project-intro__fact {
+    grid-template-columns: auto;
+    align-content: start;
+    padding: 0;
+    --uwp-line-width: 0rem;
+  }
+}

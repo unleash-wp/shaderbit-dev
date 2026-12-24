@@ -1,0 +1,413 @@
+@use "../tools" as *;
+
+.wp-block-navigation {
+
+	.wp-block-navigation-item__content {
+		position: relative;
+		display: flex;
+		align-items: center;
+		min-height: 2.75rem;
+		text-decoration: none;
+
+		// The line stands under the word, which has its own element.
+		.wp-block-navigation-item__label {
+			padding-block: 0.25rem;
+
+			@include draw-line;
+		}
+
+		&:hover .wp-block-navigation-item__label,
+		&:focus-visible .wp-block-navigation-item__label {
+			background-position-x: 0;
+			background-size: 100% 1px;
+		}
+	}
+
+	// The current page and the section it belongs to. On a red ground and on the color of a project the
+	// line has the color of the words.
+	:is(.current-menu-item, .current-menu-ancestor, .is-current-section) > .wp-block-navigation-item__content .wp-block-navigation-item__label,
+	.wp-block-navigation-item__content[aria-current="location"] .wp-block-navigation-item__label {
+		background: flat(var(--uwp-shaderbit-ink, var(--uwp-shaderbit-project-text, var(--wp--preset--color--accent-4)))) 0 100% / 100% 2px no-repeat;
+	}
+
+	.wp-block-navigation__responsive-container-open,
+	.wp-block-navigation__responsive-container-close {
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+
+	// The menu on a phone is a sheet at the right edge, the page stays visible beside it. WordPress opens and closes it and
+	// keeps the focus in it, here is only how it moves.
+	&__responsive-container.hidden-by-default {
+		--uwp-shaderbit-sheet: min(26rem, 88vw);
+
+		z-index: 100;
+		overflow: clip; // The focus goes into the sheet while it is still outside, and "hidden" would scroll there.
+		pointer-events: none;
+
+		@include drawer;
+
+		&.is-menu-open {
+			animation: none;
+			pointer-events: auto;
+			background: none;
+		}
+
+		&::before {
+			content: "";
+			position: fixed;
+			inset: 0;
+			background: var(--wp--preset--color--accent-3);
+			opacity: 0;
+
+			@include drawer;
+		}
+
+		// It stands still below the finger while the sheet comes in, so a second click closes at once.
+		// Its own cross would come in beside the one the menu button turns into.
+		.wp-block-navigation-overlay-close {
+			z-index: var(--wp--custom--layer--raised, 1);
+			translate: calc(-1 * var(--uwp-shaderbit-sheet)) 0;
+
+			@include drawer;
+
+			svg {
+				opacity: 0;
+			}
+		}
+
+		.uwp-shaderbit-overlay {
+			position: relative;
+			width: var(--uwp-shaderbit-sheet);
+			max-height: calc(100dvh - var(--wp-admin--admin-bar--height, 0rem));
+			margin-inline-start: auto;
+			overscroll-behavior: contain;
+			translate: 100% 0;
+
+			@include drawer;
+		}
+
+		&.is-menu-open::before {
+			opacity: 0.6;
+
+			@include drawer($open: true);
+
+			@starting-style {
+				opacity: 0;
+			}
+		}
+
+		// Not "0 0": without a translate of its own the area for a click beside the sheet belongs to the screen, see below.
+		&.is-menu-open :is(.uwp-shaderbit-overlay, .wp-block-navigation-overlay-close) {
+			translate: none;
+
+			@include drawer($open: true);
+		}
+
+		// It scrolls only when it has arrived, before that it would cut the button off.
+		&.is-menu-open .uwp-shaderbit-overlay {
+			overflow-y: auto;
+
+			@starting-style {
+				overflow-y: visible;
+				translate: 100% 0;
+			}
+		}
+
+		&.is-menu-open .wp-block-navigation-overlay-close {
+
+			@starting-style {
+				translate: calc(-1 * var(--uwp-shaderbit-sheet)) 0;
+			}
+		}
+
+		&.is-menu-open .uwp-shaderbit-overlay__menu > .wp-block-navigation__container > .wp-block-navigation-item,
+		&.is-menu-open .uwp-shaderbit-overlay > :nth-child(n + 3) {
+			@include follow-in;
+		}
+
+		&.disable-default-overlay .wp-block-navigation__responsive-container-content > * {
+			display: none;
+
+			&.wp-block-navigation__overlay-container {
+				display: block;
+			}
+		}
+	}
+}
+
+// Submenus on wide screens: a light grey sheet with room around the words and fine lines between them.
+// WordPress gives a closed one no width, so it would wrap anew while it fades out: its size is the same open and closed.
+// Without JavaScript the rules of WordPress stay.
+.uwp-shaderbit-header__row {
+	align-self: stretch;
+
+	.wp-block-navigation__container,
+	.wp-block-navigation__container > .wp-block-navigation-item {
+		height: 100%;
+	}
+
+	.wp-block-navigation__container {
+		gap: 0.25rem;
+	}
+
+	// An item is as high as the header, so the mouse never leaves it on the way down to the submenu.
+	.wp-block-navigation__container > .wp-block-navigation-item {
+		position: relative;
+		padding-inline: 1rem;
+	}
+
+	// The current page is bold. A hidden second copy of the word in bold keeps that width for all, so nothing moves.
+	.wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content .wp-block-navigation-item__label::after {
+		content: attr(data-label) / "";
+		display: block;
+		height: 0;
+		overflow: hidden;
+		font-weight: $strong;
+		visibility: hidden;
+	}
+
+	.wp-block-navigation__container > :is(.current-menu-item, .current-menu-ancestor, .is-current-section) > .wp-block-navigation-item__content {
+		font-weight: $strong;
+	}
+
+	.wp-block-navigation__submenu-icon {
+		align-self: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		margin: 0 -0.5rem 0 0;
+
+		svg {
+			width: 0.75rem;
+			height: 0.75rem;
+
+			@include transition(transform);
+		}
+	}
+
+	.has-child > .wp-block-navigation__submenu-container,
+	.wp-block-navigation__container .has-child:not(.open-always) > [aria-expanded] ~ .wp-block-navigation__submenu-container {
+		inset: 100% auto auto -0.5rem;
+		box-sizing: border-box;
+		width: 24rem;
+		height: auto;
+		padding: 0.75rem 1.5rem;
+		overflow: visible;
+		color: var(--wp--preset--color--contrast);
+		background: var(--wp--custom--submenu--ground);
+		border: 0;
+		border-radius: var(--wp--custom--radius--small);
+		box-shadow: 0 1rem 2rem -0.5rem color-mix(in srgb, var(--wp--preset--color--accent-3) 14%, transparent), 0 0 1px color-mix(in srgb, var(--wp--preset--color--accent-3) 25%, transparent);
+	}
+
+	@media (scripting: enabled) {
+
+		.has-child > .wp-block-navigation__submenu-container {
+			visibility: visible;
+
+			@include sheet-in;
+		}
+
+		// Closed until the script says open: the server sends the words without aria-expanded.
+		.wp-block-navigation__container .has-child:not(:has(> [aria-expanded="true"])) > .wp-block-navigation__submenu-container {
+			@include sheet-out;
+		}
+
+		.wp-block-navigation__container:has(> .has-child > [aria-expanded="true"]) > .has-child:not(:has(> [aria-expanded="true"])) > .wp-block-navigation__submenu-container {
+			@include sheet-gone;
+		}
+	}
+
+	.has-child .wp-block-navigation__submenu-container > .wp-block-navigation-item + .wp-block-navigation-item {
+		border-block-start: 1px solid var(--wp--custom--submenu--line);
+	}
+
+	// Title and sentence begin where the word above begins.
+	.has-child .wp-block-navigation__submenu-container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+		display: grid;
+		width: 100%;
+		gap: 0.25rem;
+		padding: 1.25rem 2.5rem 1.25rem 0;
+		white-space: nowrap;
+
+		@include fading-chevron(0.25rem);
+
+		&:focus-visible {
+			outline-offset: -0.25rem;
+		}
+
+		.wp-block-navigation-item__label {
+			justify-self: start;
+			padding: 0;
+			font-size: var(--wp--preset--font-size--menu);
+			font-weight: $medium;
+			line-height: lines("list");
+			background: none;
+
+			@include transition(color);
+		}
+
+		&:is(:hover, :focus-visible, [aria-current]) .wp-block-navigation-item__label {
+			color: var(--wp--preset--color--accent-4);
+		}
+
+		.wp-block-navigation-item__description {
+			display: block;
+			font-size: var(--wp--preset--font-size--small);
+			font-weight: var(--wp--custom--text--normal);
+			line-height: lines("list");
+
+			@include quiet;
+		}
+	}
+}
+
+.uwp-shaderbit-overlay {
+	--uwp-shaderbit-ink: var(--wp--preset--color--accent-4);
+
+	// The color of a project ends here.
+	--uwp-shaderbit-project: initial;
+	--uwp-shaderbit-project-text: initial;
+	--uwp-button-accent: initial;
+	--uwp-button-on-accent: initial;
+	--uwp-button-tone: initial;
+
+	gap: var(--wp--preset--spacing--40);
+	min-height: 100dvh;
+	box-sizing: border-box;
+	padding: 0 var(--wp--preset--spacing--40) var(--wp--preset--spacing--40);
+	color: var(--wp--preset--color--contrast);
+	background-color: var(--wp--preset--color--base);
+
+	// The first row is as high as the header behind it and stands where that stands.
+	> :first-child {
+		height: var(--uwp-shaderbit-header-inner, 5rem);
+		margin-block-start: var(--uwp-shaderbit-header-top, 0);
+	}
+
+	// The menu begins at the top and stays there when a submenu opens. The rest stands at the foot.
+	.wp-block-navigation + .wp-block-group {
+		margin-block-start: auto;
+	}
+
+	.wp-block-navigation__container {
+		align-items: stretch;
+		gap: 0;
+		width: 100%;
+	}
+
+	.uwp-shaderbit-overlay__menu > ul > li + li {
+		border-block-start: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+	}
+
+	// A submenu opens below its link, by its button only. See inc/submenu.php of the plugin.
+	.has-child {
+		display: grid;
+		grid-template-rows: auto 0fr;
+		grid-template-columns: 1fr auto;
+
+		// While the second row is below 1fr, the first one would take the rest and move the link down and up again.
+		align-content: start;
+		align-items: center;
+
+		@include unfold;
+
+		&:has(> [aria-expanded="true"]) {
+			grid-template-rows: auto 1fr;
+		}
+	}
+
+	.wp-block-navigation__submenu-icon {
+		display: grid;
+		place-items: center end;
+		width: 3rem;
+		height: 3rem;
+		margin: 0;
+
+		// The drawing has a rim. Without it the chevron ends where the line above ends.
+		svg {
+			width: 1.25rem;
+			height: 1.25rem;
+			translate: 10% 0;
+		}
+	}
+
+	// The same way of opening as the block "Question and answer".
+	.wp-block-navigation__container .has-child:not(.open-always) > [aria-expanded] ~ .wp-block-navigation__submenu-container {
+		position: static;
+		display: block;
+		grid-column: 1 / -1;
+
+		// As high as its row, which uncovers the entries. In the middle of it they would slide over the word above.
+		align-self: stretch;
+		width: auto;
+		min-width: 0;
+		height: auto;
+		min-height: 0;
+		padding: 0;
+		overflow: hidden;
+		visibility: hidden;
+		color: inherit;
+		background: none;
+		border: 0;
+		opacity: 1;
+
+		@include unfold;
+	}
+
+	.wp-block-navigation__container .has-child:not(.open-always) > [aria-expanded="true"] ~ .wp-block-navigation__submenu-container {
+		visibility: visible;
+	}
+
+	.has-child .wp-block-navigation__submenu-container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+		padding: 0;
+		font-size: var(--wp--preset--font-size--large);
+	}
+
+	.has-child .wp-block-navigation__submenu-container [aria-current] {
+		color: var(--uwp-shaderbit-ink);
+	}
+
+	.wp-block-navigation__submenu-container > :last-child {
+		margin-block-end: 0.75rem;
+	}
+
+	// An entry below that has the line takes it from the word above.
+	.has-child:has(> ul :hover, > ul :focus-visible, > [aria-expanded="true"] ~ ul [aria-current]) > .wp-block-navigation-item__content .wp-block-navigation-item__label {
+		background-size: 0 2px;
+	}
+
+	.wp-block-navigation-item__description {
+		display: none;
+	}
+
+	.wp-block-navigation-item__content {
+		width: 100%;
+		padding-block: 0.75rem;
+
+		font-size: var(--wp--custom--menu--size);
+		font-weight: $medium;
+		line-height: var(--wp--custom--title--display--line);
+		letter-spacing: var(--wp--custom--title--tracking);
+	}
+
+	// The words end before the button, so its frame never touches them.
+	.wp-block-navigation-item__content:focus-visible,
+	.wp-block-navigation__submenu-icon:focus-visible {
+		outline-offset: -0.25rem;
+	}
+
+	.wp-block-navigation-overlay-close {
+		width: 2.75rem;
+		height: 2.75rem;
+
+		// A click beside the sheet closes it too. The sheet scrolls, so the area belongs to the screen.
+		&::after {
+			content: "";
+			position: fixed;
+			inset: 0 var(--uwp-shaderbit-sheet) 0 0;
+		}
+	}
+}

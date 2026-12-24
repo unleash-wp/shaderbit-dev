@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
+	"version": 3,
+	"title": "Accent",
+	"slug": "section-accent",
+	"blockTypes": [
+		"core/group",
+		"uwp-shaderbit/hero",
+		"uwp-shaderbit/section-title",
+		"uwp-shaderbit/statement",
+		"uwp-shaderbit/boxes",
+		"uwp-shaderbit/project-list",
+		"uwp-shaderbit/plan",
+		"uwp-shaderbit/team",
+		"uwp-shaderbit/quote",
+		"uwp-shaderbit/cta"
+	],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|accent-1",
+			"text": "var:preset|color|on-accent-1"
+		},
+		"elements": {
+			"button": {
+				"color": {
+					"background": "var:preset|color|on-accent-1",
+					"text": "var:preset|color|accent-1"
+				}
+			}
+		}
+	}
+}

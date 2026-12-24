@@ -1,0 +1,23 @@
+@use "tools" as *;
+
+// Component: the fine line above an entry. A block that needs none somewhere sets --uwp-line-width to 0rem there.
+.uwp-line {
+	border-block-start: var(--uwp-line-width, #{$line-width}) solid $line-color;
+
+	// For a row that can be clicked: the line turns brick red from the left, and goes back to the right.
+	&--sweep {
+		--uwp-line-width: 0rem;
+
+		background:
+			linear-gradient(#{color("accent-4")}, #{color("accent-4")}) 100% 0 / 0 1px no-repeat,
+			linear-gradient($line-color, $line-color) 0 0 / 100% 1px no-repeat;
+
+		@include sweep;
+
+		&:hover,
+		&:has(:focus-visible) {
+			background-position: 0 0;
+			background-size: 100% 1px;
+		}
+	}
+}

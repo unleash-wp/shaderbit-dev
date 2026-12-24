@@ -1,0 +1,56 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
+	"version": 3,
+	"title": "Forge",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Background",
+					"color": "light-dark(#fafbfb, #14181a)"
+				},
+				{
+					"slug": "contrast",
+					"name": "Text",
+					"color": "light-dark(#1b2326, #eef1f0)"
+				},
+				{
+					"slug": "accent-5",
+					"name": "Light section",
+					"color": "light-dark(#e6e9e8, #22292b)"
+				},
+				{
+					"slug": "accent-2",
+					"name": "Soft section",
+					"color": "light-dark(#d3d9d8, #2f383a)"
+				},
+				{
+					"slug": "accent-3",
+					"name": "Brand",
+					"color": "light-dark(#1b2326, #1d2426)"
+				},
+				{
+					"slug": "on-accent-3",
+					"name": "Text on brand",
+					"color": "#fafbfb"
+				},
+				{
+					"slug": "accent-1",
+					"name": "Accent",
+					"color": "#1f5673"
+				},
+				{
+					"slug": "on-accent-1",
+					"name": "Text on accent",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "accent-4",
+					"name": "Accent as text",
+					"color": "light-dark(#1f5673, #8fc4e0)"
+				}
+			]
+		}
+	}
+}

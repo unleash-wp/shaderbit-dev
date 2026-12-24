@@ -1,0 +1,521 @@
+# Copyright (C) 2026 UnleashWP
+# This file is distributed under the UnleashWP Starter Theme License, PHP code GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Shaderbit 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/shaderbit-dev\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-24T01:07:17+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: shaderbit-dev\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Shaderbit"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://www.unleash-wp.com/"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Developer starter theme for every trade, to copy once and build your own website from. It is only a starting point without automatic updates, and the architecture office in it is sample content."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "UnleashWP"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://www.unleash-wp.com"
+msgstr ""
+
+#: inc/menus.php:56
+msgid "Legal"
+msgstr ""
+
+#: inc/menus.php:127
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: inc/notice.php:17
+msgid "Shaderbit shows its sections, projects and contact details with the plugin Shaderbit Blocks. Install and activate it under Plugins."
+msgstr ""
+
+#: inc/setup.php:43
+msgid "First post large"
+msgstr ""
+
+#: inc/setup.php:50
+msgid "Small picture"
+msgstr ""
+
+#: patterns/footer-compact.php
+msgctxt "Pattern title"
+msgid "Compact footer"
+msgstr ""
+
+#: patterns/footer-compact.php
+msgctxt "Pattern description"
+msgid "One line with contact, social links and copyright."
+msgstr ""
+
+#: patterns/footer-compact.php:17
+#: patterns/footer.php:59
+msgctxt "Pattern text"
+msgid "All rights reserved"
+msgstr ""
+
+#: patterns/footer.php
+msgctxt "Pattern title"
+msgid "Footer"
+msgstr ""
+
+#: patterns/footer.php
+msgctxt "Pattern description"
+msgid "Headline with buttons and a drawing, name and social links, two menus, contact, copyright, legal links and credit."
+msgstr ""
+
+#: patterns/footer.php:22
+msgctxt "Pattern text"
+msgid ""
+"Every house\n"
+"starts with a line"
+msgstr ""
+
+#: patterns/footer.php:23
+msgctxt "Pattern text"
+msgid "Call the office"
+msgstr ""
+
+#: patterns/footer.php:40
+msgctxt "Pattern text"
+msgid "Office"
+msgstr ""
+
+#: patterns/footer.php:41
+msgctxt "Pattern text"
+msgid "Services"
+msgstr ""
+
+#: patterns/footer.php:48
+msgctxt "Pattern text"
+msgid "Contact"
+msgstr ""
+
+#: patterns/header-centered.php
+msgctxt "Pattern title"
+msgid "Header with centered title"
+msgstr ""
+
+#: patterns/header-centered.php
+msgctxt "Pattern description"
+msgid "Site title in the middle, menu below, on the brand color."
+msgstr ""
+
+#: patterns/header-over-photo.php
+msgctxt "Pattern title"
+msgid "Header over a photo"
+msgstr ""
+
+#: patterns/header-over-photo.php
+msgctxt "Pattern description"
+msgid "The same header, clear until the page scrolls. For pages that begin with a dark picture."
+msgstr ""
+
+#: patterns/header-plain.php
+msgctxt "Pattern title"
+msgid "Header on a plain background"
+msgstr ""
+
+#: patterns/header-plain.php
+msgctxt "Pattern description"
+msgid "Site title, menu and inquiry button above the page."
+msgstr ""
+
+#: patterns/header.php
+msgctxt "Pattern title"
+msgid "Header"
+msgstr ""
+
+#: patterns/header.php
+msgctxt "Pattern description"
+msgid "Site title, menu in the middle, switch for dark colors and inquiry button. Stays on the screen."
+msgstr ""
+
+#: patterns/hidden-404.php
+msgctxt "Pattern title"
+msgid "Page not found"
+msgstr ""
+
+#: patterns/hidden-404.php
+msgctxt "Pattern description"
+msgid "Content of the 404 page."
+msgstr ""
+
+#: patterns/hidden-404.php:22
+msgctxt "Pattern text"
+msgid "This room is not in the plan"
+msgstr ""
+
+#: patterns/hidden-404.php:26
+msgctxt "Pattern text"
+msgid "The page has moved or never existed. The line in the plan leads back to the door, and the search finds the rest."
+msgstr ""
+
+#: patterns/hidden-404.php:31
+msgctxt "Pattern text"
+msgid "Back to the start page"
+msgstr ""
+
+#: patterns/hidden-brand.php
+msgctxt "Pattern title"
+msgid "Sign and name"
+msgstr ""
+
+#: patterns/hidden-brand.php
+msgctxt "Pattern description"
+msgid "The sign as an icon and the site title beside it."
+msgstr ""
+
+#: patterns/hidden-header-row.php
+msgctxt "Pattern title"
+msgid "Row of the header"
+msgstr ""
+
+#: patterns/hidden-header-row.php
+msgctxt "Pattern description"
+msgid "Site title, menu, switch for dark colors, inquiry button."
+msgstr ""
+
+#: patterns/hidden-journal-title.php
+msgctxt "Pattern title"
+msgid "Journal title"
+msgstr ""
+
+#: patterns/hidden-journal-title.php
+msgctxt "Pattern description"
+msgid "Title of the journal."
+msgstr ""
+
+#: patterns/hidden-journal-title.php:18
+msgctxt "Pattern text"
+msgid "Journal"
+msgstr ""
+
+#: patterns/hidden-more-posts.php
+msgctxt "Pattern title"
+msgid "More from the journal"
+msgstr ""
+
+#: patterns/hidden-more-posts.php
+msgctxt "Pattern description"
+msgid "Three posts below a post."
+msgstr ""
+
+#: patterns/hidden-more-posts.php:16
+msgctxt "Pattern text"
+msgid "More from the journal"
+msgstr ""
+
+#: patterns/hidden-navigation-overlay.php
+msgctxt "Pattern title"
+msgid "Menu on small screens"
+msgstr ""
+
+#: patterns/hidden-navigation-overlay.php
+msgctxt "Pattern description"
+msgid "The menu as a page of its own, with status, switch and contact."
+msgstr ""
+
+#: patterns/hidden-no-results.php
+msgctxt "Pattern title"
+msgid "No results"
+msgstr ""
+
+#: patterns/hidden-no-results.php
+msgctxt "Pattern description"
+msgid "Shown when a list is empty."
+msgstr ""
+
+#: patterns/hidden-no-results.php:15
+msgctxt "Pattern text"
+msgid "Nothing was found here. Try another word, or look at our projects and the journal."
+msgstr ""
+
+#: patterns/hidden-page-opening.php
+msgctxt "Pattern title"
+msgid "Top of a page"
+msgstr ""
+
+#: patterns/hidden-page-opening.php
+msgctxt "Pattern description"
+msgid "Title, summary and picture of a page."
+msgstr ""
+
+#: patterns/hidden-post-opening.php
+msgctxt "Pattern title"
+msgid "Top of a post"
+msgstr ""
+
+#: patterns/hidden-post-opening.php
+msgctxt "Pattern description"
+msgid "Date, title, summary and picture of a post."
+msgstr ""
+
+#: patterns/hidden-search.php
+msgctxt "Pattern title"
+msgid "Search form"
+msgstr ""
+
+#: patterns/hidden-search.php
+msgctxt "Pattern description"
+msgid "Search form."
+msgstr ""
+
+#: patterns/hidden-search.php:14
+msgctxt "Pattern text"
+msgid "Search"
+msgstr ""
+
+#: patterns/hidden-search.php:14
+msgctxt "Pattern text"
+msgid "Search the site"
+msgstr ""
+
+#: patterns/hidden-work-title.php
+msgctxt "Pattern title"
+msgid "Work title"
+msgstr ""
+
+#: patterns/hidden-work-title.php
+msgctxt "Pattern description"
+msgid "Title of the project archive."
+msgstr ""
+
+#: patterns/hidden-work-title.php:18
+msgctxt "Pattern text"
+msgid "Projects"
+msgstr ""
+
+#: patterns/journal.php
+msgctxt "Pattern title"
+msgid "Latest posts"
+msgstr ""
+
+#: patterns/journal.php
+msgctxt "Pattern description"
+msgid "Three posts from the journal."
+msgstr ""
+
+#: patterns/journal.php:15
+msgctxt "Pattern text"
+msgid "From the journal"
+msgstr ""
+
+#: theme.json
+#: styles/forge.json
+#: styles/plain.json
+msgctxt "Color name"
+msgid "Background"
+msgstr ""
+
+#: theme.json
+#: styles/forge.json
+#: styles/plain.json
+msgctxt "Color name"
+msgid "Text"
+msgstr ""
+
+#: theme.json
+#: styles/forge.json
+#: styles/plain.json
+msgctxt "Color name"
+msgid "Light section"
+msgstr ""
+
+#: theme.json
+#: styles/forge.json
+#: styles/plain.json
+msgctxt "Color name"
+msgid "Soft section"
+msgstr ""
+
+#: theme.json
+#: styles/forge.json
+#: styles/plain.json
+msgctxt "Color name"
+msgid "Brand"
+msgstr ""
+
+#: theme.json
+#: styles/forge.json
+#: styles/plain.json
+msgctxt "Color name"
+msgid "Text on brand"
+msgstr ""
+
+#: theme.json
+#: styles/forge.json
+#: styles/plain.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr ""
+
+#: theme.json
+#: styles/forge.json
+#: styles/plain.json
+msgctxt "Color name"
+msgid "Text on accent"
+msgstr ""
+
+#: theme.json
+#: styles/forge.json
+#: styles/plain.json
+msgctxt "Color name"
+msgid "Accent as text"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Instrument Sans"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Headings"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Notes"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Menu"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Text"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small heading"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Card heading"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Heading beside a picture"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Section heading"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Page title"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Tiny"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Section"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header over a photo"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Menu on small screens"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Page without title"
+msgstr ""
+
+#: styles/forge.json
+msgctxt "Style variation name"
+msgid "Forge"
+msgstr ""
+
+#: styles/plain.json
+msgctxt "Style variation name"
+msgid "Plain"
+msgstr ""
+
+#: styles/sections/accent.json
+msgctxt "Style variation name"
+msgid "Accent"
+msgstr ""
+
+#: styles/sections/brand.json
+msgctxt "Style variation name"
+msgid "Brand"
+msgstr ""
+
+#: styles/sections/light.json
+msgctxt "Style variation name"
+msgid "Light"
+msgstr ""
+
+#: styles/sections/soft.json
+msgctxt "Style variation name"
+msgid "Soft"
+msgstr ""

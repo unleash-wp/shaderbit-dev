@@ -1,0 +1,63 @@
+@use "tools" as *;
+
+// Object: the frame of a picture. The frame decides the format, the picture fills it. A tile that leads somewhere sets
+// --uwp-media-zoom under the mouse.
+.uwp-media {
+	position: var(--uwp-media-position, relative);
+	inset: var(--uwp-media-inset, auto);
+	z-index: var(--uwp-media-layer, auto);
+	overflow: clip;
+	aspect-ratio: var(--uwp-media-ratio, auto);
+
+	// The calm ground until the picture is there.
+	background-color: var(--uwp-media-ground, transparent);
+
+	&__image {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: var(--uwp-media-focus, center);
+		scale: var(--uwp-media-zoom, none);
+
+		@include transition(scale, $duration: $slow);
+	}
+
+	&--wide {
+		--uwp-media-ratio: 3 / 2;
+	}
+
+	// The picture is higher than its frame and moves a little slower than the page.
+	&--drift &__image {
+		@include drift;
+	}
+
+	// Stays far behind while the page leaves its first section.
+	&--parallax &__image {
+		@include settle;
+	}
+
+	&--mono &__image {
+		filter: grayscale(1) contrast(1.05);
+	}
+
+	// Starts in the column and grows to both edges of the screen with the first scrolling.
+	&--grow {
+		@include grow;
+	}
+
+	// What stays in view when the picture is cropped.
+	&--top {
+		--uwp-media-focus: top;
+	}
+
+	&--bottom {
+		--uwp-media-focus: bottom;
+	}
+
+	// Lies behind the words of its section.
+	&--fill {
+		--uwp-media-position: absolute;
+		--uwp-media-inset: 0;
+		--uwp-media-layer: -1;
+	}
+}
