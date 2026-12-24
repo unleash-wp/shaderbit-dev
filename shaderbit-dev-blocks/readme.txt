@@ -3,7 +3,7 @@ Contributors: unleashwp
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Author: UnleashWP
 Author URI: https://www.unleash-wp.com
 License: UnleashWP Starter Theme License, PHP code GPL-2.0-or-later
@@ -22,6 +22,9 @@ Editing needs the free plugin Easy Fields. Without it visitors still see every s
 3. Fill in "Company details" in the admin menu.
 
 == Changelog ==
+= 1.0.2 =
+* Same version number as the theme, no other change.
+
 = 1.0.1 =
 * The license text is now LICENSE.md.
 
