@@ -9,7 +9,7 @@
  * Author:            UnleashWP
  * Author URI:        https://www.unleash-wp.com
  * License:           UnleashWP Starter Theme License, PHP code GPL-2.0-or-later
- * License URI:       https://github.com/unleash-wp/shaderbit-dev/blob/main/LICENSE
+ * License URI:       https://github.com/unleash-wp/shaderbit-dev/blob/main/LICENSE.md
  * Update URI:        https://github.com/unleash-wp/shaderbit-dev
  * Text Domain:       shaderbit-dev-blocks
  * Domain Path:       /languages

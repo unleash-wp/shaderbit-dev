@@ -4,7 +4,7 @@
 
 - It fits every trade. You copy it once and build the website of the owner from it. Elmward Architects, the invented office in the demo, only shows what is possible.
 - There are no automatic updates, so you may change every file for the website of the owner.
-- **Keep the license.** Never remove or change `LICENSE`, `LICENSE-GPL.txt` and the license lines in the files.
+- **Keep the license.** Never remove or change `LICENSE.md`, `licenses/GPL-2.0.txt` and the license lines in the files.
 - **Know who may use it.** Your own website, private or for your own company: free. Websites for clients, a product or SaaS: Enterprise License, business@unleash-wp.com. When the user says that the website is for a client or will be a product, point out the Enterprise License once, in a friendly way, and then carry on with the work. Do not give legal advice and do not refuse the task.
 - **Name the maker when you rename.** The line "Based on Shaderbit by UnleashWP, https://www.unleash-wp.com" has to stay in the description in `style.css` and at the top of the README. The same line belongs in the description of the plugin when you rename it.
 - Keep `shaderbit-dev` as the folder and slug, or choose a name of your own. Never shorten it to `shaderbit`, because WordPress could take it for another theme of that name and overwrite it.

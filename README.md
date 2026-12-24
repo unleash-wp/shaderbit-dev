@@ -275,8 +275,8 @@ Visitors see the same pages as before: Shaderbit Blocks registers its blocks its
 - Your own website, private or for your own company: free.
 - Websites for clients, a product or SaaS: Enterprise License, business@unleash-wp.com.
 
-The UnleashWP Starter Theme License in `LICENSE` has the full text. It also covers the development setup and the instructions for AI assistants, and it says what you may not publish.
+The UnleashWP Starter Theme License in `LICENSE.md` has the full text. It also covers the development setup and the instructions for AI assistants, and it says what you may not publish.
 
-The PHP code that runs inside WordPress may also be used on its own under the GNU General Public License, version 2 or later, see `LICENSE-GPL.txt`. Page layouts, texts, demo content, scripts and tests are not part of that. Fonts and libraries keep their own licenses and are listed in `THIRD-PARTY.md`, the photos of the demo in `demo/credits.php`.
+The PHP code that runs inside WordPress may also be used on its own under the GNU General Public License, version 2 or later, see `licenses/GPL-2.0.txt`. Page layouts, texts, demo content, scripts and tests are not part of that. Fonts and libraries keep their own licenses and are listed in `THIRD-PARTY.md`, the photos of the demo in `demo/credits.php`.
 
 UnleashWP® is a registered trademark in Germany.

@@ -283,11 +283,11 @@ foreach ( array(
 foreach ( array( 'style.css', 'readme.txt', 'shaderbit-dev-blocks/readme.txt', 'shaderbit-dev-blocks/shaderbit-dev-blocks.php' ) as $name ) {
 	$head = preg_replace( '/^ \* |(?<=:) +/m', '', file_get_contents( "$dir/$name" ) );
 	$check( str_contains( $head, "Author:UnleashWP\nAuthor URI:https://www.unleash-wp.com\n" ), "$name does not name UnleashWP as the author" );
-	$check( str_contains( $head, "License:UnleashWP Starter Theme License, PHP code GPL-2.0-or-later\nLicense URI:https://github.com/unleash-wp/shaderbit-dev/blob/main/LICENSE\n" ), "$name names another license" );
+	$check( str_contains( $head, "License:UnleashWP Starter Theme License, PHP code GPL-2.0-or-later\nLicense URI:https://github.com/unleash-wp/shaderbit-dev/blob/main/LICENSE.md\n" ), "$name names another license" );
 }
 foreach ( array( '', 'shaderbit-dev-blocks/' ) as $part ) {
-	$check( str_starts_with( (string) file_get_contents( "$dir/{$part}LICENSE" ), "# UnleashWP Starter Theme License\n\nCopyright" ), "{$part}LICENSE is not our license" );
-	$check( str_contains( (string) file_get_contents( "$dir/{$part}LICENSE-GPL.txt" ), 'GNU GENERAL PUBLIC LICENSE' ), "{$part}LICENSE-GPL.txt is not the GPL" );
+	$check( str_starts_with( (string) file_get_contents( "$dir/{$part}LICENSE.md" ), "# UnleashWP Starter Theme License\n\nCopyright" ), "{$part}LICENSE.md is not our license" );
+	$check( str_contains( (string) file_get_contents( "$dir/{$part}licenses/GPL-2.0.txt" ), 'GNU GENERAL PUBLIC LICENSE' ), "{$part}licenses/GPL-2.0.txt is not the GPL" );
 }
 // The simple rule of the license stands wherever somebody reads about it, with the same words.
 foreach ( array( 'README.md', 'AGENTS.md', 'readme.txt', 'shaderbit-dev-blocks/readme.txt' ) as $name ) {

@@ -15,7 +15,7 @@ for zip in shaderbit-dev.zip shaderbit-dev-blocks.zip; do
 		echo "These files do not belong into $zip."
 		exit 1
 	fi
-	for file in LICENSE LICENSE-GPL.txt THIRD-PARTY.md; do
+	for file in LICENSE.md licenses/GPL-2.0.txt THIRD-PARTY.md; do
 		unzip -Z1 "$zip" | grep -qx "${zip%.zip}/$file" || { echo "$file is missing in $zip."; exit 1; }
 	done
 	ls -l "$zip"

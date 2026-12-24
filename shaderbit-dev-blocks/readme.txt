@@ -7,7 +7,7 @@ Stable tag: 1.0.0
 Author: UnleashWP
 Author URI: https://www.unleash-wp.com
 License: UnleashWP Starter Theme License, PHP code GPL-2.0-or-later
-License URI: https://github.com/unleash-wp/shaderbit-dev/blob/main/LICENSE
+License URI: https://github.com/unleash-wp/shaderbit-dev/blob/main/LICENSE.md
 
 The blocks, projects and company details of the theme Shaderbit, built with Easy Fields.
 
@@ -26,7 +26,7 @@ Editing needs the free plugin Easy Fields. Without it visitors still see every s
 * First version.
 
 == Copyright ==
-Shaderbit Blocks, (C) 2026 UnleashWP. UnleashWP Starter Theme License, PHP code GPL-2.0-or-later, see LICENSE and LICENSE-GPL.txt.
+Shaderbit Blocks, (C) 2026 UnleashWP. UnleashWP Starter Theme License, PHP code GPL-2.0-or-later, see LICENSE.md and licenses/GPL-2.0.txt.
 Your own website, private or for your own company: free.
 Websites for clients, a product or SaaS: Enterprise License, business@unleash-wp.com.
 UnleashWP® is a registered trademark in Germany.

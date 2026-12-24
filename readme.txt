@@ -7,7 +7,7 @@ Stable tag: 1.0.0
 Author: UnleashWP
 Author URI: https://www.unleash-wp.com
 License: UnleashWP Starter Theme License, PHP code GPL-2.0-or-later
-License URI: https://github.com/unleash-wp/shaderbit-dev/blob/main/LICENSE
+License URI: https://github.com/unleash-wp/shaderbit-dev/blob/main/LICENSE.md
 
 == Description ==
 Shaderbit by UnleashWP is a developer starter theme for every trade: you or your AI assistant copy it once and build your own website from it. It is only a starting point without automatic updates, and the architecture office in it is sample content. Every section is a block with fields that is edited in the page. The blocks and the projects are in the plugin Shaderbit Blocks, editing them needs the plugin Easy Fields. Without both the theme shows pages, posts and menus made of blocks of WordPress.
@@ -22,7 +22,7 @@ Shaderbit by UnleashWP is a developer starter theme for every trade: you or your
 * First version.
 
 == Copyright ==
-Shaderbit, (C) 2026 UnleashWP. UnleashWP Starter Theme License, PHP code GPL-2.0-or-later, see LICENSE and LICENSE-GPL.txt.
+Shaderbit, (C) 2026 UnleashWP. UnleashWP Starter Theme License, PHP code GPL-2.0-or-later, see LICENSE.md and licenses/GPL-2.0.txt.
 Your own website, private or for your own company: free.
 Websites for clients, a product or SaaS: Enterprise License, business@unleash-wp.com.
 UnleashWP® is a registered trademark in Germany.
