@@ -3,7 +3,7 @@ Contributors: unleashwp
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 Author: UnleashWP
 Author URI: https://www.unleash-wp.com
 License: UnleashWP Starter Theme License, PHP code GPL-2.0-or-later
@@ -18,6 +18,9 @@ Shaderbit by UnleashWP is a developer starter theme for every trade: you or your
 3. Activate the theme.
 
 == Changelog ==
+= 1.0.3 =
+* The links of five blocks open the full link window of WordPress, with "Open in new tab". Saved links keep working.
+
 = 1.0.2 =
 * The README names the theme an AI agent friendly WordPress starter theme.
 
