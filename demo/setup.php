@@ -359,6 +359,8 @@ function uwp_shaderbit_demo_permalinks(): void {
 	require_once ABSPATH . 'wp-admin/includes/misc.php';
 	$GLOBALS['wp_rewrite']->set_permalink_structure( '/%postname%/' );
 	flush_rewrite_rules(); // Writes .htaccess, where the server has one.
+	// With plain links WordPress leaves out the rules of the post types, so the next request builds them again.
+	delete_option( 'rewrite_rules' );
 }
 
 /**
