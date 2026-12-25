@@ -399,11 +399,19 @@ if ( $plugin ) {
 		foreach ( array( 'example.com/a', '/contact/', '#top', 'example.org', 'https://example.org/b', 'mailto:a@example.org' ) as $typed ) {
 			$check( ! str_contains( $render( $name, array( 'link' => array( 'title' => $typed ) + $page ) ), '>' . $typed ), "$name shows no typed address as its text, $typed" );
 		}
+		$plain = array(
+			'url'   => 'http://contact',
+			'title' => 'contact',
+		);
+		$check( ! str_contains( $render( $name, array( 'link' => $plain ) ), '>contact' ), "$name shows no address without a dot as its text" );
 		foreach ( array( 'Contact', 'Ask us: now', 'Prices/Dates', 'Call Dr. No' ) as $text ) {
 			$check( str_contains( $render( $name, array( 'link' => array( 'title' => $text ) + $page ) ), '>' . $text . '<span' ), "$name keeps the text $text" );
 		}
 		$check( str_contains( $render( $name, array( 'link' => $page ) ), 'target="_blank" rel="noopener"' ), "$name opens a new tab" );
 	}
+	$box = array( 'title_1' => 'A' );
+	$check( ! str_contains( $render( 'boxes', $box ), 'uwp-tile__chevron' ), 'a box without a link has no chevron' );
+	$check( str_contains( $render( 'boxes', array( 'link_1' => $page ) + $box ), 'uwp-tile__chevron' ), 'a box with a link has a chevron' );
 	foreach ( array(
 		'boxes'   => array( 'title_1', 'link_1' ),
 		'person'  => array( 'name', 'link' ),
